@@ -253,28 +253,93 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:8px;bac
 .legend li{display:flex;gap:var(--s2);align-items:center}
 .bl{display:inline-block;width:14px;height:14px;border-radius:3px;flex:none}
 .bl.af{background:var(--f2)}
-.bl.deels{background:linear-gradient(90deg,var(--f2) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--f2)}
+.bl.deels{background:linear-gradient(135deg,var(--f2) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--f2)}
 .bl.gepland{box-shadow:inset 0 0 0 1.5px var(--edge)}
-.phases{display:grid;gap:var(--s4)}
-.phase{padding:var(--s5) var(--s4);gap:var(--s3)}
-.phase h3{margin:0;font:600 20px/1.25 "Instrument Sans",sans-serif}
-.phase .mono.lbl{color:var(--label)}
-.phase p{color:var(--text2)}
-.blocks{display:flex;flex-wrap:wrap;gap:4px}
-.phase details{margin-top:var(--s2)}
-.ex{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:6px}
-.ex li>*{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);align-items:baseline;width:100%;text-align:left;padding:8px 10px;border-radius:var(--r1);background:none;border:0;color:var(--text2);font-size:15.5px;line-height:1.4}
-.ex li>button{cursor:pointer;background:var(--card2);color:var(--text)}
-@media (hover:hover) and (pointer:fine){.ex li>button:hover{background:var(--line)}}
-.ex .clip{display:block;color:var(--label);margin-top:2px}
-.st{font:500 11.5px/1 "JetBrains Mono",monospace;padding:4px 6px;border-radius:5px;white-space:nowrap}
+.st{font:500 11.5px/1 "JetBrains Mono",monospace;padding:4px 6px;border-radius:5px;white-space:nowrap;flex:none}
 .st.af{background:var(--f2);color:var(--ink)}
 .st.deels{box-shadow:inset 0 0 0 1.5px var(--f2);color:var(--text)}
 .st.gepland{box-shadow:inset 0 0 0 1.5px var(--edge);color:var(--text2)}
+#straks>.road,#straks>.after{grid-column:1/-1}
+.road{display:grid;gap:var(--s3);min-width:0}
+/* uitlezing: wat je aanwijst */
+.rout{position:sticky;top:6px;z-index:6;display:grid;gap:6px;align-content:start;min-height:112px;padding:var(--s3) var(--s4) var(--s4);background:var(--card);border-radius:var(--r2);box-shadow:inset 0 0 0 1px var(--line)}
+.rout .tagline{display:flex;justify-content:space-between;gap:var(--s3);color:var(--label)}
+.rout .tagline span:last-child{text-align:right}
+.rtx{display:flex;gap:var(--s3);align-items:baseline;font-size:18px;line-height:1.4;text-wrap:pretty;max-width:68ch}
+.rsub{color:var(--label)}
+.rout.flash .rtx{animation:rmIn 260ms var(--ease-out)}
+@keyframes rmIn{from{opacity:.35;transform:translateY(3px)}}
+/* het pad: links af, in het midden zijn baan, rechts het donker */
+.wall{--t:14px;--g:4px;--c:16;--lane:132px;--meta:280px;--cg:12px;--pad:20px;
+  position:relative;isolation:isolate;display:grid;row-gap:var(--s3);padding:var(--pad);border-radius:var(--r3);
+  background:linear-gradient(90deg,var(--card) 30%,var(--page) 80%);box-shadow:inset 0 0 0 1px var(--line)}
+.glowbox{position:absolute;inset:0;overflow:hidden;border-radius:inherit;z-index:-1;pointer-events:none}
+.glow{position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;opacity:0;transition:opacity 600ms ease;will-change:transform}
+.glow::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--f2) 40%,transparent),color-mix(in srgb,var(--f3) 15%,transparent) 40%,color-mix(in srgb,var(--f3) 5%,transparent) 70%,transparent);
+  animation:rmFlick 3.2s steps(1,end) infinite}
+@keyframes rmFlick{0%{opacity:1}22%{opacity:.9}31%{opacity:1}58%{opacity:.86}64%{opacity:.97}83%{opacity:.92}}
+.wall.here .glow{opacity:1}
+.seam{position:absolute;top:var(--pad);bottom:var(--pad);left:0;width:2px;margin-left:-1px;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(180deg,var(--line) 0 5px,transparent 5px 11px)}
+.rrow{display:grid;grid-template-columns:var(--meta) minmax(0,1fr) var(--lane) minmax(0,1fr);grid-template-areas:"meta done lane todo";column-gap:var(--cg);align-items:center}
+.rhead{color:var(--label);min-height:20px}
+.rhead .hd{grid-area:done;justify-self:end}.rhead .ht{grid-area:todo}
+.rrow.yr{margin-top:var(--s3);padding-top:var(--s4);border-top:1px dashed var(--line)}
+.rmeta{grid-area:meta;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s3);align-items:center;width:100%;margin:0;padding:6px 10px 6px 8px;border:0;border-radius:var(--r1);background:none;text-align:left;cursor:pointer;color:var(--text2);transition:background-color 160ms ease,color 160ms ease;-webkit-tap-highlight-color:transparent}
+.rmeta .rk{grid-column:1;color:var(--label)}
+.rmeta .rt{grid-column:1;font:600 15px/1.3 "Instrument Sans",sans-serif;text-wrap:balance}
+.rmeta .rn{grid-column:2;grid-row:1/3;font:900 34px/1 Archivo,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap}
+.rmeta .rn small{font:500 12.5px/1 "JetBrains Mono",monospace;letter-spacing:0;color:var(--label);margin-left:2px}
+.rrow.on .rmeta{color:var(--text)}
+.rmeta[aria-pressed="true"]{background:var(--card2)}
+.rmeta:focus-visible{outline-offset:0}
+@media (hover:hover) and (pointer:fine){.rmeta:hover{background:var(--card2);color:var(--text)}}
+.tiles{display:grid;grid-template-columns:repeat(var(--c),var(--t));gap:var(--g);align-content:center}
+.tiles.done{grid-area:done;justify-self:end;direction:rtl}
+.tiles.todo{grid-area:todo;justify-self:start}
+.lane{grid-area:lane;align-self:stretch;position:relative}
+.lane::after{content:"";position:absolute;left:22%;right:22%;bottom:-2px;height:3px;border-radius:2px;background:var(--line);transition:background-color 300ms ease,box-shadow 300ms ease}
+.rrow.on .lane::after{background:var(--f2);box-shadow:0 0 14px var(--f2)}
+.lane::before{content:"nu";position:absolute;left:50%;top:calc(100% + 7px);translate:-50% 0;font:500 11.5px/1 "JetBrains Mono",monospace;color:var(--text);opacity:0;transition:opacity 300ms ease}
+.rrow.on .lane::before{opacity:1}
+.tl{--l:0;--k:1;display:block;width:var(--t);height:var(--t);margin:0;padding:0;border:0;border-radius:calc(var(--t) * .2);background:none;cursor:pointer;position:relative;
+  transition:transform 180ms var(--ease-out);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tl.af{background:color-mix(in oklab,var(--f1) calc(var(--l) * 75%),var(--f2));box-shadow:0 0 calc(var(--l) * 14px) color-mix(in srgb,var(--f3) calc(var(--l) * 65%),transparent)}
+.tl.deels{background:linear-gradient(135deg,color-mix(in oklab,var(--f1) calc(var(--l) * 75%),var(--f2)) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--f2)}
+.tl.gepland{box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--f2) calc(var(--l) * 80%),var(--edge));opacity:calc(.08 + .92 * max(var(--l),var(--k)))}
+.tl.sel{outline:2px solid var(--text);outline-offset:2px}
+.tl:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:calc(var(--t) * .2);z-index:2}
+@media (hover:hover) and (pointer:fine){.tl:hover{transform:scale(1.4);z-index:2}}
+.wall .perch{position:absolute;left:0;top:0;--pw:150px;z-index:4;pointer-events:none}
+.wall .perch .grogg{pointer-events:auto}
+/* smal: thema boven zijn tegels */
+.wall.narrow .rrow{grid-template-columns:minmax(0,1fr) var(--lane) minmax(0,1fr);grid-template-areas:"meta meta meta" "done lane todo";row-gap:6px}
+.wall.narrow .rhead{grid-template-areas:"done lane todo"}
+.wall.narrow .rmeta{padding:4px 6px;margin-top:2px}
+.wall.narrow .rmeta .rk,.wall.narrow .rmeta .rt{grid-column:1;grid-row:auto}
+.wall.narrow .rmeta .rn{font-size:26px}
+.wall.narrow .perch{--pw:92px}
+.wall.narrow .seam{display:none}
+.wall.narrow .tiles{align-self:end}
+.wall.narrow .rrow.on .lane{min-height:72px}
+@media (max-width:700px){.rout{order:2;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);min-height:0;padding:10px var(--s3) var(--s3);box-shadow:inset 0 0 0 1px var(--line),0 -12px 28px var(--page)}.rtx{font-size:16px;gap:var(--s2)}}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .glow{mix-blend-mode:multiply}:root:not([data-theme="dark"]) .glow::before{background:radial-gradient(closest-side,color-mix(in srgb,var(--f1) 34%,transparent),color-mix(in srgb,var(--f2) 10%,transparent) 50%,transparent)}}
+:root[data-theme="light"] .glow{mix-blend-mode:multiply}
+:root[data-theme="light"] .glow::before{background:radial-gradient(closest-side,color-mix(in srgb,var(--f1) 34%,transparent),color-mix(in srgb,var(--f2) 10%,transparent) 50%,transparent)}
+.after{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.after .panel{padding:var(--s5) var(--s4);gap:var(--s3)}
+.after h3{margin:0;font:600 20px/1.25 "Instrument Sans",sans-serif}
+.rlist{border-top:1px solid var(--line)}
+.rlist summary{font-weight:600}
+.rlist h4{margin:var(--s5) 0 4px;font:600 16px/1.3 "Instrument Sans",sans-serif}
+.rlist h4 .mono{color:var(--label);font-weight:400;margin-right:6px}
+.rlist p{color:var(--text2)}
+.rlist ul{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:8px;color:var(--text2);font-size:15.5px;line-height:1.4}
+.rlist li{display:grid;grid-template-columns:64px 1fr;gap:var(--s3);align-items:baseline}
+.rlist li .st{justify-self:start}
 .never5{margin:0;padding-left:1.3em;display:grid;gap:var(--s2);color:var(--text2);max-width:52ch}
 .never5 li{padding-left:4px}
-.roadstage{padding:var(--s3)}
-.sticky{position:sticky;top:8px;z-index:4}
 
 /* privacy */
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s6) var(--s7)}
@@ -298,14 +363,8 @@ footer{max-width:1120px;margin:0 auto;padding:var(--s6) 16px var(--s7);border-to
   .desk{margin-inline:-48px;padding-inline:48px}
   .sec{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--s8)}
   .sec>.col.l{grid-column:1}.sec>.col.r{grid-column:2}
-  #straks{grid-template-rows:auto auto 1fr}
-  .roadpod{grid-column:1;grid-row:2}.roadcol{grid-row:1/span 3}
   .perch,.klas{--pw:210px}
   .stickycol{position:sticky;top:24px}
-}
-@media (max-width:859px){
-  .sticky{top:4px}
-  .roadstage .perch{--pw:150px}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
@@ -632,32 +691,37 @@ footer{max-width:1120px;margin:0 auto;padding:var(--s6) 16px var(--s7);border-to
   <section class="sec" id="straks" data-sec="straks">
     <div class="col l">
       <h2 class="big">Hij is nog niet af.</h2>
+    </div>
+    <div class="col r">
       <p class="lede">Dit kan hij al, hier is hij mee bezig en dit komt nog. Gepland is geen belofte: er staat geen datum bij en de volgorde kan veranderen. Stand: december 2026.</p>
       <ul class="legend">
-        <li><i class="bl af"></i>Gevuld blokje: af.</li>
-        <li><i class="bl deels"></i>Half blokje: deels, het gedrag zit erin maar de eigen spulletjes of animatie komen nog.</li>
-        <li><i class="bl gepland"></i>Leeg blokje: gepland.</li>
+        <li><i class="bl af"></i>Gevulde tegel: af.</li>
+        <li><i class="bl deels"></i>Halve tegel: deels, het gedrag zit erin maar de eigen spulletjes of animatie komen nog.</li>
+        <li><i class="bl gepland"></i>Lege tegel: gepland.</li>
       </ul>
-      <p class="small mono">Elk blokje is één punt van de lijst.</p>
+      <p class="small mono">Elke tegel is één punt van de lijst. Links ligt wat af of deels af is, rechts wat nog komt. Grogg staat ertussen.</p>
     </div>
-    <div class="panel device sticky roadpod">
-        <div class="screen roadstage">
-          <p class="tagline mono"><span>Demo</span></p>
-          <div class="stage">
-            <div class="out" aria-live="polite"><p class="cap mono">Demo-bediening: tik een voorbeeld aan.</p><p class="verdict" id="rmVerdict"></p></div>
-            <div class="perch" data-perch="straks"></div>
-          </div>
-        </div>
-    </div>
-    <div class="col r roadcol">
-      <div class="phases" id="phases"></div>
-      <div class="panel phase">
-        <p class="mono lbl">Jaarstrip</p>
-        <h3>Momenten in het jaar.</h3>
-        <p>Datums zijn kalender, geen belofte.</p>
-        <ul class="ex" id="year"></ul>
+    <div class="road">
+      <div class="rout" id="rmOut">
+        <p class="tagline mono"><span>Demo</span><span id="rmWhere"></span></p>
+        <p class="rtx"><span class="st" id="rmSt" hidden></span><span id="rmText"></span></p>
+        <p class="rsub mono" id="rmSub"></p>
       </div>
-      <div class="panel phase">
+      <p class="sr" id="rmLive" aria-live="polite"></p>
+      <p class="cap mono" id="rmHelp">Demo-bediening: tik of hover een tegel of een thema, Grogg loopt erheen. Met de pijltjes loop je over het pad, Enter laat hem iets doen.</p>
+      <div class="wall" id="wall" role="group" aria-label="De roadmap als pad van tegels" aria-describedby="rmHelp">
+        <div class="glowbox" aria-hidden="true"><div class="glow" id="rmGlow"></div></div>
+        <div class="seam" id="rmSeam" aria-hidden="true"></div>
+        <div class="rrow rhead mono" aria-hidden="true"><span class="hd">af en deels</span><span class="ht">gepland</span></div>
+        <div class="perch" data-perch="straks"></div>
+      </div>
+    </div>
+    <div class="after">
+      <details class="panel rlist">
+        <summary>Alle beschreven punten als tekst</summary>
+        <div id="rmList"></div>
+      </details>
+      <div class="panel rnever">
         <h3>Wat hij nooit gaat doen</h3>
         <ol class="never5">
           <li>Hij haalt niets van internet, geen weer en geen nieuws. Hij controleert alleen of je online bent.</li>
@@ -1578,30 +1642,247 @@ const YEAR = [
   ['gepland', '31 oktober: Halloween, een pompoentje.', 'idle_shrug'],
   ['gepland', '8 november: Groggs verjaardag, een taartje met een kaars die hij zelf aansteekt.', 'idle_shrug'],
 ];
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const exItem = ([st, t, c]) => c
-  ? `<li><button type="button" data-clip="${c}"><span class="st ${st}">${st}</span><span>${esc(t)}<span class="clip mono">${c}</span></span></button></li>`
-  : `<li><div><span class="st ${st}">${st}</span><span>${esc(t)}</span></div></li>`;
-$('phases').innerHTML = PH.map(([n, kop, regel, [af, half, leeg], stat, extra, items]) => `
-  <div class="panel phase">
-    <p class="mono lbl">Fase ${n}</p>
-    <h3>${kop}</h3>
-    <p>${regel}</p>
-    ${extra ? `<p class="small mono">${extra}</p>` : ''}
-    <div class="blocks" role="img" aria-label="${af} af, ${half} deels, ${leeg} gepland">${'<i class="bl af"></i>'.repeat(af)}${'<i class="bl deels"></i>'.repeat(half)}${'<i class="bl gepland"></i>'.repeat(leeg)}</div>
-    <p class="mono">${stat}</p>
-    <details><summary>Voorbeelden</summary><ul class="ex">${items.map(exItem).join('')}</ul></details>
-  </div>`).join('');
-$('year').innerHTML = YEAR.map(exItem).join('');
-const rmVerdict = $('rmVerdict');
-let rmQ = Promise.resolve();
-$('straks').addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-clip]'); if (!b) return;
-  const clip = b.dataset.clip;
-  rmVerdict.textContent = `Grogg speelt ${clip}.`;
-  rmQ = rmQ.then(async () => { if (active !== 'straks') return; await G.play(clip, { interrupt: idleNow() }); });
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+// Een rij per thema. Elk punt is een tegel: links af en deels (deels het dichtst bij het pad), rechts gepland.
+// De voorbeelden liggen op de tegels van hun soort die het dichtst bij het pad liggen.
+const tilesOf = (items, counts) => {
+  const named = { af: [], deels: [], gepland: [] };
+  items.forEach(([st, t, c]) => named[st].push({ t, c }));
+  const mk = (st, n) => Array.from({ length: n }, (_, i) => ({ st, i, n, t: named[st][i] ? named[st][i].t : null, c: named[st][i] ? named[st][i].c : null }));
+  return { done: mk('deels', counts[1]).concat(mk('af', counts[0])), todo: mk('gepland', counts[2]) };
+};
+const RM = PH.map(([n, kop, regel, counts, stat, extra, items]) => Object.assign(
+  { key: 'Fase ' + n, kop, regel, extra, stat, counts, total: counts[0] + counts[1] + counts[2] }, tilesOf(items, counts)));
+{
+  const cnt = (st) => YEAR.filter((y) => y[0] === st).length;
+  const yc = [cnt('af'), cnt('deels'), cnt('gepland')];
+  RM.push(Object.assign({ key: 'Jaarstrip', kop: 'Momenten in het jaar.', regel: 'Datums zijn kalender, geen belofte.', extra: null,
+    stat: `${yc[0]} van ${YEAR.length} af, ${yc[2]} gepland`, counts: yc, total: YEAR.length, year: true }, tilesOf(YEAR, yc)));
+}
+const SUM = PH.reduce((a, p) => a.map((v, i) => v + p[3][i]), [0, 0, 0]);
+const SUMLINE = `Zeven thema's, ${SUM[0] + SUM[1] + SUM[2]} punten: ${SUM[0]} af, ${SUM[1]} deels, ${SUM[2]} gepland. Daaronder de jaarstrip.`;
+// passende beweging: het voorbeeld heeft er een, anders per soort; een thema krijgt zijn vlam
+const CLIP_BY = { af: 'proud', deels: 'think_hmm', gepland: 'idle_shrug' };
+const clipOf = (x) => x.c || CLIP_BY[x.st];
+const tileLabel = (R, x) => x.t ? `${R.key}, ${x.st}: ${x.t}` : `${R.key}, ${x.st}, punt ${x.i + 1} van ${x.n} ${x.st}, niet los beschreven`;
+
+const wall = $('wall'), rmOut = $('rmOut'), rmWhere = $('rmWhere'), rmSt = $('rmSt'), rmText = $('rmText'), rmSub = $('rmSub'), rmLive = $('rmLive');
+const rmGlow = $('rmGlow'), rmSeam = $('rmSeam'), rmPerch = perches.straks;
+wall.insertBefore(document.createRange().createContextualFragment(RM.map((R, r) => {
+  const tl = (side) => (x, i) => `<button type="button" class="tl ${x.st}" tabindex="-1" data-r="${r}" data-s="${side}" data-i="${i}" aria-label="${esc(tileLabel(R, x))}"></button>`;
+  return `<div class="rrow${R.year ? ' yr' : ''}" data-r="${r}" role="group" aria-label="${esc(`${R.key}: ${R.kop} ${R.counts[0]} af, ${R.counts[1]} deels, ${R.counts[2]} gepland`)}">
+    <button type="button" class="rmeta" data-r="${r}" aria-pressed="false"><span class="rk mono">${R.key}</span><span class="rt">${esc(R.kop)}</span><span class="rn" aria-hidden="true">${R.counts[0]}<small>/${R.total}</small></span></button>
+    <div class="tiles done">${R.done.map(tl('d')).join('')}</div>
+    <div class="lane" aria-hidden="true"></div>
+    <div class="tiles todo">${R.todo.map(tl('t')).join('')}</div>
+  </div>`;
+}).join('')), rmPerch);
+const rowEls = [...wall.querySelectorAll('.rrow[data-r]')];
+const metaEls = rowEls.map((el) => el.querySelector('.rmeta'));
+const TL = [...wall.querySelectorAll('.tl')].map((el) => {
+  const r = +el.dataset.r, R = RM[r], x = (el.dataset.s === 'd' ? R.done : R.todo)[+el.dataset.i];
+  return { el, r, R, x, side: el.dataset.s, idx: +el.dataset.i, cx: 0, cy: 0, l: -1 };
 });
-S.straks = { follow: false };
+const tlOf = new Map(TL.map((t) => [t.el, t]));
+TL[0].el.tabIndex = 0;                      // een tabstop voor het hele pad, de pijltjes doen de rest
+
+/* de lijst als tekst, voor wie liever leest */
+$('rmList').innerHTML = RM.map((R) => {
+  const all = R.year ? YEAR : PH[RM.indexOf(R)][6];
+  return `<h4><span class="mono">${R.key}</span>${esc(R.kop)}</h4><p>${esc(R.regel)}</p>${R.extra ? `<p class="small mono">${esc(R.extra)}</p>` : ''}<p class="small mono">${esc(R.stat)}</p>
+    <ul>${all.map(([st, t]) => `<li><span class="st ${st}">${st}</span><span>${esc(t)}</span></li>`).join('')}</ul>`;
+}).join('');
+
+/* maat: kolommen per kant volgen de breedte; smal komt het thema boven zijn tegels */
+const M = { narrow: false, pw: 120, ph: 98, laneX: 0, R: 230, ledge: [] };
+const layout = () => {
+  const W = wall.clientWidth; if (!W) return;
+  const narrow = W < 700;
+  const pad = narrow ? 12 : 20, t = narrow ? 11 : 14, gp = narrow ? 3 : 4, lane = narrow ? 76 : 160, cg = narrow ? 6 : 12;
+  const meta = narrow ? 0 : Math.round(Math.min(300, Math.max(220, (W - 2 * pad) * .27)));
+  const side = (W - 2 * pad - meta - lane - (narrow ? 2 : 3) * cg) / 2;
+  const c = Math.max(4, Math.floor((side + gp) / (t + gp)));
+  wall.classList.toggle('narrow', narrow);
+  const s = wall.style;
+  s.setProperty('--pad', pad + 'px'); s.setProperty('--t', t + 'px'); s.setProperty('--g', gp + 'px'); s.setProperty('--c', c);
+  s.setProperty('--lane', lane + 'px'); s.setProperty('--meta', meta + 'px'); s.setProperty('--cg', cg + 'px');
+  // gepland vervaagt naar achteren: hoe verder van het pad, hoe donkerder
+  TL.forEach((o) => { if (o.side === 't') o.el.style.setProperty('--k', (.55 * Math.pow(1 - (o.idx % c) / c, 2.2)).toFixed(3)); });
+  M.narrow = narrow; M.R = narrow ? 120 : 230; M.w = W;
+  measure();
+  rmGlow.style.width = rmGlow.style.height = (M.R * 2.4) + 'px';
+  rmGlow.style.margin = `${-M.R * 1.2}px 0 0 ${-M.R * 1.2}px`;
+  place(rowAt, true);
+};
+// smal wordt de rij waar hij staat hoger, zodat hij niet over de titel valt: daarom meten we bij elke stap opnieuw
+const measure = () => {
+  const wr = wall.getBoundingClientRect();
+  M.pw = rmPerch.offsetWidth; M.ph = M.pw * 144 / 176;
+  const lr = rowEls[0].querySelector('.lane').getBoundingClientRect();
+  M.laneX = lr.left - wr.left + lr.width / 2;
+  M.ledge = rowEls.map((el) => { const b = el.querySelector('.lane').getBoundingClientRect(); return b.bottom - wr.top; });
+  TL.forEach((o) => { const b = o.el.getBoundingClientRect(); o.cx = b.left - wr.left + b.width / 2; o.cy = b.top - wr.top + b.height / 2; });
+  rmSeam.style.transform = `translateX(${M.laneX}px)`;
+};
+
+/* Grogg op het pad: zijn podium springt van richel naar richel, de gloed van zijn vlam loopt iets achter hem aan */
+let rowAt = 0, pos = null, glw = null, raf = 0, lit = false;
+const spot = (r) => ({ x: M.laneX - M.pw / 2, y: M.ledge[r] - M.ph * .94 + 1 });
+const flameAt = (p) => ({ x: p.x + M.pw / 2, y: p.y + M.ph * .34 });
+const light = () => {
+  const R2 = M.R * M.R;
+  for (const o of TL) {
+    let l = 0;
+    if (lit) { const dx = o.cx - glw.x, dy = (o.cy - glw.y) * 1.25; l = Math.exp(-(dx * dx + dy * dy) / R2); if (l < .02) l = 0; }
+    if (Math.abs(l - o.l) > .008) { o.l = l; o.el.style.setProperty('--l', l.toFixed(3)); }
+  }
+};
+const paint = () => {
+  rmPerch.style.transform = `translate(${pos.x.toFixed(1)}px,${pos.y.toFixed(1)}px)`;
+  rmGlow.style.transform = `translate(${glw.x.toFixed(1)}px,${glw.y.toFixed(1)}px)`;
+  light();
+};
+const markRow = (r) => rowEls.forEach((el, i) => el.classList.toggle('on', i === r));
+const place = (r, instant) => {
+  const moved = r !== rowAt || !rowEls[r].classList.contains('on');
+  rowAt = r; markRow(r);
+  if (!M.ledge.length) return Promise.resolve();
+  if (moved && M.narrow) measure();
+  const to = spot(r);
+  cancelAnimationFrame(raf);
+  if (!pos || instant || reduce) { pos = { ...to }; glw = flameAt(pos); paint(); return Promise.resolve(); }
+  const from = { ...pos }, d = Math.hypot(to.x - from.x, to.y - from.y);
+  if (d < 1) return Promise.resolve();
+  // langer bij een grotere sprong, met een boog; ease-in-out zoals de rest van de pagina
+  const dur = Math.min(720, 380 + d * .9), lift = Math.min(54, 22 + d * .12);
+  const ease = (p) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const t0 = performance.now();
+  return new Promise((res) => {
+    let landed = false;
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur), e = ease(p);
+      pos.x = from.x + (to.x - from.x) * e;
+      pos.y = from.y + (to.y - from.y) * e - lift * Math.sin(Math.PI * p);
+      const f = flameAt(pos);
+      glw.x += (f.x - glw.x) * .2; glw.y += (f.y - glw.y) * .2;
+      paint();
+      if (p >= 1 && !landed) { landed = true; res(); }
+      if (p < 1 || Math.hypot(f.x - glw.x, f.y - glw.y) > .5) raf = requestAnimationFrame(step);
+      else { glw = f; paint(); }
+    };
+    raf = requestAnimationFrame(step);
+  });
+};
+
+/* uitlezing */
+let sel = null;                     // {kind:'tile', o} of {kind:'row', r}
+const show = (it, flash) => {
+  if (!it) {
+    rmSt.hidden = true; rmText.textContent = SUMLINE;
+    rmWhere.textContent = ''; rmSub.textContent = 'Tik een tegel aan om te lezen wat het is.';
+  } else if (it.kind === 'row') {
+    const R = RM[it.r];
+    rmSt.hidden = true; rmText.textContent = R.regel + (R.extra ? ' ' + R.extra : '');
+    rmWhere.textContent = R.stat; rmSub.textContent = `${R.key} · ${R.kop}`;
+  } else {
+    const { R, x } = it.o;
+    rmSt.hidden = false; rmSt.className = 'st ' + x.st; rmSt.textContent = x.st;
+    rmText.textContent = x.t || 'Dit punt staat hier niet los beschreven.';
+    rmWhere.textContent = R.stat; rmSub.textContent = `${R.key} · ${R.kop}`;
+  }
+  if (flash && !reduce) { rmOut.classList.remove('flash'); void rmOut.offsetWidth; rmOut.classList.add('flash'); }
+};
+const markSel = () => {
+  TL.forEach((o) => o.el.classList.toggle('sel', !!sel && sel.kind === 'tile' && sel.o === o));
+  metaEls.forEach((m, i) => m.setAttribute('aria-pressed', String(!!sel && sel.kind === 'row' && sel.r === i)));
+};
+
+/* aanwijzen (hover, focus) leest en verplaatst; kiezen (tik, Enter) laat hem ook iets doen */
+let tok = 0, dwellT = 0;
+const go = async (it, play) => {
+  const my = ++tok, r = it.kind === 'row' ? it.r : it.o.r;
+  clearTimeout(dwellT);
+  if (active !== 'straks') { place(r, true); return; }
+  const moving = r !== rowAt;
+  if (moving && !reduce) G.play('idle_hop', { interrupt: true });
+  await place(r);
+  if (my !== tok || !play || active !== 'straks') return;
+  G.play(it.kind === 'row' ? 'idle_flamegaze' : clipOf(it.o.x), { interrupt: true });
+};
+const choose = (it) => {
+  sel = it; markSel(); show(it, true);
+  rmLive.textContent = (it.kind === 'tile' ? it.o.x.st + ': ' : '') + rmText.textContent;
+  go(it, true);
+};
+const roveTo = (o) => {
+  TL.forEach((t) => { t.el.tabIndex = t === o ? 0 : -1; });
+  o.el.focus();
+};
+
+wall.addEventListener('click', (e) => {
+  const m = e.target.closest('.rmeta');
+  if (m) { choose({ kind: 'row', r: +m.dataset.r }); return; }
+  let o = tlOf.get(e.target.closest('.tl'));
+  if (!o && e.detail && !e.target.closest('.grogg')) {
+    // op een telefoon zijn de tegels klein: een tik ernaast telt voor de dichtstbijzijnde
+    const wr = wall.getBoundingClientRect(), px = e.clientX - wr.left, py = e.clientY - wr.top;
+    let best = null, bd = 22 * 22;
+    for (const t of TL) { const d = (t.cx - px) ** 2 + (t.cy - py) ** 2; if (d < bd) { bd = d; best = t; } }
+    o = best;
+  }
+  if (!o) return;
+  TL.forEach((t) => { t.el.tabIndex = t === o ? 0 : -1; });
+  choose({ kind: 'tile', o });
+});
+wall.addEventListener('pointerover', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const o = tlOf.get(e.target.closest('.tl')), m = e.target.closest('.rmeta');
+  const it = o ? { kind: 'tile', o } : m ? { kind: 'row', r: +m.dataset.r } : null;
+  if (!it) return;
+  show(it, false);
+  clearTimeout(dwellT);
+  const r = o ? o.r : it.r;
+  if (r !== rowAt) dwellT = setTimeout(() => go(it, false), 260);     // pas na even stilhouden: geen gespring bij langs bewegen
+});
+wall.addEventListener('pointerleave', () => { clearTimeout(dwellT); show(sel, false); });
+wall.addEventListener('focusin', (e) => {
+  if (!e.target.matches(':focus-visible')) return;                   // alleen toetsenbord: een klik regelt het zelf
+  const o = tlOf.get(e.target), m = e.target.closest('.rmeta');
+  const it = o ? { kind: 'tile', o } : m ? { kind: 'row', r: +m.dataset.r } : null;
+  if (it) { show(it, false); go(it, false); }
+});
+wall.addEventListener('focusout', (e) => { if (!wall.contains(e.relatedTarget)) show(sel, false); });
+wall.addEventListener('keydown', (e) => {
+  const o = tlOf.get(e.target); if (!o) return;
+  let n = null;
+  if (e.key === 'Home' || e.key === 'End') {
+    const row = TL.filter((t) => t.r === o.r).sort((a, b) => a.cx - b.cx || a.cy - b.cy);
+    n = e.key === 'Home' ? row[0] : row[row.length - 1];
+  } else {
+    const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!dir) return;
+    // dichtstbijzijnde tegel in die richting, zoals je hem ziet (de baan van Grogg tel je over)
+    let bs = Infinity;
+    for (const t of TL) {
+      if (t === o) continue;
+      const dx = t.cx - o.cx, dy = t.cy - o.cy, along = dx * dir[0] + dy * dir[1], across = Math.abs(dx * dir[1] - dy * dir[0]);
+      if (along <= 1) continue;
+      const sc = along + across * (dir[0] ? 4 : .6);
+      if (sc < bs) { bs = sc; n = t; }
+    }
+  }
+  if (n) { e.preventDefault(); roveTo(n); }
+});
+
+// alleen een andere breedte vraagt een nieuwe indeling; hoogteverschillen van de eigen rij meet place() zelf
+new ResizeObserver(() => { if (wall.clientWidth !== M.w) layout(); }).observe(wall);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { M.w = 0; layout(); });
+show(null);
+S.straks = {
+  follow: false,
+  enter() { lit = true; wall.classList.add('here'); G.flame(2); layout(); },
+  leave() { lit = false; tok++; clearTimeout(dwellT); cancelAnimationFrame(raf); wall.classList.remove('here'); if (glw) light(); },
+};
 
 /* =====================================================================
    11. tagline, zichtbaarheid, starten
