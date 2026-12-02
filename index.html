@@ -1636,16 +1636,6 @@ const start = () => {
   }).catch((e) => console.warn('Grogg laadt niet', e));
 };
 start();
-
-// testhaak voor de keuring
-window.__tb = {
-  get g() { return g; }, dm, H, fire, knalCount,
-  simDag(n = 200, min = 750, kind = 'weekend', sint = false) {
-    const out = { sint: 0, pool: 0, bag: 0 };
-    for (let i = 0; i < n; i++) out[dagChoose(min, kind, sint, () => 'gewoon').from]++;
-    return out;
-  },
-};
 })();
 </script>
 </body>
