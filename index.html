@@ -1,0 +1,1652 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tokenburner 4000: je bureaumaatje voor Claude · prulwerk.nl</title>
+<meta name="description" content="Tokenburner 4000 zet Grogg, een bureaumaatje, in de hoek van je Mac-scherm. Hij reageert op je Claude-sessies, kent de dag van de week en wordt ongeduldig bij lange beurten. Hij is nog niet te downloaden.">
+<meta property="og:title" content="Tokenburner 4000: je bureaumaatje voor Claude">
+<meta property="og:description" content="Grogg reageert op je Claude-sessies: hij werkt mee, wacht mee en wordt ongeduldig als een beurt lang duurt. Hier zie je wat hij doet en wat nog komt.">
+<meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F4F1" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#050505; --card:#101010; --card2:#191919; --line:#262626;
+  --text:#F2F2F0; --text2:#9A9A96; --label:#8A8A85; --dim:#B4B4AE; --lit:#FFE7AE;
+  --lime:#C9F531; --focus:#C9F531; --ink:#12120F;
+  --f1:#FFD84D; --f2:#FFA51F; --f3:#FF6A1A;
+  --edge:#6A6A64;
+  /* knal en eilandje, kleuren uit de app */
+  --k-cream:rgb(255 243 214); --k-flame:rgb(247 176 94); --k-ember:rgb(240 137 95); --k-pale:rgb(255 226 168);
+  --k-soot:rgb(90 36 16); --k-crack:rgb(58 54 49 / .85); --k-white:rgb(255 255 255 / .7);
+  --k-scorch0:rgb(58 30 14 / .82); --k-scorch1:rgb(120 60 25 / .4); --k-scorch2:rgb(120 60 25 / 0);
+  --isl:rgb(0 0 0); --isl-fg:rgb(255 255 255); --isl-flame:rgb(255 149 51); --isl-orange:rgb(255 149 0);
+  --win:#191919; --win-bar:#262626;
+  --ease-out:cubic-bezier(.23,1,.32,1); --ease-in-out:cubic-bezier(.77,0,.175,1); --ease-drawer:cubic-bezier(.32,.72,0,1);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --r1:8px; --r2:12px; --r3:20px;
+  color-scheme:dark;
+  box-sizing:border-box;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --page:#F4F4F1; --card:#FFFFFF; --card2:#EDEDE9; --line:#E3E3DD;
+    --text:#12120F; --text2:#5A5A55; --label:#6A6A64; --dim:#4E4E48; --lit:#12120F; --focus:#718F00;
+    --edge:#8A8A85; --win:#F4F4F1; --win-bar:#E3E3DD;
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --page:#F4F4F1; --card:#FFFFFF; --card2:#EDEDE9; --line:#E3E3DD;
+  --text:#12120F; --text2:#5A5A55; --label:#6A6A64; --dim:#4E4E48; --lit:#12120F; --focus:#718F00;
+  --edge:#8A8A85; --win:#F4F4F1; --win-bar:#E3E3DD;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--page);color:var(--text);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+button{font:inherit;color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;line-height:1.45}
+.big{font-family:Archivo,system-ui,sans-serif;font-weight:900;letter-spacing:-.035em;line-height:.94;margin:0;text-wrap:balance}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--text);color:var(--page);padding:10px 14px;border-radius:var(--r1);font-weight:600}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + 12px)}
+p{margin:0}
+
+/* ---------- bar ---------- */
+.bar{position:absolute;inset:env(safe-area-inset-top,0px) 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;gap:12px}
+.wm{font-family:Archivo,sans-serif;font-weight:900;font-size:18px;letter-spacing:-.035em;text-decoration:none;color:var(--text);padding:6px 0}
+.wm span{color:var(--lime)}
+.bar .mono{color:var(--label)}
+
+/* ---------- knoppen ---------- */
+.btn{display:inline-flex;align-items:center;gap:var(--s2);min-height:48px;padding:0 var(--s5);border:0;border-radius:var(--r2);background:var(--f2);color:var(--ink);font:600 16px/1.15 "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer;transition:transform 140ms var(--ease-out),background-color 200ms ease;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation;text-align:left}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--ink)}
+.btn.ghost[aria-pressed="true"]{background:var(--text);color:var(--page);box-shadow:none}
+.btn.small{min-height:44px;padding:0 var(--s4);font-size:14.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){.btn:not(:disabled):hover{background:var(--f1)}.btn.ghost:not(:disabled):hover{background:var(--card2)}.btn.ghost[aria-pressed="true"]:hover{background:var(--text)}}
+
+/* ---------- Grogg en zijn podia ---------- */
+.perch{position:relative;flex:none;width:var(--pw);aspect-ratio:176/144}
+.grogg{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;margin:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:var(--r2);z-index:2}
+.grogg canvas,.grogg img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.grogg:focus-visible{outline-offset:-2px}
+.bubble{position:absolute;left:0;top:0;z-index:6;pointer-events:none;background:var(--text);color:var(--page);padding:6px 9px;border-radius:9px 9px 9px 3px;white-space:nowrap;opacity:0;transform:translate(8px,-100%);transition:opacity 200ms ease;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.3}
+.bubble.on{opacity:1}
+.perch.right .bubble{border-radius:9px 9px 3px 9px;transform:translate(calc(-100% - 8px),-100%)}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;gap:var(--s5);padding:84px 16px 0;position:relative}
+.hero h1{font-size:clamp(48px,14.5vw,168px);max-width:9ch}
+.herorow{display:grid;gap:var(--s5);align-items:end}
+.pitch{display:grid;gap:var(--s4);align-content:end;max-width:34rem}
+.pitch p.lead{color:var(--text2);max-width:32ch;text-wrap:pretty}
+.pitch .note{color:var(--label)}
+.heroperch{display:grid;justify-items:end;gap:var(--s3)}
+#perchTop{--pw:min(84vw,330px)}
+.hints{list-style:none;margin:0;padding:0;display:grid;gap:4px;color:var(--label);justify-self:stretch;max-width:44ch;margin-left:auto}
+.hints li{min-height:1.45em}
+.status{color:var(--label)}
+.status b{font-weight:500;color:var(--text)}
+.desk{margin:0 -16px;padding:12px 16px 14px;border-top:1px solid var(--line);color:var(--label);display:flex;gap:var(--s2) var(--s4);justify-content:space-between;flex-wrap:wrap}
+
+/* ---------- tagline ---------- */
+.tag{padding:var(--s9) 16px;max-width:1120px;margin:0 auto}
+.tag p{font-size:clamp(36px,9.4vw,104px);max-width:13ch}
+.tag span{opacity:.26;transition:opacity 700ms var(--ease-out)}
+.tag span.on{opacity:1}
+
+/* ---------- secties ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.sec{padding:var(--s9) 0;border-top:1px solid var(--line);display:grid;gap:var(--s5);align-items:start}
+.sec h2{font-size:clamp(34px,8vw,76px);max-width:14ch}
+.lede{max-width:46ch;color:var(--text2);text-wrap:pretty}
+.col{display:grid;gap:var(--s5);align-content:start;min-width:0}
+.prose{display:grid;gap:var(--s4);max-width:46ch;color:var(--text2)}
+.prose p{text-wrap:pretty}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3);max-width:46ch;color:var(--text2)}
+.notes li{padding-left:18px;position:relative}
+.notes li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--f2)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r3);display:grid;min-width:0}
+.panel.device{padding:var(--s2);gap:0}
+.screen{position:relative;display:grid;gap:var(--s3);background:var(--page);border-radius:calc(var(--r3) - var(--s2));padding:var(--s3) var(--s3) var(--s2) var(--s4);box-shadow:inset 0 0 0 1px var(--line)}
+.screen .tagline{display:flex;justify-content:space-between;gap:var(--s3);color:var(--label)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:end}
+.stage .out{align-self:center;display:grid;gap:var(--s2);min-width:0}
+.verdict{color:var(--text);text-wrap:pretty}
+.stat{color:var(--label)}
+.stat b{font-weight:500;color:var(--text)}
+.panel.device>.screen.pin{position:sticky;top:6px;z-index:4}
+.inner{padding:var(--s5) var(--s4) var(--s4);display:grid;gap:var(--s5)}
+.cap{color:var(--label);margin:0}
+.inapp{color:var(--text2);font-size:15px;border-top:1px solid var(--line);padding-top:var(--s4)}
+.inapp b{font-weight:600;color:var(--text)}
+.perch,.klas{--pw:180px}
+@media (max-width:560px){
+  .stage{grid-template-columns:1fr}
+  .stage .perch,.stage .klas{justify-self:end}
+  .knalstage{min-height:200px}.cwin{min-height:170px}
+  .knalstage .perch{--pw:150px}
+}
+
+/* chats */
+.chat{display:grid;gap:var(--s3);padding-bottom:var(--s5);border-bottom:1px solid var(--line)}
+.chat legend{padding:0;margin-bottom:var(--s3);color:var(--label);display:flex;gap:var(--s2);align-items:center}
+.chat legend::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--line);transition:background-color 200ms ease}
+.chat.win legend{color:var(--text)}.chat.win legend::before{background:var(--f2)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:block;padding:12px 13px;border-radius:var(--r1);background:var(--card2);color:var(--text2);font-size:14.5px;line-height:1.2;transition:background-color 160ms ease,color 160ms ease,transform 140ms var(--ease-out)}
+.chips input:checked+span{background:var(--text);color:var(--page)}
+.chips input:focus-visible+span{outline:2px solid var(--focus);outline-offset:2px}
+.chips input:disabled+span{opacity:.45;cursor:not-allowed}
+.chips label:active span{transform:scale(.97)}
+.btnrow{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.stepper{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3)}
+.stepper output{font:500 15px/1 "JetBrains Mono",monospace;min-width:2ch;text-align:center}
+.klas{position:relative;width:calc(var(--pw) * 200 / 176);aspect-ratio:200/150;flex:none}
+.klas .perch{position:absolute;left:6%;top:4%;width:88%}
+.kid{position:absolute;width:calc(88% * .42);aspect-ratio:176/144;translate:-50% -50%;pointer-events:none;transition:scale 300ms var(--ease-out);z-index:3}
+.kid canvas{width:100%;height:100%;display:block}
+.kid.k0{left:13%;top:79.8%}
+.kid.k1{left:87%;top:79.8%}
+.kid.k1 canvas{transform:scaleX(-1)}
+.kid.k2{left:22%;top:69.8%;width:calc(88% * .33);z-index:1}
+.kid.pop{scale:.05}
+details{border-top:1px solid var(--line);padding-top:var(--s4)}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details ol{margin:var(--s3) 0 0;padding-left:1.4em;display:grid;gap:6px;color:var(--text2)}
+
+/* switches */
+.sw{display:grid;grid-template-columns:1fr auto;gap:4px var(--s4);align-items:center;padding:var(--s3) 0;border-bottom:1px solid var(--line);cursor:pointer}
+.sw:last-child{border-bottom:0}
+.sw small{grid-column:1;color:var(--text2);font-size:14.5px}
+.sw input{grid-row:1/3;grid-column:2;-webkit-appearance:none;appearance:none;width:56px;height:34px;border-radius:17px;background:var(--card2);box-shadow:inset 0 0 0 1.5px var(--edge);margin:0;position:relative;cursor:pointer;transition:background-color 200ms ease}
+.sw input::after{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:13px;background:var(--text);transition:transform 260ms var(--ease-drawer)}
+.sw input:checked{background:var(--f2);box-shadow:none}
+.sw input:checked::after{transform:translateX(22px);background:var(--ink)}
+.sw input:disabled{opacity:.4;cursor:not-allowed}
+.sw:has(input:disabled){cursor:not-allowed}
+.sws{display:grid}
+
+/* acties */
+.acts{display:grid;gap:var(--s2)}
+.act{display:grid;gap:2px;width:100%;padding:12px 14px;border:0;border-radius:var(--r1);background:var(--card2);text-align:left;cursor:pointer;transition:transform 140ms var(--ease-out),background-color 160ms ease}
+.act:active{transform:scale(.985)}
+.act .mono{color:var(--label)}
+.act[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--f2)}
+@media (hover:hover) and (pointer:fine){.act:hover{background:var(--line)}}
+
+/* dag */
+.now{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(48px,14vw,96px);letter-spacing:-.05em;line-height:.86;font-variant-numeric:tabular-nums}
+.now small{display:block;font:500 13px/1.4 "JetBrains Mono",monospace;letter-spacing:0;color:var(--label);margin-bottom:10px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:grab;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--f2) calc(var(--v,0)*100%),var(--edge) 0)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--edge)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--f2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:8px;background:var(--text);border:0}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:8px;background:var(--text);border:0}
+.marks{position:relative;height:34px;color:var(--label);margin:-6px 14px 0}
+.marks span{position:absolute;left:calc(var(--at)*100%);translate:-50% 0;white-space:nowrap;padding-top:9px}
+.marks span::before{content:"";position:absolute;left:50%;top:0;width:1.5px;height:6px;background:var(--label)}
+.marks span:last-child{translate:-80% 0}.marks span:last-child::before{left:80%}
+.pick{display:inline-block;padding:6px 10px;border-radius:var(--r1);background:var(--card2);color:var(--text2)}
+
+/* humeur */
+.steps{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);color:var(--label);margin:0;padding:0;list-style:none}
+.steps li.on{color:var(--text)}
+.steps li.on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--f3);margin-right:7px;vertical-align:1px}
+.clock{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(64px,19vw,140px);line-height:.86;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.knalstage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:end;min-height:250px}
+.cwin{align-self:stretch;min-height:220px;border-radius:10px;background:var(--win);box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+.cwin .barr{display:flex;gap:6px;align-items:center;padding:7px 10px;background:var(--win-bar);color:var(--label)}
+.cwin .barr i{width:8px;height:8px;border-radius:50%;background:var(--edge)}
+.cwin .barr span{margin-left:6px}
+.cwin .body{padding:12px;display:grid;gap:7px;align-content:start}
+.cwin .body i{display:block;height:7px;border-radius:4px;background:var(--line)}
+.knal{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:5}
+.knal *{position:absolute;pointer-events:none}
+.kb{width:44px;height:44px;margin:-22px 0 0 -22px;filter:drop-shadow(0 0 8px var(--k-flame))}
+.kb b{position:absolute;display:block}
+.sq{display:block}
+.kw{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(40px,11vw,68px);line-height:1;letter-spacing:-.02em;white-space:nowrap;color:var(--k-flame);
+  text-shadow:4.5px 4.5px 0 var(--k-soot),-2px 2px 0 var(--k-soot),2px 2px 0 var(--k-soot),-2px -2px 0 var(--k-soot),2px -2px 0 var(--k-soot),0 -2.5px 0 var(--k-soot),0 2.5px 0 var(--k-soot),2.5px 0 0 var(--k-soot),-2.5px 0 0 var(--k-soot)}
+.knalscreen{overflow:visible}
+
+/* manieren */
+.mscreen{position:relative;overflow:hidden;padding-top:0}
+.mtop{position:relative;height:38px;margin:0 calc(var(--s3) * -1) 0 calc(var(--s4) * -1);display:flex;justify-content:center}
+.notch{position:relative;display:flex;align-items:stretch;height:30px;color:var(--isl-fg)}
+.notch .hole{width:110px;background:var(--isl);border-radius:0 0 11px 11px}
+.island{position:absolute;inset:0 -44px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;background:var(--isl);border-radius:0 0 11px 11px;border:0;padding:0;cursor:pointer;opacity:0;transition:opacity 250ms ease;visibility:hidden}
+.island.on{opacity:1;visibility:visible;transition:opacity 300ms ease}
+.island svg{justify-self:center;display:block}
+.island .fl{fill:var(--isl-flame);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.island .sym{fill:var(--isl-fg)}
+.island .sym.or{fill:var(--isl-orange)}
+.island:focus-visible{outline-offset:2px}
+.mperch{overflow:hidden;border-bottom:2px solid transparent;transition:border-color 200ms ease}
+.mperch .grogg{transition:transform 450ms var(--ease-in-out)}
+.mperch.peek{border-bottom-color:var(--edge)}
+.mperch.peek .grogg{transform:translateY(34.7%)}
+
+/* groeien */
+.chipbtns{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+
+/* roadmap */
+.legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);color:var(--text2);list-style:none;margin:0;padding:0;font-size:15px}
+.legend li{display:flex;gap:var(--s2);align-items:center}
+.bl{display:inline-block;width:14px;height:14px;border-radius:3px;flex:none}
+.bl.af{background:var(--f2)}
+.bl.deels{background:linear-gradient(90deg,var(--f2) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--f2)}
+.bl.gepland{box-shadow:inset 0 0 0 1.5px var(--edge)}
+.phases{display:grid;gap:var(--s4)}
+.phase{padding:var(--s5) var(--s4);gap:var(--s3)}
+.phase h3{margin:0;font:600 20px/1.25 "Instrument Sans",sans-serif}
+.phase .mono.lbl{color:var(--label)}
+.phase p{color:var(--text2)}
+.blocks{display:flex;flex-wrap:wrap;gap:4px}
+.phase details{margin-top:var(--s2)}
+.ex{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:6px}
+.ex li>*{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);align-items:baseline;width:100%;text-align:left;padding:8px 10px;border-radius:var(--r1);background:none;border:0;color:var(--text2);font-size:15.5px;line-height:1.4}
+.ex li>button{cursor:pointer;background:var(--card2);color:var(--text)}
+@media (hover:hover) and (pointer:fine){.ex li>button:hover{background:var(--line)}}
+.ex .clip{display:block;color:var(--label);margin-top:2px}
+.st{font:500 11.5px/1 "JetBrains Mono",monospace;padding:4px 6px;border-radius:5px;white-space:nowrap}
+.st.af{background:var(--f2);color:var(--ink)}
+.st.deels{box-shadow:inset 0 0 0 1.5px var(--f2);color:var(--text)}
+.st.gepland{box-shadow:inset 0 0 0 1.5px var(--edge);color:var(--text2)}
+.never5{margin:0;padding-left:1.3em;display:grid;gap:var(--s2);color:var(--text2);max-width:52ch}
+.never5 li{padding-left:4px}
+.roadstage{padding:var(--s3)}
+.sticky{position:sticky;top:8px;z-index:4}
+
+/* privacy */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:var(--s6) var(--s7)}
+.cols h3{margin:0 0 4px;font:600 16px/1.3 "Instrument Sans",sans-serif}
+.cols .sub{color:var(--label);margin-bottom:var(--s3)}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--text2)}
+.cols .never li{text-decoration:line-through;text-decoration-color:var(--f3);text-decoration-thickness:2px}
+.cols .then{margin-top:var(--s4);color:var(--text2)}
+.small{color:var(--label);max-width:60ch}
+.rest{display:flex;justify-content:flex-end}
+
+footer{max-width:1120px;margin:0 auto;padding:var(--s6) 16px var(--s7);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;color:var(--label)}
+
+@media (min-width:860px){
+  .bar,.hero{padding-inline:48px}.wrap,.tag,footer{padding-inline:48px}
+  .hero{padding-top:112px}
+  .hero h1{font-size:clamp(96px,10.4vw,188px);max-width:9.4em}
+  .herorow{grid-template-columns:minmax(0,1fr) auto;column-gap:48px}
+  .pitch p.lead{font-size:19px}
+  #perchTop{--pw:380px}
+  .desk{margin-inline:-48px;padding-inline:48px}
+  .sec{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--s8)}
+  .sec>.col.l{grid-column:1}.sec>.col.r{grid-column:2}
+  #straks{grid-template-rows:auto auto 1fr}
+  .roadpod{grid-column:1;grid-row:2}.roadcol{grid-row:1/span 3}
+  .perch,.klas{--pw:210px}
+  .stickycol{position:sticky;top:24px}
+}
+@media (max-width:859px){
+  .sticky{top:4px}
+  .roadstage .perch{--pw:150px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
+  .tag span{opacity:1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#doet-mee">Naar de inhoud</a>
+<header class="bar">
+  <a class="wm" href="https://prulwerk.nl/">prulwerk<span>.nl</span></a>
+  <span class="mono">Tokenburner 4000</span>
+</header>
+
+<!-- De ene Grogg. Het script zet hem op het podium van de sectie die in beeld is. -->
+<template id="groggTpl">
+  <button class="grogg" id="grogg" type="button" aria-label="Grogg, een voxelfiguurtje. Beweeg je muis, klik of sleep een bestand op hem."><img src="sprites/hold_stand.webp" alt="" id="groggStill"><canvas id="groggCanvas" aria-hidden="true"></canvas></button>
+  <span class="bubble" id="bubble" aria-hidden="true"></span>
+</template>
+<p class="sr" id="says" aria-live="polite"></p>
+
+<main id="main">
+<section class="hero" id="top" data-sec="top">
+  <h1 class="big">Je bureau&shy;maatje doet mee.</h1>
+  <div class="herorow">
+    <div class="pitch">
+      <p class="lead">Tokenburner 4000 zet Grogg in de hoek van je scherm. Werkt Claude, dan werkt hij. Wacht Claude op jou, dan laat hij dat merken.</p>
+      <div><a class="btn" href="#doet-mee">Kijk wat hij doet</a></div>
+      <p class="note mono">Er is nog geen download.</p>
+      <noscript><p class="note mono">De demo's op deze pagina hebben JavaScript nodig.</p></noscript>
+    </div>
+    <div class="heroperch">
+      <div class="perch right" id="perchTop" data-perch="top"></div>
+      <p class="status mono" id="topStatus" aria-live="polite"></p>
+      <ul class="hints mono">
+        <li id="hint1">Beweeg je muis. Zijn ogen volgen die.</li>
+        <li>Kijk je boven hem langs, dan gaat hij op zijn tenen staan.</li>
+        <li>Klik op hem, of sleep een bestand op hem. Vier keer snel klikken geeft zijn afterburner.</li>
+      </ul>
+      <p class="sr" id="hintLive" aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="desk mono"><span>Dit is de echte Grogg uit de app. De bediening op deze pagina is een demo.</span><span>macOS 14 of nieuwer · Swift · geen externe bibliotheken</span></p>
+</section>
+
+<section class="tag" id="tag" data-sec="tag" aria-label="In één zin">
+  <p class="big">Hij vraagt niks van je. Geen voeren, geen verzorgen. Hij leeft van je werk.</p>
+</section>
+
+<div class="wrap">
+
+  <!-- ======================= 3. doet mee ======================= -->
+  <section class="sec" id="doet-mee" data-sec="doet-mee">
+    <div class="col l stickycol">
+      <h2 class="big">Bij drie chats kiest hij één ding.</h2>
+      <p class="lede">Je hebt vaak meer dan één chat open. Grogg laat steeds één ding zien, en de app kiest met vaste regels welk. Zet de chats hieronder aan het werk en kijk wie wint.</p>
+      <p class="lede">Hij volgt Claude Code in de terminal en de Code-tab, Cowork-taken en gewone chats in de Claude-app. Bij gewone chats ziet hij vooral dat Claude antwoordt en hoeveel tokens er binnenkomen.</p>
+    </div>
+    <div class="col r">
+      <div class="panel device">
+        <div class="screen pin">
+          <p class="tagline mono"><span>Demo</span></p>
+          <div class="stage">
+            <div class="out" aria-live="polite">
+              <p class="verdict" id="dmVerdict">Geen chat doet iets. Hij is wakker en wacht.</p>
+              <p class="stat mono" id="dmStat">Status in de app: <b>Wakker</b></p>
+              <p class="stat mono" id="dmKids"></p>
+              <p class="stat mono" id="dmHint"></p>
+            </div>
+            <div class="klas" id="klas">
+              <div class="perch" data-perch="doet-mee"></div>
+            </div>
+          </div>
+        </div>
+        <div class="inner" id="dmControls">
+          <p class="cap mono">Demo-bediening: wat doet elke chat?</p>
+          <fieldset class="chat" data-i="0"><legend class="mono">chat 1</legend><div class="chips"></div></fieldset>
+          <fieldset class="chat" data-i="1"><legend class="mono">chat 2</legend><div class="chips"></div></fieldset>
+          <fieldset class="chat" data-i="2"><legend class="mono">chat 3</legend><div class="chips"></div></fieldset>
+          <p class="cap mono">Demo-bediening: wat gebeurt er daarbuiten?</p>
+          <div class="sws">
+            <label class="sw"><span>Tokens stromen binnen</span><input type="checkbox" role="switch" autocomplete="off" id="swTokens"></label>
+            <label class="sw"><span>Geen internet</span><input type="checkbox" role="switch" autocomplete="off" id="swOffline"></label>
+            <label class="sw"><span>Rate limit</span><input type="checkbox" role="switch" autocomplete="off" id="swRate"></label>
+            <label class="sw"><span>Al 5 minuten niets gebeurd</span><small id="swIdleWhy"></small><input type="checkbox" role="switch" autocomplete="off" id="swIdle" aria-describedby="swIdleWhy"></label>
+          </div>
+          <div class="btnrow">
+            <button class="btn ghost small" type="button" data-once="proud">Claude is klaar</button>
+            <button class="btn ghost small" type="button" data-once="confused">Twee fouten kort na elkaar</button>
+            <button class="btn ghost small" type="button" data-once="shake">Context wordt samengevat</button>
+          </div>
+          <div class="stepper" role="group" aria-labelledby="subLbl">
+            <span id="subLbl">Subagents</span>
+            <button class="btn ghost small" type="button" id="subDown">Laat er een klaar zijn</button>
+            <output id="subN" aria-live="polite">0</output>
+            <button class="btn ghost small" type="button" id="subUp">Start er een</button>
+          </div>
+          <p class="inapp"><b>In de app:</b> Hij merkt dit zelf, uit hooks, logs en de Claude-app. Alleen chats met activiteit in de laatste 10 minuten tellen mee. Wacht een chat op je, dan opent een klik op Grogg die chat.</p>
+        </div>
+      </div>
+      <details>
+        <summary>De volledige rangorde</summary>
+        <p class="lede" style="margin-top:12px">Zo kiest de app.</p>
+        <ol>
+          <li>Gepauzeerd via het menu.</li>
+          <li>Een chat wacht op toestemming.</li>
+          <li>Een chat stelt een vraag.</li>
+          <li>Geen internet en 30 seconden niets gebeurd.</li>
+          <li>Rate limit.</li>
+          <li>Een eenmalige reactie: trots, verward, compaction, afterburner.</li>
+          <li>Werk: Bash gaat voor typen, typen voor lezen, lezen voor tokens verbranden, dat voor nadenken.</li>
+          <li>Wakker, tot 5 minuten zonder activiteit.</li>
+          <li>Slapen.</li>
+        </ol>
+      </details>
+      <p class="lede">Zit je weeklimiet op 90 procent of hoger, dan is hij ook moe als Claude niets doet.</p>
+      <p class="lede">Start Claude een subagent, dan wijst Grogg een plek aan en komt daar een mini-Grogg te staan. Er staan er hooguit drie. Grogg geeft les: hij beantwoordt een opgestoken hand en juicht als een leerling klaar is.</p>
+    </div>
+  </section>
+
+  <!-- ======================= 4. acties ======================= -->
+  <section class="sec" id="acties" data-sec="acties">
+    <div class="col l stickycol">
+      <h2 class="big">Bij sommige tools doet hij iets eigens.</h2>
+      <p class="lede">De app kent regels. Een regel koppelt een tool of commando aan een beweging. Kies hieronder wat Claude doet.</p>
+      <ul class="notes">
+        <li>Voor deze zeven ligt de wachttijd tussen 1 en 5 minuten en de daglimiet tussen 10 en 40 keer per dag.</li>
+        <li>Wachttijd en daglimiet tellen pas als de beweging echt te zien was. Een wens die niet op het scherm kwam, kost niets.</li>
+        <li>In een call, tijdens presenteren en met Beweging verminderen speelt geen enkele regel.</li>
+        <li>Een regelbeweging speelt uit. Gewone werkwissels breken hem niet af, alleen dringende staten zoals wachten op jou.</li>
+        <li>Eigen regels zet je zelf in een JSON-bestand in <span class="mono">~/.tokenburner</span>.</li>
+        <li>Deze bewegingen komen nooit willekeurig voorbij, alleen via regels.</li>
+      </ul>
+    </div>
+    <div class="col r">
+      <div class="panel device">
+        <div class="screen pin">
+          <p class="tagline mono"><span>Demo</span></p>
+          <div class="stage">
+            <div class="out" aria-live="polite">
+              <p class="verdict" id="acVerdict">Kies hieronder wat Claude doet.</p>
+              <p class="stat mono" id="acDesc"></p>
+            </div>
+            <div class="perch" data-perch="acties"></div>
+          </div>
+        </div>
+        <div class="inner">
+          <p class="cap mono">Demo-bediening: wat doet Claude?</p>
+          <div class="acts" id="acts"></div>
+          <p class="inapp"><b>In de app:</b> Hij speelt de beweging vanzelf zodra Claude de tool gebruikt. Zo'n beweging wacht hooguit 12 seconden op een rustig moment. Wacht Claude op jou, dan gaat dat voor. Wachttijd en daglimiet gelden in de app wel, hier niet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 5. dag ======================= -->
+  <section class="sec day" id="dag" data-sec="dag">
+    <div class="col l stickycol">
+      <h2 class="big">Hij kent het uur en de dag.</h2>
+      <p class="lede">Doet Claude niets, dan kiest hij om de zoveel tijd iets te doen. Soms komt dat uit de pool van dit moment. Schuif door de dag. Hij staat op jouw klok van nu.</p>
+    </div>
+    <div class="col r">
+      <div class="panel device">
+        <div class="screen pin">
+          <p class="tagline mono"><span>Demo</span></p>
+          <div class="stage">
+            <div class="out">
+              <p class="now"><small id="nowDay">dinsdag</small><span id="nowTime">09:00</span></p>
+              <p class="mono"><span class="pick" id="dagPick" aria-live="polite">Laatste keuze: nog geen</span></p>
+            </div>
+            <div class="perch" data-perch="dag"></div>
+          </div>
+        </div>
+        <div class="inner">
+          <div>
+            <p class="cap mono">Demo-bediening: stel de klok in.</p>
+            <p class="cap mono">Hier kiest hij elke 4 seconden. In de app doet hij dat elke 14 tot 34 seconden.</p>
+          </div>
+          <div>
+            <label class="mono" for="time" style="color:var(--label)">Tijdstip</label>
+            <input type="range" autocomplete="off" id="time" min="0" max="1439" step="1" value="540" aria-valuetext="09:00">
+            <div class="marks mono" aria-hidden="true"><span style="--at:.2085">05:00</span><span style="--at:.5003">12:00</span><span style="--at:.667">16:00</span><span style="--at:.9798">23:30</span></div>
+          </div>
+          <fieldset><legend class="sr">Dag</legend><div class="chips" id="days">
+            <label><input type="radio" autocomplete="off" name="day" value="week" checked><span>doordeweeks</span></label>
+            <label><input type="radio" autocomplete="off" name="day" value="fri"><span>vrijdag</span></label>
+            <label><input type="radio" autocomplete="off" name="day" value="weekend"><span>weekend</span></label>
+          </div></fieldset>
+          <label class="sw"><span>Het is 5 december</span><input type="checkbox" role="switch" autocomplete="off" id="swSint"></label>
+          <p class="verdict" id="dagVerdict" aria-live="polite"></p>
+          <p class="inapp"><b>In de app:</b> De eerste keer dat hij op een dag in rust staat, rekt hij zich uit, op elk uur. Dit speelt alleen als Claude niets doet. Werk gaat voor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 6. humeur ======================= -->
+  <section class="sec" id="humeur" data-sec="humeur">
+    <div class="col l stickycol">
+      <h2 class="big">Duurt een beurt lang, dan wordt hij ongeduldig.</h2>
+      <p class="lede">Hij telt per beurt hoe lang Claude werkt. Wachten op jou telt niet mee. De langste beurt bepaalt wat hij doet.</p>
+      <ul class="steps mono" id="steps">
+        <li data-at="3">3 minuten werk: hij tikt met zijn voet. idle_tapfoot</li>
+        <li data-at="8">8 minuten werk: hij blaast in zijn vlam. idle_fanflame</li>
+        <li data-at="15">15 minuten werk: de knal, hooguit 2 keer per dag</li>
+      </ul>
+    </div>
+    <div class="col r">
+      <div class="panel device">
+        <div class="screen pin knalscreen" id="knalScreen">
+          <p class="tagline mono"><span>Demo</span></p>
+          <div class="knalstage">
+            <div class="cwin" id="cwin" aria-hidden="true">
+              <div class="barr mono"><i></i><i></i><i></i><span>Claude-venster (demo)</span></div>
+              <div class="body"><i style="width:82%"></i><i style="width:64%"></i><i style="width:74%"></i><i style="width:40%"></i></div>
+            </div>
+            <div class="perch right" data-perch="humeur"></div>
+          </div>
+          <div class="knal" id="knal" aria-hidden="true"></div>
+        </div>
+        <div class="inner">
+          <div aria-live="polite" style="display:grid;gap:var(--s2)">
+            <p class="clock" id="clock" aria-hidden="true">00:00</p>
+            <p class="verdict" id="hmVerdict">Laat Claude werken en kijk wat er gebeurt.</p>
+          </div>
+          <p class="cap mono">Demo-bediening: speel een lange beurt na.</p>
+          <div class="btnrow">
+            <button class="btn" type="button" id="hmWork" aria-pressed="false">Laat Claude werken</button>
+            <button class="btn ghost small" type="button" id="hmWait" aria-pressed="false">Claude wacht op toestemming</button>
+            <button class="btn ghost small" type="button" id="hmDone">Claude is klaar</button>
+            <button class="btn ghost small" type="button" id="hmReset">Dagteller terugzetten <span class="mono">alleen demo</span></button>
+          </div>
+          <p class="cap mono">Hier telt 1 seconde ruim 2 minuten. In de app duurt het echt 15 minuten.</p>
+          <p class="inapp"><b>In de app:</b> Hij mikt op je echte Claude-venster, hooguit zo'n 500 punten bij hem vandaan. Staat er geen op zijn scherm, dan gooit hij de vuurbal omhoog en vangt hem zelf.</p>
+        </div>
+      </div>
+      <ul class="notes">
+        <li>De knal ligt in een eigen doorzichtig venster. Je klikt er dwars doorheen, het staat niet in schermdelen en na ongeveer 3 seconden is het weg. Het Claude-venster zelf beweegt niet.</li>
+        <li>De knal komt niet tijdens een call of presenteren, niet met Beweging verminderen, en niet als je hem in het menu hebt uitgezet. Wacht hij op een moment waarop Grogg staat en werkt, dan vervalt hij na een minuut.</li>
+        <li>Na de knal stookt hij gewoon verder.</li>
+        <li>Zinnetjes komen niet bij elke beweging: hooguit één per 2 minuten. Het eerste zinnetje van een fase komt altijd.</li>
+        <li>Ongeduld staat standaard aan. In het menu zet je het uit, of alleen de zinnetjes, of alleen de knal. Met Beweging verminderen blijft alleen het zinnetje over.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================= 7. manieren ======================= -->
+  <section class="sec" id="manieren" data-sec="manieren">
+    <div class="col l stickycol">
+      <h2 class="big">Zit je in een call, dan houdt hij zich in.</h2>
+      <p class="lede">Hij kijkt elke 2 seconden of een camera of microfoon draait en of de app voorop een heel scherm vult. Meer hoeft hij niet te weten. Van die app ziet hij alleen welke het is, nooit wat erin staat.</p>
+      <p class="lede">Op een Mac met notch staat dan een eilandje rond de notch. Links zit zijn vlam, rechts een symbool voor wat Claude doet. Een klik opent de sessie die op je wacht. Het eilandje staat er ook als je Grogg in het menu verbergt.</p>
+      <p class="small mono">Grogg en het eilandje staan niet in schermdelen, voor zover macOS dat toelaat. De Claude-app zelf telt niet als presenteren.</p>
+    </div>
+    <div class="col r">
+      <div class="panel device">
+        <div class="screen mscreen pin">
+          <div class="mtop">
+            <div class="notch"><div class="hole"></div>
+              <button class="island" id="island" type="button" aria-label="Eilandje bij de notch" tabindex="-1">
+                <svg class="fl" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0.6c0.5 2.4 3.9 4.6 3.9 8.8A3.9 3.9 0 0 1 8 15.4a3.9 3.9 0 0 1-3.9-4.1c0-1.9 0.9-3 1.8-3.9 0 1.3 0.6 2.2 1.5 2.4C7.1 7.5 7.4 3.6 8 0.6z"/></svg>
+                <span></span>
+                <svg id="islSym" class="sym" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"></svg>
+              </button>
+            </div>
+          </div>
+          <p class="tagline mono"><span>Demo</span><span id="mNotchLbl"></span></p>
+          <div class="stage">
+            <div class="out" aria-live="polite">
+              <p class="verdict" id="mVerdict">Niemand kijkt mee. Hij doet gewoon.</p>
+              <p class="stat mono" id="mSym"></p>
+              <p class="stat mono" id="mHint"></p>
+            </div>
+            <div class="perch mperch" id="mPerch" data-perch="manieren"></div>
+          </div>
+        </div>
+        <div class="inner">
+          <p class="cap mono">Demo-bediening: wat doe jij?</p>
+          <div class="sws">
+            <label class="sw"><span>Ik zit in een call.</span><small>Camera of microfoon aan. Dicteren en een spraakmemo tellen ook.</small><input type="checkbox" role="switch" autocomplete="off" id="swCall"></label>
+            <label class="sw"><span>Een app vult mijn hele scherm.</span><small>Presenteren of een video op volledig scherm. Een gemaximaliseerd venster telt niet. Pas na 3 seconden telt het.</small><input type="checkbox" role="switch" autocomplete="off" id="swFull"></label>
+          </div>
+          <p class="cap mono">Hier kiest hij in een call elke 8 seconden iets. In de app doet hij dat elke 40 tot 80 seconden.</p>
+          <p class="inapp"><b>In de app:</b> Hij detecteert dit zelf. Er is geen schakelaar voor. Alleen het Debug-menu kan het nabootsen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 8. groeit ======================= -->
+  <section class="sec" id="groeit" data-sec="groeit">
+    <div class="col l">
+      <h2 class="big">Hij kan nieuwe bewegingen erbij krijgen.</h2>
+      <p class="lede">Groeien is optioneel. Een schakelaar in het menu, "Laat Grogg groeien", en een geplande Claude-taak die die schakelaar leest. De schakelaar zelf schrijft alleen een bestand. De taak doet het werk.</p>
+      <div class="prose">
+        <p>De taak probeert hooguit één nieuwe beweging per 20 uur. Niet elke poging levert iets op: een beweging kan door de keuring vallen of een run kan zonder budget stoppen.</p>
+        <p>Eén sessie coördineert: hij kiest een idee en beslist. Een tweede schrijft en rendert de beweging. Een derde keurt, mag alleen lezen en zegt pass of fail.</p>
+        <p>De keuring kijkt of er precies één beweging bij is gekomen, of hij doet wat het idee zei, of hij begint en eindigt in dezelfde stand, of niets buiten beeld valt en of hij leesbaar is op 120 punten.</p>
+        <p>De routine voegt alleen bewegingen toe. Ze raakt de code van de app niet, niet je hooks en niet je Claude-instellingen, en ze start de app niet opnieuw.</p>
+        <p>Elke run heeft een tokenbudget. Gaat een run eroverheen, dan draait een hook hem terug. Die hook kijkt bij elke tool-aanroep, dus het is een grens met terugdraaien, geen rem: een run kan er voorbij schieten.</p>
+        <p>Wat groeien kost, staat in het menu als "Groei deze maand". Onder "Nieuw · laat zien" speel je de laatste vijf aanwinsten meteen af.</p>
+        <p>Hij kijkt elke minuut of er een nieuw pakket is. Hij laadt dat door zichzelf kort opnieuw te starten, en alleen als hij slaapt, wakker staat, offline is of gepauzeerd.</p>
+      </div>
+    </div>
+    <div class="col r stickycol">
+      <div class="panel device">
+        <div class="screen">
+          <p class="tagline mono"><span>Demo</span></p>
+          <div class="stage">
+            <div class="out" aria-live="polite"><p class="verdict" id="grVerdict">Kies een gegroeide beweging.</p></div>
+            <div class="perch" data-perch="groeit"></div>
+          </div>
+        </div>
+        <div class="inner">
+          <p class="cap mono">Demo-bediening: speel een gegroeide beweging af.</p>
+          <div class="chipbtns" id="growChips"></div>
+          <p class="inapp"><b>In de app:</b> Een nieuwe beweging doet vanzelf mee zodra hij in het pakket zit. Er is geen nieuwe versie van de app voor nodig.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 9. straks ======================= -->
+  <section class="sec" id="straks" data-sec="straks">
+    <div class="col l">
+      <h2 class="big">Hij is nog niet af.</h2>
+      <p class="lede">Dit kan hij al, hier is hij mee bezig en dit komt nog. Gepland is geen belofte: er staat geen datum bij en de volgorde kan veranderen. Stand: december 2026.</p>
+      <ul class="legend">
+        <li><i class="bl af"></i>Gevuld blokje: af.</li>
+        <li><i class="bl deels"></i>Half blokje: deels, het gedrag zit erin maar de eigen spulletjes of animatie komen nog.</li>
+        <li><i class="bl gepland"></i>Leeg blokje: gepland.</li>
+      </ul>
+      <p class="small mono">Elk blokje is één punt van de lijst.</p>
+    </div>
+    <div class="panel device sticky roadpod">
+        <div class="screen roadstage">
+          <p class="tagline mono"><span>Demo</span></p>
+          <div class="stage">
+            <div class="out" aria-live="polite"><p class="cap mono">Demo-bediening: tik een voorbeeld aan.</p><p class="verdict" id="rmVerdict"></p></div>
+            <div class="perch" data-perch="straks"></div>
+          </div>
+        </div>
+    </div>
+    <div class="col r roadcol">
+      <div class="phases" id="phases"></div>
+      <div class="panel phase">
+        <p class="mono lbl">Jaarstrip</p>
+        <h3>Momenten in het jaar.</h3>
+        <p>Datums zijn kalender, geen belofte.</p>
+        <ul class="ex" id="year"></ul>
+      </div>
+      <div class="panel phase">
+        <h3>Wat hij nooit gaat doen</h3>
+        <ol class="never5">
+          <li>Hij haalt niets van internet, geen weer en geen nieuws. Hij controleert alleen of je online bent.</li>
+          <li>Hij maakt geen geluid.</li>
+          <li>Hij luistert je toetsenbord niet af.</li>
+          <li>Hij zeurt niet en onderbreekt je niet: zijn knal ligt doorzichtig boven je werk en je klikt er dwars doorheen.</li>
+          <li>De groeiroutine verandert alleen bewegingen, nooit de code van de app of je hooks.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 10. privacy ======================= -->
+  <section class="sec" id="privacy" data-sec="privacy">
+    <div class="col l">
+      <h2 class="big">Hij leest geen inhoud, maar hij kijkt wel mee.</h2>
+      <p class="lede">Hij leest geen prompts, bestanden of antwoorden. Hij kijkt wel naar wat er gebeurt, en schrijft op wat het was, niet wat erin stond.</p>
+    </div>
+    <div class="col r rest"><div class="perch right" data-perch="privacy"></div></div>
+    <div class="cols" style="grid-column:1/-1">
+      <div>
+        <h3>Wat hij opschrijft</h3>
+        <p class="sub mono">~/.tokenburner/events.jsonl, via de hooks van Claude Code.</p>
+        <ul class="mono">
+          <li>tijd</li><li>welk event het was</li><li>het sessie-id</li><li>de naam van de tool</li><li>het type melding of fout</li><li>de bron, trigger of reden van het event</li><li>het type subagent</li><li>de naam van een skill</li><li>het eerste woord van een Bash-commando, zonder een cd ervoor</li><li>de map waarin de sessie draait</li>
+        </ul>
+        <p class="then">Wat hij verder onthoudt: tellers voor vandaag, zoals het aantal tool-aanroepen en knallen, en de plek waar jij hem hebt neergezet.</p>
+      </div>
+      <div>
+        <h3>Wat hij bekijkt en niet bewaart</h3>
+        <ul class="mono">
+          <li>welke app voorop staat, elke 2 seconden, alleen het bundle-ID</li>
+          <li>of een camera of microfoon draait</li>
+          <li>of de app voorop een heel scherm vult</li>
+          <li>waar het Claude-venster staat en hoe groot het is, voor de knal. Nooit de titel of inhoud.</li>
+          <li>tellingen uit de transcripts en logs van Claude: tokens, API-fouten, compaction, rate limits</li>
+          <li>alleen met Toegankelijkheid en jouw akkoord: de stopknop in het Claude-venster, en de regel "Loaded a skill" met alleen de skillnaam, of de naam van een connector. Al het andere in dat venster gooit hij direct weg.</li>
+        </ul>
+      </div>
+      <div class="never">
+        <h3>Wat hij nooit bewaart</h3>
+        <ul class="mono">
+          <li>je prompts</li><li>argumenten van tools</li><li>bestandsinhoud</li><li>venstertitels</li><li>URL's</li><li>welke app voorop stond</li>
+        </ul>
+      </div>
+    </div>
+    <div style="grid-column:1/-1;display:grid;gap:var(--s2)">
+      <p class="small mono">Alleen als je de app met --debug start, komt de app die voorop staat in een logboek.</p>
+      <p class="small mono">De app maakt één verbinding: elke 30 seconden een HEAD-verzoek aan api.anthropic.com om te zien of je online bent. Er gaat geen data in mee.</p>
+    </div>
+  </section>
+
+  <!-- ======================= 11. nog niet ======================= -->
+  <section class="sec" id="nog-niet" data-sec="nog-niet">
+    <div class="col l">
+      <h2 class="big">Je kunt hem nog niet downloaden.</h2>
+      <p class="lede">Tokenburner 4000 is niet publiek te downloaden, en er is geen instal&shy;latiegids. Deze pagina laat zien wat hij doet. De bewegingen zijn die uit de app. De bediening ernaast is een demo.</p>
+      <p><a class="btn ghost" href="https://prulwerk.nl/">Terug naar prulwerk.nl</a></p>
+    </div>
+    <div class="col r rest"><div class="perch right" data-perch="nog-niet"></div></div>
+  </section>
+</div>
+</main>
+
+<footer class="mono">
+  <a href="https://prulwerk.nl/">prulwerk.nl</a>
+</footer>
+
+<script src="grogg.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (id) => document.getElementById(id);
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
+const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+const mq = matchMedia('(prefers-reduced-motion: reduce)');
+let reduce = mq.matches;
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* stil */ } },
+};
+
+/* =====================================================================
+   1. De ene Grogg
+   ===================================================================== */
+const tplC = $('groggTpl').content;
+const btn = tplC.querySelector('.grogg').cloneNode(true), canvas = btn.querySelector('canvas'), still = btn.querySelector('img'), bubble = tplC.querySelector('.bubble').cloneNode(true);
+const says = $('says');
+let g = null;                      // de speler, zodra geladen
+const has = (c) => !!(g && (typeof g.has !== 'function' || g.has(c)));
+const REST_CLIPS = new Set(['idle_breathe', 'blink', 'hold_stand', null, undefined, '']);
+const idleNow = () => !!g && /^idle_/.test(g.clip || '') && g.clip !== 'idle_breathe';
+const calm = () => !g || REST_CLIPS.has(g.clip) || /^look/.test(g.clip || '');
+
+// Alle aanroepen gaan via deze helpers, zodat een ontbrekende speler de pagina niet breekt.
+const G = {
+  state(s) { if (g && g.state !== s) try { g.setState(s); } catch (e) { console.warn(e); } },
+  flame(n) { if (g) try { g.setFlame(n); } catch (e) { /* */ } },
+  play(c, o) { if (!g || !has(c)) return Promise.resolve(false); try { return Promise.resolve(g.play(c, o || {})).then(() => true, () => false); } catch (e) { return Promise.resolve(false); } },
+  quiet(b) { if (g) try { g.setQuiet(b); } catch (e) { /* */ } },
+  pool(list, p) { if (g) try { g.setIdlePool(list, p); } catch (e) { /* */ } },
+  interval(a, b) { if (g) try { if (a == null) g.setIdleInterval(); else g.setIdleInterval(a, b); } catch (e) { /* */ } },
+};
+
+let bubbleT = 0;
+const say = (text) => {
+  says.textContent = 'Grogg zegt: ' + text;
+  bubble.textContent = text;
+  let x = btn.clientWidth * .5, y = btn.clientHeight * .3;
+  if (g && g.headPoint) { try { const p = g.headPoint(); if (p && isFinite(p.x)) { x = p.x; y = p.y - btn.clientHeight * .12; } } catch (e) { /* */ } }
+  bubble.style.left = x.toFixed(0) + 'px'; bubble.style.top = Math.max(0, y).toFixed(0) + 'px';
+  bubble.classList.add('on');
+  clearTimeout(bubbleT); bubbleT = setTimeout(() => bubble.classList.remove('on'), 4000);
+};
+const unsay = () => { clearTimeout(bubbleT); bubble.classList.remove('on'); };
+
+/* rust: de app in rust, met de pool van het echte moment */
+const DAYS = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+const POOLS = {
+  late: ['idle_nodoff', 'idle_rubeyes', 'idle_stretch'],
+  fri: ['idle_dance', 'idle_spin', 'idle_clap'],
+  lunch: ['idle_sit', 'idle_hum'],
+  weekend: ['idle_lookbehind', 'idle_peek', 'idle_scratch'],
+};
+const isLate = (min) => min >= 1410 || min < 300;
+const poolKey = (min, kind) => isLate(min) ? 'late' : (kind === 'fri' && min >= 960) ? 'fri' : (min >= 720 && min < 780) ? 'lunch' : kind === 'weekend' ? 'weekend' : null;
+const realKind = (d) => d.getDay() === 5 ? 'fri' : (d.getDay() % 6 === 0 ? 'weekend' : 'week');
+const ambient = () => {
+  const d = new Date(), k = poolKey(d.getHours() * 60 + d.getMinutes(), realKind(d));
+  G.quiet(false); G.interval(); G.pool(k ? POOLS[k] : null, .35); G.flame(0); G.state('stand');
+};
+
+/* =====================================================================
+   2. Podia: hij stapt op het podium van de sectie in beeld
+   ===================================================================== */
+const perches = {};
+document.querySelectorAll('[data-perch]').forEach((el) => { perches[el.dataset.perch] = el; });
+let here = null;            // id van het podium waar hij staat
+const S = {};               // sectiecontrollers
+let active = null;
+
+const hop = (to) => {
+  const el = perches[to]; if (!el || here === to) return;
+  const first = btn.isConnected ? btn.getBoundingClientRect() : null;
+  const hadFocus = document.activeElement === btn;
+  el.appendChild(btn); el.appendChild(bubble); here = to;
+  if (hadFocus) btn.focus({ preventScroll: true });   // verspringen kost de focus niet
+  if (g && g.setHi) try { g.setHi(to === 'top'); } catch (e) { /* */ }   // @3x-rustset alleen groot in de hero
+  unsay();
+  if (!first || reduce || first.width === 0) return;
+  const last = btn.getBoundingClientRect();
+  if (!last.width) return;
+  let dx = first.left - last.left, dy = first.top - last.top;
+  const lim = innerHeight * .7; dy = Math.max(-lim, Math.min(lim, dy));
+  const k = first.width / last.width;
+  btn.animate([
+    { transform: `translate(${dx}px,${dy}px) scale(${k})`, transformOrigin: '0 0' },
+    { transform: `translate(${dx * .5}px,${dy * .5 - 60}px) scale(${(k + 1) / 2})`, transformOrigin: '0 0', offset: .5 },
+    { transform: 'translate(0,0) scale(1)', transformOrigin: '0 0' },
+  ], { duration: 520, easing: 'cubic-bezier(.45,0,.55,1)' });
+};
+
+const setActive = (id) => {
+  if (id === active || !S[id]) return;
+  const prev = active; active = id;
+  if (prev && S[prev].leave) S[prev].leave();
+  hop(id);
+  ambient();
+  if (S[id].enter) S[id].enter();
+};
+
+/* actieve sectie: die over de middellijn van het scherm ligt */
+const secIO = new IntersectionObserver((es) => {
+  for (const e of es) if (e.isIntersecting) setActive(e.target.dataset.sec);
+}, { rootMargin: '-48% 0px -48% 0px' });
+
+/* muis: ogen volgen, alleen waar de sectie rust toestaat */
+addEventListener('pointermove', (e) => {
+  if (!g || e.pointerType === 'touch') return;
+  if (active && S[active] && S[active].follow) try { g.pointer(e.pageX, e.pageY); } catch (x) { /* */ }
+}, { passive: true });
+btn.addEventListener('mouseenter', () => { if (g && S[active] && S[active].hover !== false) try { g.hover(); } catch (x) { /* */ } });
+let taps = [];
+btn.addEventListener('click', () => {
+  const now = performance.now(); taps = taps.filter((t) => now - t < 1500); taps.push(now);
+  const n = taps.length;
+  const c = S[active];
+  if (c && c.click) c.click(n); else if (g) try { g.poke(); } catch (x) { /* */ }
+  if (n >= 4) taps = [];
+});
+
+/* =====================================================================
+   3. #top
+   ===================================================================== */
+const topStatus = $('topStatus'), hint1 = $('hint1'), hintLive = $('hintLive');
+const HINT1 = hint1.textContent;
+let hintT = 0;
+S.top = {
+  follow: true,
+  click(n) {
+    if (n >= 4) {
+      G.play('egg', { interrupt: true });
+      topStatus.innerHTML = 'Status in de app: <b>Afterburner</b>';
+      setTimeout(() => { topStatus.textContent = ''; }, 3000);
+    } else if (g) try { g.poke(); } catch (x) { /* */ }
+  },
+};
+btn.addEventListener('dragover', (e) => { if (active === 'top') { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy'; } });
+btn.addEventListener('drop', (e) => {
+  e.preventDefault();                     // nooit lezen, openen of uploaden
+  if (active !== 'top' || !g || g.state === 'sleep') return;
+  G.play('burn_munch', { interrupt: true });
+  const t = 'Hij knabbelt. De app opent, verplaatst of leest dat bestand niet, en deze pagina ook niet.';
+  hint1.textContent = t; hintLive.textContent = t;
+  clearTimeout(hintT); hintT = setTimeout(() => { hint1.textContent = HINT1; }, 4000);
+});
+// Overal op de pagina: geen drop toestaan en de standaardactie tegenhouden, zodat een bestand naast Grogg niet in het tabblad opengaat. Er wordt niets gelezen.
+addEventListener('dragover', (e) => {
+  e.preventDefault();
+  if (!(active === 'top' && btn.contains(e.target)) && e.dataTransfer) e.dataTransfer.dropEffect = 'none';
+});
+addEventListener('drop', (e) => { e.preventDefault(); });
+
+S.tag = { follow: true };
+S.privacy = { follow: true };
+S['nog-niet'] = { follow: true };
+
+/* =====================================================================
+   4. #doet-mee
+   ===================================================================== */
+const KIND = [
+  ['rust', 'rust'], ['think', 'nadenken'], ['read', 'lezen'], ['type', 'typen'], ['run', 'Bash'],
+  ['wait', 'wacht op toestemming'], ['ask', 'stelt een vraag'],
+];
+const KLABEL = Object.fromEntries(KIND);
+const chats = [...document.querySelectorAll('.chat')];
+chats.forEach((fs, i) => {
+  fs.querySelector('.chips').innerHTML = KIND.map(([v, l], n) => `<label><input type="radio" autocomplete="off" name="chat${i}" value="${v}"${n === 0 ? ' checked' : ''}><span>${l}</span></label>`).join('');
+});
+const swTokens = $('swTokens'), swOffline = $('swOffline'), swRate = $('swRate'), swIdle = $('swIdle');
+const dmVerdict = $('dmVerdict'), dmStat = $('dmStat'), dmKids = $('dmKids'), dmHint = $('dmHint');
+const STATUS = { stand: 'Wakker', sleep: 'Slaapt', wait: 'Wacht op jou', ask: 'Heeft een vraag', offline: 'Offline', tired: 'Uitgeput', think: 'Denkt na', read: 'Leest', type: 'Typt', run: 'Rent (Bash)', nibble: 'Verbrandt tokens', proud: 'Trots', confused: 'Verward', shake: 'Compaction' };
+const ORDER = ['run', 'type', 'read', 'nibble', 'think'];
+let once = null;             // lopende eenmalige reactie
+let idleNote = '';
+const dm = {
+  vals: () => chats.map((fs) => fs.querySelector('input:checked').value),
+  calc() {
+    const v = dm.vals();
+    const works = v.map((k, i) => ({ k, i })).filter((x) => ['think', 'read', 'type', 'run'].includes(x.k))
+      .map((x) => ({ k: x.k === 'think' && swTokens.checked ? 'nibble' : x.k, i: x.i }));
+    const wait = v.indexOf('wait'), ask = v.indexOf('ask');
+    if (wait >= 0) return { st: 'wait', chat: wait, higher: 'wacht op toestemming', askToo: ask >= 0 };
+    if (ask >= 0) return { st: 'ask', chat: ask, higher: 'een open vraag' };
+    if (swOffline.checked && !works.length) return { st: 'offline', higher: 'geen internet' };
+    if (swRate.checked) return { st: 'tired', higher: 'de rate limit', works };
+    if (works.length) {
+      works.sort((a, b) => ORDER.indexOf(a.k) - ORDER.indexOf(b.k) || a.i - b.i);
+      return { st: works[0].k, chat: works[0].i, works };
+    }
+    return { st: swIdle.checked ? 'sleep' : 'stand', works };
+  },
+  render(silent) {
+    const v = dm.vals(), r = dm.calc();
+    const anyWork = v.some((k) => k !== 'rust'), otherSw = swTokens.checked || swOffline.checked || swRate.checked;
+    // "Al 5 minuten niets" werkt alleen als alles rust
+    if (swIdle.checked && anyWork) { swIdle.checked = false; idleNote = 'Er is werk, dus hij slaapt niet.'; }
+    swIdle.disabled = anyWork || otherSw;
+    $('swIdleWhy').textContent = anyWork ? 'Kan nu niet: een chat doet iets.' : otherSw ? 'Kan nu niet: een andere schakelaar staat aan.' : '';
+    if (swIdle.disabled && swIdle.checked) swIdle.checked = false;
+    chats.forEach((fs, i) => fs.classList.toggle('win', i === r.chat));
+    if (once && !silent) return;
+    let t = '';
+    switch (r.st) {
+      case 'wait': t = `Chat ${r.chat + 1} wacht op toestemming. Dat gaat voor al het andere.${r.askToo ? ' De open vraag komt daarna.' : ''}`; break;
+      case 'ask': t = `Chat ${r.chat + 1} stelt een vraag. Dat gaat voor werk.`; break;
+      case 'offline': t = 'Geen internet. Hij slaapt met een koude sintel als vlam.'; break;
+      case 'tired': t = 'Rate limit. Hij is uitgeput en ademt zwaar. Dat gaat voor werk.'; break;
+      case 'sleep': t = 'Vijf minuten zonder activiteit. Hij slaapt.'; break;
+      case 'stand': t = idleNote || 'Geen chat doet iets. Hij is wakker en wacht.'; break;
+      case 'nibble': t = 'Claude denkt na en er komen tokens binnen. Hij verbrandt ze.'; break;
+      default: t = `Grogg volgt chat ${r.chat + 1}: ${KLABEL[r.st]}.${r.works.length > 1 ? ' Dat is het drukste werk.' : ''}`;
+    }
+    if (['think', 'read', 'type', 'run', 'nibble'].includes(r.st)) {
+      if (swOffline.checked) t += ' Er is werk, dus hij is niet offline. Offline telt pas na 30 seconden zonder activiteit.';
+      if (idleNote) t += ' ' + idleNote;
+    }
+    idleNote = '';
+    dmVerdict.textContent = t;
+    dmStat.innerHTML = `Status in de app: <b>${STATUS[r.st]}</b>`;
+    dmHint.textContent = '';
+    if (active === 'doet-mee') dm.drive(r);
+  },
+  drive(r) {
+    G.flame(swTokens.checked ? 2 : 0);            // vlam 0: geen burn_ tussen het werk door
+    G.state(r.st);
+  },
+};
+$('dmControls').addEventListener('change', (e) => {
+  if (e.target === swTokens && swTokens.checked) swRate.checked = false;    // tokens heffen een rate limit op
+  if (e.target === swRate && swRate.checked) swTokens.checked = false;
+  dm.render();
+});
+document.querySelectorAll('[data-once]').forEach((b) => b.addEventListener('click', () => {
+  const clip = b.dataset.once, r = dm.calc();
+  if (['wait', 'ask', 'offline', 'tired'].includes(r.st)) {
+    dmVerdict.textContent = `Dat gaat nu niet voor: ${r.higher} gaat voor.`;
+    return;
+  }
+  if (once) return;
+  const T = { proud: 'Een beurt is klaar. Hij is even trots.', confused: 'Twee mislukte tools binnen een minuut. Hij is even verward.', shake: 'Claude vat de context samen. Hij schudt zich uit.' };
+  const D = { proud: 2600, confused: 1800, shake: 1100 };
+  once = clip;
+  dmVerdict.textContent = T[clip];
+  dmStat.innerHTML = `Status in de app: <b>${STATUS[clip]}</b>`;
+  const done = () => { if (once !== clip) return; once = null; dm.render(); };
+  if (active === 'doet-mee') G.play(clip, { interrupt: true }).then(done);
+  setTimeout(done, D[clip] + 400);
+}));
+
+/* subagents: hooguit drie mini-Groggs in de klas */
+const klas = $('klas');
+let subN = 0;
+const kids = [];               // {el, p, work, token, raising}
+const KIDWORK = ['kid_note', 'kid_read', 'kid_think', 'kid_listen'];
+const kidPlay = async (k, clip) => { if (!k.p) return; try { await k.p.play(clip, { interrupt: true }); } catch (e) { /* */ } };
+const kidLoop = async (k) => {
+  const my = ++k.token;
+  while (k.token === my && k.el.isConnected) {
+    if (reduce || document.hidden || active !== 'doet-mee') { await sleepMs(600); continue; }
+    await kidPlay(k, k.work);
+  }
+};
+const addKid = () => {
+  const i = kids.length; if (i >= 3) return;
+  const el = document.createElement('div'); el.className = `kid k${i}` + (reduce ? '' : ' pop');
+  const c = document.createElement('canvas'); el.appendChild(c); klas.appendChild(el);
+  const k = { el, p: null, work: pickOne(KIDWORK), token: 0, raising: false };
+  kids.push(k);
+  if (window.Grogg && g) {
+    try {
+      k.p = Grogg.create(c, { follow: false, ambient: false, hi: false });
+      if (k.p.setReducedMotion) k.p.setReducedMotion(reduce);
+    } catch (e) { k.p = null; }
+  }
+  requestAnimationFrame(() => el.classList.remove('pop'));
+  if (reduce) { kidPlay(k, 'kid_listen'); return; }
+  kidPlay(k, 'kid_salute').then(() => kidLoop(k));
+};
+const removeKid = () => {
+  const k = kids.pop(); if (!k) return;
+  k.token++;
+  const bye = () => { if (k.p && k.p.destroy) try { k.p.destroy(); } catch (e) { /* */ } k.el.remove(); };
+  if (reduce) { bye(); return; }
+  kidPlay(k, 'kid_done').then(bye);
+  const isWork = ['think', 'read', 'type', 'run', 'nibble'].includes(dm.calc().st);
+  if (isWork) {
+    G.play('tutor_praise', { interrupt: false });
+    setTimeout(() => kids.forEach((o) => { if (!o.raising) { o.token++; kidPlay(o, 'kid_cheer').then(() => kidLoop(o)); } }), 400);
+  }
+};
+const kidsLine = () => {
+  const k = subN;
+  dmKids.textContent = k === 0 ? '' : k >= 4 ? 'Meer dan drie subagents. Er staan er drie in de klas.'
+    : `Claude werkt met ${k} subagent${k > 1 ? 's' : ''}. ${k > 1 ? `Er staan ${k} mini-Groggs` : 'Er staat 1 mini-Grogg'} in de klas.`;
+  $('subN').textContent = k;
+  $('subDown').disabled = k === 0; $('subUp').disabled = k >= 4;
+};
+$('subUp').addEventListener('click', () => {
+  if (subN >= 4) return; subN++; kidsLine();
+  if (kids.length >= 3) return;
+  const isWork = ['think', 'read', 'type', 'run', 'nibble'].includes(dm.calc().st);
+  if (isWork && !reduce && active === 'doet-mee') {
+    G.play(kids.length % 2 === 0 ? 'instruct_left' : 'instruct_right', { interrupt: true });
+    setTimeout(addKid, 550);
+  } else addKid();
+});
+$('subDown').addEventListener('click', () => {
+  if (subN <= 0) return; subN--; kidsLine();
+  if (subN < 3) removeKid();
+});
+/* les: opgestoken handen en lesjes, alleen als Grogg werkt en de sectie in beeld is */
+let nextHand = 0, lessonAt = 0;
+setInterval(() => {
+  if (active !== 'doet-mee' || reduce || document.hidden || !kids.length || once) return;
+  const st = dm.calc().st; if (!['think', 'read', 'type', 'run', 'nibble'].includes(st)) return;
+  const now = Date.now();
+  const side = (i) => i === 1 ? 'right' : 'left';
+  const raised = kids.findIndex((k) => k.raising);
+  if (raised >= 0) {
+    if (!calm()) return;
+    const k = kids[raised];
+    G.play('tutor_answer_' + side(raised)).then(() => { k.raising = false; kidLoop(k); });
+    return;
+  }
+  if (!nextHand) nextHand = now + rnd(16000, 28000);
+  if (now >= nextHand) {
+    nextHand = now + rnd(20000, 45000);
+    const i = Math.floor(Math.random() * kids.length), k = kids[i];
+    k.raising = true; k.token++; kidPlay(k, 'kid_raise');
+    return;
+  }
+  if (now >= lessonAt && calm()) {
+    lessonAt = now + rnd(9000, 16000);
+    const i = Math.floor(Math.random() * kids.length), s = side(i);
+    const L = [['tutor_point_' + s, 'kid_nod'], ['tutor_nod_' + s, 'kid_cheer'], ['tutor_demo_' + s, 'kid_nod'], ['tutor_handout_' + s, 'kid_catch'], ['tutor_specs_' + s, 'kid_nod'], ['tutor_board', null]];
+    const [clip, react] = pickOne(L);
+    G.play(clip).then((ok) => { const k = kids[i]; if (ok && react && k && !k.raising) { k.token++; kidPlay(k, react).then(() => kidLoop(k)); } });
+  }
+}, 1000);
+
+S['doet-mee'] = {
+  follow: false,
+  enter() { dm.render(); kids.forEach((k) => kidLoop(k)); },
+  leave() { kids.forEach((k) => { k.token++; }); },
+  click() {
+    const st = dm.calc().st;
+    if (st === 'wait' || st === 'ask') { dmHint.textContent = 'In de app opent dit die chat.'; return; }
+    if (g) try { g.poke(); } catch (x) { /* */ }
+  },
+};
+
+/* =====================================================================
+   5. #acties
+   ===================================================================== */
+const ACTS = [
+  ['Claude werkt een takenlijst bij.', 'act_checklist', 'Hij zet vinkjes op zijn lei.', 'wachttijd 2 min, max 30 per dag'],
+  ['Claude bestuurt een browser.', 'act_binoculars', 'Hij speurt met een verrekijker.', 'wachttijd 1 min, max 40 per dag'],
+  ['Claude levert een bestand of artifact op.', 'act_gift', 'Hij overhandigt een pakketje met een strik.', 'wachttijd 5 min, max 10 per dag'],
+  ['Claude zoekt een tool.', 'act_toolbox', 'Hij rommelt in een gereedschapskist.', 'wachttijd 2 min, max 20 per dag'],
+  ['Claude zoekt met grep, find of rg.', 'read_magnify', 'Hij tuurt als door een loep.', 'wachttijd 90 s, max 40 per dag'],
+  ['Claude bouwt met swift of xcodebuild.', 'run_hammer', 'Hij hamert.', 'wachttijd 2 min, max 30 per dag'],
+  ['Claude start een workflow.', 'idle_conduct', 'Hij dirigeert met een stokje.', 'wachttijd 2 min, max 20 per dag'],
+];
+const acts = $('acts'), acVerdict = $('acVerdict'), acDesc = $('acDesc');
+acts.innerHTML = ACTS.map(([l, c, , w], i) => `<button class="act" type="button" data-i="${i}" aria-pressed="false"><span>${l}</span><span class="mono">${c} · ${w}</span></button>`).join('');
+const wishes = [];
+let wishBusy = false;
+const runWishes = async () => {
+  if (wishBusy) return; wishBusy = true;
+  while (wishes.length) {
+    const w = wishes[0];
+    const t0 = Date.now();
+    while (!calm() && Date.now() - t0 < 12000) await sleepMs(200);
+    if (active !== 'acties') { wishes.length = 0; break; }
+    acVerdict.textContent = `Claude doet dit: ${w[0].replace(/\.$/, '')}. Grogg speelt ${w[1]}.`;
+    acDesc.textContent = w[2];
+    await G.play(w[1], { interrupt: !calm() });
+    wishes.shift();
+    acts.querySelector(`[data-i="${ACTS.indexOf(w)}"]`).setAttribute('aria-pressed', 'false');
+  }
+  acts.querySelectorAll('.act').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  wishBusy = false;
+};
+acts.addEventListener('click', (e) => {
+  const b = e.target.closest('.act'); if (!b) return;
+  const w = ACTS[+b.dataset.i];
+  if (wishes.includes(w)) return;          // wacht al: een tweede klik doet niets
+  wishes.push(w); b.setAttribute('aria-pressed', 'true');
+  runWishes();
+});
+S.acties = { follow: false, enter() { G.state('stand'); }, leave() { wishes.length = 0; } };
+
+/* =====================================================================
+   6. #dag
+   ===================================================================== */
+const time = $('time'), nowTime = $('nowTime'), nowDay = $('nowDay'), dagVerdict = $('dagVerdict'), dagPick = $('dagPick'), swSint = $('swSint');
+const dayKind = () => document.querySelector('#days input:checked').value;
+const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const POOLTEXT = {
+  late: 'Van 23:30 tot 05:00 kiest hij vaker dommelen, ogen wrijven en uitrekken. Pool: idle_nodoff, idle_rubeyes, idle_stretch. Slapen doet hij niet op de klok, maar na vijf minuten zonder Claude-activiteit.',
+  fri: 'Vrijdag na 16:00 kiest hij vaker dansen, draaien en klappen. Pool: idle_dance, idle_spin, idle_clap.',
+  lunch: 'Van 12:00 tot 12:59 kiest hij vaker zitten en neuriën. Pool: idle_sit, idle_hum. In het weekend wint de lunch van het weekend.',
+  weekend: 'In het weekend kijkt hij vaker om zich heen en krabt hij zich achter het hoofd. Pool: idle_lookbehind, idle_peek, idle_scratch.',
+};
+const SINT = 'Op 5 december is hij bij 25 procent van de keuzes Sinterklaas: een gouden staf, een knik en een handje pepernoten. Pool: moment_sint. Niet na 23:30 en niet in een call. Mist die kans, dan geldt wat hieronder staat.';
+const KANS = 'Elke keuze komt met 35 procent kans uit de pool van dit moment. De rest komt uit zijn gewone bewegingen.';
+const ANDERS = 'Op een gewone werkdag kiest hij uit al zijn rustbewegingen. Pool: alle idle_ bewegingen.';
+let weekdayName = 'dinsdag';
+/* één keuze, precies zoals de app: Sinterklaas, dan de pool met 35 procent, anders de schudbak */
+const dagChoose = (min, kind, sint, regular) => {
+  const late = isLate(min);
+  if (sint && !late && Math.random() < .25) return { clip: 'moment_sint', from: 'sint' };
+  const k = poolKey(min, kind);
+  if (k && Math.random() < .35) return { clip: pickOne(POOLS[k]), from: 'pool', key: k };
+  return { clip: regular ? regular() : 'idle', from: 'bag', key: k };
+};
+const dagText = (lastSintMiss) => {
+  const min = +time.value, kind = dayKind(), k = poolKey(min, kind);
+  const parts = [];
+  const sintOn = swSint.checked && !isLate(min);
+  if (sintOn) parts.push(SINT);
+  if (!sintOn || lastSintMiss) parts.push(k ? POOLTEXT[k] + ' ' + KANS : ANDERS);
+  return parts.join(' ');
+};
+let dagT = 0;
+const paintDay = () => {
+  const min = +time.value, kind = dayKind();
+  nowTime.textContent = hhmm(min);
+  nowDay.textContent = (kind === 'week' ? weekdayName : kind === 'fri' ? 'vrijdag' : 'zaterdag') + (swSint.checked ? ' · 5 december' : '');
+  time.setAttribute('aria-valuetext', hhmm(min));
+  time.style.setProperty('--v', (min / 1439).toFixed(4));
+  // aria-live: pas als de schuif even stilstaat, niet bij elke stap
+  clearTimeout(dagT); dagT = setTimeout(() => { dagVerdict.textContent = dagText(true); }, 450);
+};
+(() => {
+  const d = new Date(), m = d.getHours() * 60 + d.getMinutes();
+  time.value = m;
+  if (d.getDay() >= 1 && d.getDay() <= 4) weekdayName = DAYS[d.getDay()];
+  document.querySelector(`#days input[value="${realKind(d)}"]`).checked = true;
+  swSint.checked = d.getMonth() === 11 && d.getDate() === 5;
+  paintDay();
+})();
+time.addEventListener('input', paintDay);
+time.addEventListener('keydown', (e) => {           // pijltjes springen per 5 minuten
+  const step = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageDown: -60, PageUp: 60 }[e.key];
+  if (!step) return; e.preventDefault();
+  time.value = Math.max(0, Math.min(1439, +time.value + step)); paintDay();
+});
+$('days').addEventListener('change', paintDay);
+swSint.addEventListener('change', paintDay);
+let dagTimer = 0;
+const dagTick = () => {
+  if (active !== 'dag' || document.hidden) return;
+  if (!calm()) return;
+  const r = dagChoose(+time.value, dayKind(), swSint.checked, null);
+  if (r.from === 'bag') {                 // gewone keuze: de schudbak van de speler kiest en speelt
+    let c = null; try { c = g && g.nextIdle(); } catch (e) { /* */ }
+    if (!c) return;
+    r.clip = c;
+  } else G.play(r.clip);
+  dagPick.textContent = `Laatste keuze: ${r.clip} ${r.from === 'bag' ? 'gewone keuze' : 'uit de pool van dit moment'}`;
+  dagVerdict.textContent = dagText(r.from !== 'sint');
+};
+S.dag = {
+  follow: false,
+  // de speler kiest hier zelf niets: alleen dagTick, die ook 'Laatste keuze' bijwerkt
+  enter() { G.pool(null, 0); G.interval(1e6, 1e6); G.state('stand'); clearInterval(dagTimer); dagTimer = setInterval(dagTick, 4000); },
+  leave() { clearInterval(dagTimer); G.interval(); },
+};
+
+/* =====================================================================
+   7. #humeur: ongeduld en de knal
+   ===================================================================== */
+const clockEl = $('clock'), hmVerdict = $('hmVerdict'), hmWork = $('hmWork'), hmWait = $('hmWait'), steps = [...document.querySelectorAll('#steps li')];
+const knalEl = $('knal'), cwin = $('cwin'), knalScreen = $('knalScreen');
+const LINES = { 1: ['Komt er nog wat van?', 'Tik… tik… tik…', 'Ik word hier oud.'], 2: ['Even bijstoken.', 'Hup, Claude.'], 3: ['Die was voor jou, Claude.', 'Zo. Nu sneller.'] };
+const H = { working: false, waiting: false, mins: 0, phase: 0, wishAt: 0, lastLine: 0, lastText: '', first: false, knalBusy: 0, raf: 0, last: 0 };
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+let sessionKnal = { day: today(), n: 0 };
+const knalCount = () => {
+  const raw = store.get('tb-knal');
+  if (raw) { try { const o = JSON.parse(raw); if (o.day === today()) return o.n; return 0; } catch (e) { /* */ } }
+  return sessionKnal.day === today() ? sessionKnal.n : 0;
+};
+const knalAdd = () => { const n = knalCount() + 1; sessionKnal = { day: today(), n }; store.set('tb-knal', JSON.stringify(sessionKnal)); };
+const fmt = (m) => { const s = Math.floor(m * 60); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+const paintClock = () => { clockEl.textContent = fmt(H.mins); steps.forEach((li) => li.classList.toggle('on', H.mins >= +li.dataset.at)); };
+const pickLine = (p) => { const pool = LINES[p].filter((t) => t !== H.lastText); const t = pickOne(pool); H.lastText = t; return t; };
+const line = (p, force) => {
+  const now = Date.now();
+  if (!force && !(now - H.lastLine >= 8000 && Math.random() < .5)) return;
+  H.lastLine = now; say(pickLine(p));
+};
+const firstHas = (list) => list.filter((c) => has(c));
+const wish = () => {
+  const q = Math.min(H.phase, 2);
+  const first = H.first; H.first = false;
+  if (!reduce) {
+    const clips = firstHas(q === 1 ? ['ong_watch', 'idle_tapfoot'] : ['idle_fanflame', 'ong_stoke']);
+    if (clips.length) G.play(pickOne(clips), { interrupt: /^idle_/.test((g && g.clip) || '') });
+  }
+  line(q, first);
+};
+const hmDrive = () => {
+  if (active !== 'humeur') return;
+  if (H.waiting) { G.flame(1); G.state('wait'); return; }
+  if (H.working) { G.flame(0); G.state('think'); return; }
+  G.flame(0); G.state('stand');
+};
+const hmVerdictFor = () => {
+  if (H.waiting) return 'Claude wacht op toestemming. De klok staat stil en hij laat dat merken.';
+  if (!H.working) return null;
+  if (H.phase >= 3) return `Claude werkt al ${Math.floor(H.mins)} minuten. Hij blijft bij opstoken.`;
+  if (H.phase === 2) return 'Claude werkt al 8 minuten. Hij blaast in zijn vlam.';
+  if (H.phase === 1) return 'Claude werkt al 3 minuten. Hij wordt ongeduldig en tikt met zijn voet.';
+  return 'Claude werkt. Grogg werkt mee.';
+};
+const enterPhase = (p) => {
+  H.phase = p; H.first = true; H.wishAt = Date.now() + 600;     // app: 2 s; fase 1 duurt hier maar ruim 2 s
+  if (p === 3) {
+    if (knalCount() >= 2) { hmVerdict.textContent = 'Hij heeft vandaag al twee keer geknald. Hij blijft bij opstoken.'; H.phase = 3; return; }
+    hmVerdict.textContent = 'Claude werkt al 15 minuten. Hij gooit een vuurbal naar het Claude-venster.';
+    knalAdd(); fire();
+    return;
+  }
+  const t = hmVerdictFor(); if (t) hmVerdict.textContent = t;
+};
+const hmLoop = (now) => {
+  H.raf = 0;
+  if (!H.working || H.waiting || active !== 'humeur') return;
+  const dt = Math.min(1, (now - (H.last || now)) / 1000); H.last = now;
+  if (!document.hidden) {
+    H.mins += dt * 2.3; paintClock();
+    const p = H.mins >= 15 ? 3 : H.mins >= 8 ? 2 : H.mins >= 3 ? 1 : 0;
+    if (p > H.phase) enterPhase(p);
+    if (H.phase > 0 && Date.now() >= H.wishAt && !H.knalBusy) { H.wishAt = Date.now() + 5000; wish(); }
+  }
+  H.raf = requestAnimationFrame(hmLoop);
+};
+const hmRun = () => { if (!H.raf && H.working && !H.waiting && active === 'humeur') { H.last = 0; H.raf = requestAnimationFrame(hmLoop); } };
+const hmStop = () => { if (H.raf) cancelAnimationFrame(H.raf); H.raf = 0; };
+hmWork.addEventListener('click', () => {
+  H.working = !H.working; hmWork.setAttribute('aria-pressed', String(H.working));
+  if (H.working) { H.phase = H.mins >= 15 ? 3 : H.mins >= 8 ? 2 : H.mins >= 3 ? 1 : 0; hmVerdict.textContent = hmVerdictFor(); hmRun(); }
+  else { hmStop(); hmVerdict.textContent = 'Claude staat stil. De klok ook.'; }
+  hmDrive();
+});
+hmWait.addEventListener('click', () => {
+  H.waiting = !H.waiting; hmWait.setAttribute('aria-pressed', String(H.waiting));
+  hmVerdict.textContent = hmVerdictFor() || 'Laat Claude werken en kijk wat er gebeurt.';
+  if (H.waiting) hmStop(); else hmRun();
+  hmDrive();
+});
+$('hmDone').addEventListener('click', () => {
+  const m = Math.floor(H.mins);
+  H.working = false; H.waiting = false; hmStop();
+  hmWork.setAttribute('aria-pressed', 'false'); hmWait.setAttribute('aria-pressed', 'false');
+  G.state('stand');
+  G.play('proud', { interrupt: true }).then(() => { if (m >= 3 && has('ong_relief') && !reduce) G.play('ong_relief'); });
+  if (m >= 3) { hmVerdict.textContent = `Claude is klaar na ${m} minuten werk. Grogg is trots en zegt: Eindelijk.`; H.lastLine = Date.now(); say('Eindelijk.'); }
+  else hmVerdict.textContent = 'Claude is klaar. Grogg is trots. Het was geen lange beurt, dus geen Eindelijk.';
+  H.mins = 0; H.phase = 0; paintClock();
+});
+$('hmReset').addEventListener('click', () => {
+  sessionKnal = { day: today(), n: 0 }; store.set('tb-knal', JSON.stringify(sessionKnal));
+  hmVerdict.textContent = 'De dagteller van de demo staat weer op nul.';
+});
+
+/* de knal, getekend volgens Knal.swift */
+const sq = (size, color) => { const d = document.createElement('i'); d.className = 'sq'; d.style.cssText = `width:${size}px;height:${size}px;background:var(--k-${color})`; return d; };
+const at = (el, x, y) => { el.style.left = x + 'px'; el.style.top = y + 'px'; return el; };
+const bez = (p0, c, p1, t) => [(1 - t) * (1 - t) * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p1[0], (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p1[1]];
+const fire = () => {
+  if (H.knalBusy) return false;
+  const clip = firstHas(['ong_fireball', 'egg'])[0] || 'egg';
+  const lineAt = (.45 + .7 + .5) * 1000;
+  H.knalBusy = 1;
+  if (reduce) {                                      // alleen het zinnetje
+    setTimeout(() => { say(pickLine(3)); H.lastLine = Date.now(); H.knalBusy = 0; }, 300);
+    return true;
+  }
+  G.play(clip, { interrupt: true });
+  setTimeout(() => { H.lastLine = Date.now(); say(pickLine(3)); }, lineAt);
+  setTimeout(() => knalFly(), 450);
+  setTimeout(() => { H.knalBusy = 0; H.wishAt = Date.now() + 5000; }, 4150);
+  return true;
+};
+const knalFly = () => {
+  const box = knalScreen.getBoundingClientRect(), w = cwin.getBoundingClientRect(), b = btn.getBoundingClientRect();
+  let sx = b.left + b.width / 2 - box.left, sy = b.top + b.height * (54 / 144) - box.top;
+  if (g && g.headPoint) try { const p = g.headPoint(); if (p && isFinite(p.x)) { sx = b.left + p.x - box.left; sy = b.top + p.y - box.top; } } catch (e) { /* */ }
+  const ax = w.left - box.left, ay = w.top - box.top, aw = w.width, ah = w.height;
+  const ix = Math.min(120, aw / 4), iy = Math.min(110, ah / 4);
+  const area = [ax + ix, ay + iy, ax + aw - ix, ay + ah - iy];
+  const clampA = (x, y) => [Math.min(Math.max(x, area[0]), area[2]), Math.min(Math.max(y, area[1]), area[3])];
+  const h = clampA((area[0] + area[2]) / 2 + rnd(-40, 40), (area[1] + area[3]) / 2 - 20 + rnd(-30, 30));
+  const ctrl = [(sx + h[0]) / 2, Math.max(20, Math.min(sy, h[1]) - 170)];
+  const pts = []; for (let i = 0; i <= 24; i++) pts.push(bez([sx, sy], ctrl, h, i / 24));
+  const flight = 700;
+  const frames = (o) => pts.map((p, i) => ({ transform: `translate(${p[0]}px,${p[1]}px)${o.spin ? ` rotate(${(i / 24) * 7}rad)` : ''}`, opacity: o.op ? (i === 0 ? 0 : o.op) : 1, offset: i / 24 }));
+  const layer = document.createElement('div'); layer.style.cssText = 'inset:0'; knalEl.appendChild(layer);
+  // vuurbal: vier vlakke vierkantjes
+  const ball = document.createElement('div'); ball.className = 'kb'; ball.style.left = '0'; ball.style.top = '0';
+  [[6, 9, 26, 'cream'], [21, 21, 20, 'flame'], [0, 3, 17, 'ember'], [25, 3, 15, 'flame']].forEach(([x, y, s, c]) => { const q = sq(s, c); q.style.left = x + 'px'; q.style.top = y + 'px'; ball.appendChild(q); });
+  for (let i = 1; i <= 8; i++) {
+    const s = 18 - i * 1.5, q = sq(s, i % 2 === 0 ? 'ember' : 'flame'); q.style.margin = `${-s / 2}px 0 0 ${-s / 2}px`; at(q, 0, 0); layer.appendChild(q);
+    const a = .85 - i * .09;
+    q.animate(frames({ op: a }), { duration: flight, delay: i * 30, fill: 'both' });
+    setTimeout(() => q.remove(), flight + i * 30);
+  }
+  layer.appendChild(ball);
+  ball.animate(frames({ spin: true }), { duration: flight, fill: 'forwards' });
+  setTimeout(() => { ball.remove(); impact(layer, h); }, flight);
+};
+const impact = (layer, h) => {
+  const L = 2800;
+  const hold = [{ opacity: 0 }, { opacity: 1, offset: .03 }, { opacity: 1, offset: .62 }, { opacity: 0 }];
+  const sc = document.createElement('i');
+  sc.style.cssText = `left:${h[0] - 150}px;top:${h[1] - 150}px;width:300px;height:300px;background:radial-gradient(closest-side,var(--k-scorch0) 0%,var(--k-scorch1) 38%,var(--k-scorch2) 100%)`;
+  layer.appendChild(sc); sc.animate(hold, { duration: L, fill: 'both' });
+  // barsten: zeven armen
+  let d = '';
+  for (let k = 0; k < 7; k++) {
+    let a = (k / 7) * Math.PI * 2 + rnd(-.3, .3), x = h[0], y = h[1];
+    d += `M${x.toFixed(1)} ${y.toFixed(1)}`;
+    const n = 3 + Math.floor(Math.random() * 3);
+    for (let s = 0; s < n; s++) {
+      a += rnd(-.45, .45); const len = rnd(26, 50);
+      x += Math.cos(a) * len; y += Math.sin(a) * len; d += `L${x.toFixed(1)} ${y.toFixed(1)}`;
+      if (Math.random() < .3) { const b2 = a + (Math.random() < .5 ? .75 : -.75); d += `L${(x + Math.cos(b2) * 16).toFixed(1)} ${(y + Math.sin(b2) * 16).toFixed(1)}M${x.toFixed(1)} ${y.toFixed(1)}`; }
+    }
+  }
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('width', '100%'); svg.setAttribute('height', '100%'); svg.style.cssText = 'left:0;top:0;overflow:visible';
+  [['var(--k-crack)', 2, 0], ['var(--k-white)', 1, 1]].forEach(([c, wd, dx]) => {
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', c); p.setAttribute('stroke-width', wd); p.setAttribute('stroke-linejoin', 'bevel'); p.setAttribute('pathLength', '1');
+    p.setAttribute('stroke-dasharray', '1'); p.setAttribute('transform', `translate(${dx} ${dx})`); svg.appendChild(p);
+    p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 150, fill: 'forwards' });
+  });
+  layer.appendChild(svg); svg.animate(hold, { duration: L, fill: 'both' });
+  // veertien losse vuurblokjes
+  const cols = ['flame', 'ember', 'pale'];
+  for (let k = 0; k < 14; k++) {
+    const s = rnd(10, 18), q = sq(s, cols[k % 3]); q.style.margin = `${-s / 2}px 0 0 ${-s / 2}px`; at(q, 0, 0); layer.appendChild(q);
+    const a = (k / 14) * Math.PI * 2 + rnd(-.25, .25), r = rnd(80, 180), rot = rnd(-2, 2);
+    q.animate([{ transform: `translate(${h[0]}px,${h[1]}px) rotate(0rad)` }, { transform: `translate(${h[0] + Math.cos(a) * r}px,${h[1] + Math.sin(a) * r}px) rotate(${rot * .78}rad)`, offset: .78 }, { transform: `translate(${h[0] + Math.cos(a) * r}px,${h[1] + Math.sin(a) * r}px) rotate(${rot}rad)` }], { duration: 900, easing: 'cubic-bezier(0,0,.58,1)', fill: 'both' });
+    q.animate([{ opacity: 0 }, { opacity: 1, offset: .02 }, { opacity: 1, offset: .6 }, { opacity: 0 }], { duration: 900, fill: 'both' });
+  }
+  // flits in de kern
+  [[34, 'cream'], [24, 'flame'], [18, 'ember']].forEach(([s, c]) => {
+    const q = sq(s, c); at(q, h[0] + rnd(-8, 8) - s / 2, h[1] + rnd(-8, 8) - s / 2); layer.appendChild(q);
+    q.animate([{ transform: 'scale(.4)', opacity: 0 }, { opacity: 1, offset: .05 }, { transform: 'scale(1.8)', opacity: 0 }], { duration: 350, fill: 'both' });
+  });
+  // het woord, alleen door script
+  const wd = document.createElement('i'); wd.className = 'kw'; wd.textContent = 'KABOEM' + String.fromCharCode(33);
+  layer.appendChild(wd);
+  const W = layer.clientWidth, Hh = layer.clientHeight, ww = wd.offsetWidth, wh = wd.offsetHeight;
+  const wx = Math.min(Math.max(h[0] - 30, ww / 2 + 6), W - ww / 2 - 6), wy = Math.max(h[1] - 130, wh / 2 + 6);
+  at(wd, wx - ww / 2, Math.min(wy, Hh - wh / 2 - 6) - wh / 2);
+  wd.animate([{ transform: 'rotate(-8deg) scale(.3)' }, { transform: 'rotate(-8deg) scale(1.15)', offset: .6 }, { transform: 'rotate(-8deg) scale(1)' }], { duration: 250, fill: 'forwards' });
+  wd.animate([{ opacity: 0 }, { opacity: 1, offset: .05 }, { opacity: 1, offset: .78 }, { opacity: 0 }], { duration: 1900, fill: 'both' });
+  // alleen het overlay trilt, 2 punten
+  layer.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-2px)' }, { transform: 'translateX(2px)' }, { transform: 'translateX(-2px)' }, { transform: 'translateX(2px)' }, { transform: 'translateX(0)' }], { duration: 300 });
+  setTimeout(() => layer.remove(), L + 200);
+};
+let clickT = 0;
+S.humeur = {
+  follow: false,
+  enter() { hmDrive(); hmRun(); },
+  leave() { hmStop(); unsay(); },
+  click(n) {
+    clearTimeout(clickT);
+    if (n >= 4) { G.play('egg', { interrupt: true }); return; }
+    if (n === 3) {
+      clickT = setTimeout(() => {           // wacht 0,32 s of er een vierde komt
+        if (H.working && !H.waiting) {
+          if (!H.knalBusy && fire()) hmVerdict.textContent = 'Drie klikken terwijl hij werkt. Hij gooit er direct een. Die telt niet mee voor de daglimiet.';
+        } else hmVerdict.textContent = 'Hij werkt niet. In de app opent dit het statusvenster.';
+      }, 320);
+      return;
+    }
+    if (g) try { g.poke(); } catch (x) { /* */ }
+  },
+};
+paintClock();
+
+/* =====================================================================
+   8. #manieren
+   ===================================================================== */
+const swCall = $('swCall'), swFull = $('swFull'), mVerdict = $('mVerdict'), mSym = $('mSym'), mHint = $('mHint'), mPerch = $('mPerch'), island = $('island'), islSym = $('islSym'), mNotchLbl = $('mNotchLbl');
+const SYMS = [
+  ['denkt na', '', '<circle cx="3" cy="8" r="1.7"/><circle cx="8" cy="8" r="1.7"/><circle cx="13" cy="8" r="1.7"/>'],
+  ['typt', '', '<path d="M1.5 4h13a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1.5 2v1.4h1.4V6zm2.6 0v1.4H7V6zm2.6 0v1.4h1.4V6zm2.6 0v1.4h1.4V6zM4 9v1.3h8V9z" fill-rule="evenodd"/>'],
+  ['wacht', 'or', '<path d="M6 1.5a1 1 0 0 1 2 0V7h.5V2.5a1 1 0 0 1 2 0V7h.5V3.5a1 1 0 0 1 2 0V10c0 3-2 5-4.6 5-2 0-3.2-.9-4.3-2.6L2.3 9.7a1 1 0 0 1 1.6-1.2L5.5 10V3a.5.5 0 0 1 .5-.5z"/>'],
+];
+let symI = 0, symT = 0;
+const showSym = () => {
+  const [name, cls, path] = SYMS[symI % 3];
+  islSym.innerHTML = path; islSym.setAttribute('class', 'sym ' + cls);
+  mSym.textContent = 'Symbool voor: ' + name;
+};
+const manners = () => {
+  const call = swCall.checked, full = swFull.checked;
+  if (full) mVerdict.textContent = 'Hij gluurt over de onderrand. Alleen zijn vlam en ogen blijven zichtbaar. Hij is dan ook stil. Als je klaar bent, komt hij terug.';
+  else if (call) mVerdict.textContent = 'Hij wordt stil. Hij kiest minder vaak iets nieuws en geen grote bewegingen. Er komt geen afterburner, geen regelbeweging, geen ongeduld en geen Sinterklaas.';
+  else mVerdict.textContent = 'Niemand kijkt mee. Hij doet gewoon.';
+  mPerch.classList.toggle('peek', full);
+  island.classList.toggle('on', full); island.tabIndex = full ? 0 : -1;
+  mNotchLbl.textContent = full ? 'Alleen op een Mac met notch.' : '';
+  mHint.textContent = '';
+  clearInterval(symT);
+  if (full) { showSym(); symT = setInterval(() => { symI++; showSym(); }, 3000); } else mSym.textContent = '';
+  if (active === 'manieren') G.quiet(call || full);
+  // stil: in de app kiest hij elke 40 tot 80 s; de demo laat hem elke 8 s kiezen, ook stil (geen zeldzame clips)
+  if (active === 'manieren') G.interval(call || full ? 8 : null, call || full ? 8 : null);
+};
+swCall.addEventListener('change', manners); swFull.addEventListener('change', manners);
+island.addEventListener('click', () => { mHint.textContent = 'In de app opent dit de sessie die op je wacht.'; });
+S.manieren = {
+  follow: true,
+  enter() { G.pool(null, 0); manners(); },
+  leave() { clearInterval(symT); },
+  click(n) {
+    if (n >= 4 && (swCall.checked || swFull.checked)) return;       // stil: geen afterburner
+    if (g) try { g.poke(); } catch (x) { /* */ }
+  },
+};
+manners();
+
+/* =====================================================================
+   9. #groeit
+   ===================================================================== */
+const GROW = [
+  ['idle_yoyo', 'Laat een token als jojo aan zijn hand op en neer gaan.'],
+  ['idle_hug', 'Slaat zijn armen om zichzelf heen en glimlacht.'],
+  ['idle_pirouette', 'Draait één keer op zijn tenen met zijn armen omhoog.'],
+  ['idle_puff', 'Haalt diep adem, zet zich op en zucht uit.'],
+  ['run_jumprope', 'Hupt op de plek in een snel ritme.'],
+  ['think_doodle', 'Tekent figuren in de lucht met zijn stok.'],
+  ['read_flipback', 'Bladert terug, fronst en bladert weer vooruit.'],
+  ['sleep_dream', 'In zijn slaap laait zijn vlam even op en hij glimlacht.'],
+];
+const PREFIX = 'De app gebruikt het voorvoegsel om te weten waar de beweging hoort: idle_ in rust, think_ bij nadenken, read_ bij lezen, run_ bij Bash, sleep_ in slaap.';
+const growChips = $('growChips'), grVerdict = $('grVerdict');
+growChips.innerHTML = GROW.map(([c, z], i) => `<button class="act" type="button" data-i="${i}"><span class="mono">${c}</span><span>${z}</span></button>`).join('');
+let growQ = Promise.resolve();
+growChips.addEventListener('click', (e) => {
+  const b = e.target.closest('.act'); if (!b) return;
+  const [clip, zin] = GROW[+b.dataset.i];
+  grVerdict.textContent = `${clip}: ${zin} ${PREFIX}`;
+  growQ = growQ.then(async () => {
+    const here = () => active === 'groeit';
+    if (!here()) return;
+    if (clip.startsWith('sleep_')) {
+      G.state('sleep');
+      while (here() && g && (g.hub !== 'sleep' || (g.clip || '').startsWith('t_'))) await sleepMs(150);
+      if (!here()) return;
+      // inPlace: de sleep_-clip speelt in de slaap-hub, niet op de stand-hub
+      await G.play(clip, { inPlace: true, interrupt: true });
+      if (here()) G.state('stand');
+    } else await G.play(clip, { interrupt: idleNow() });
+  });
+});
+S.groeit = { follow: false };
+
+/* =====================================================================
+   10. #straks: de roadmap
+   ===================================================================== */
+const PH = [
+  [1, 'Hij ziet wat Claude doet.', 'Welke tool, welke skill, welke app. Hoe meer hij herkent, hoe minder hij alleen nadenkt.', [25, 1, 33], 'bezig: 25 van 59 af, 1 deels, 33 gepland', null, [
+    ['af', 'Een eigen beweging voor het besturen van een browser.', 'act_binoculars'],
+    ['af', 'Een eigen beweging voor een takenlijst bijwerken.', 'act_checklist'],
+    ['af', 'Een eigen beweging voor een bestand of artifact opleveren.', 'act_gift'],
+    ['af', 'Een eigen beweging voor tools zoeken.', 'act_toolbox'],
+    ['af', 'grep, find en rg krijgen een eigen beweging.', 'read_magnify'],
+    ['af', 'swift en xcodebuild laten hem hameren.', 'run_hammer'],
+    ['af', 'In een call wordt hij stil, bij presenteren gluurt hij, bij de notch staat een eilandje. Zie hierboven.', null],
+    ['af', 'Bij meerdere chats gaat aandacht voor alles, daarna wint de meest specifieke wens. Een skill met een eigen beweging blijft 10 minuten actief per chat.', null],
+    ['af', 'Ongeduld bij lange beurten.', 'idle_tapfoot'],
+    ['deels', 'Nieuwe ongeduldbewegingen via de groeiroutine: drie van de vier zijn er.', null],
+    ['gepland', 'Bash per soort: een schaartje, een keteltje, een takje, een papieren vliegtuigje.', 'idle_shrug'],
+    ['gepland', 'Skills zonder eigen beweging krijgen een algemene, een toverboek dat opengaat.', 'idle_shrug'],
+    ['gepland', 'Subagents krijgen props: loepjes, leitjes en een klassenfoto bij een volle klas.', 'idle_shrug'],
+    ['gepland', 'Een vergader-app of mail voorop: koptelefoon of envelopje.', 'idle_shrug'],
+    ['gepland', 'Scherm vergrendeld, batterij laag, heel vaak van app wisselen.', 'idle_shrug'],
+  ]],
+  [2, 'Hij kent de dag, de week en het jaar.', 'Elk moment zit in zijn rustbewegingen en onderbreekt nooit werk.', [1, 5, 11], 'bezig: 1 van 17 af, 5 deels, 11 gepland', null, [
+    ['af', '5 december: Sinterklaas.', 'moment_sint'],
+    ['deels', 'De eerste keer op een dag rekt hij zich uit. De mok komt nog.', 'idle_stretch'],
+    ['deels', 'Lunch: rustige bewegingen. Het boterhammetje komt nog.', 'idle_sit'],
+    ['deels', 'Vrijdag na 16:00: dansen. Zwaaien bij de laatste Stop komt nog.', 'idle_dance'],
+    ['deels', 'Na 23:30: gapen en dommelen. De slaapmuts komt nog.', 'idle_nodoff'],
+    ['deels', 'Weekend: rondkijken. De zonnebril komt nog.', 'idle_lookbehind'],
+    ['gepland', 'Na 21:00 een bureaulampje, maandagochtend een grote mok, donkere modus: het licht gaat uit.', 'idle_shrug'],
+  ]],
+  [3, 'Hij merkt drukke dagen.', 'Alleen tellingen, nooit inhoud.', [1, 3, 5], 'bezig: 1 van 9 af, 3 deels, 5 gepland', null, [
+    ['af', 'Het menu toont een weekoverzicht: sessies, calls en je top-skill van de week.', null],
+    ['deels', 'Een drukke dag in tool-aanroepen geeft trots, een nieuwe topdag geeft de afterburner. De eigen bewegingen, zweet afvegen, vuurwerk en een bekertje met confetti, komen nog.', 'proud'],
+    ['gepland', 'Een dag met veel tokens: een blauwe straalvlam.', 'idle_shrug'],
+    ['gepland', 'Vijf werkdagen op rij: een medaille.', 'idle_shrug'],
+    ['gepland', 'Drie mislukte tools achter elkaar: de gereedschapskist.', 'idle_shrug'],
+    ['gepland', 'Compaction: een stapel blaadjes wordt één blokje, nu schudt hij alleen.', 'idle_shrug'],
+    ['gepland', 'Twee uur onafgebroken sessie: een slokje water, geen melding.', 'idle_shrug'],
+  ]],
+  [4, 'Hij reageert op jou.', 'Aaien, slepen, wakker porren.', [1, 0, 6], 'bezig: 1 van 7 af, 6 gepland', 'Los van deze lijst bestaan al: ogen die je muis volgen, een reactie op hoveren en klikken en de afterburner bij vier snelle klikken.', [
+    ['af', 'Een bestand op hem slepen: hij knabbelt het op en laat het ongemoeid.', 'burn_munch'],
+    ['gepland', 'Dubbelklik terwijl hij slaapt: één oog open en een bromgeluid in beeld.', 'idle_shrug'],
+    ['gepland', 'Lang stil boven hem hoveren: hij wordt verlegen en zwaait.', 'idle_shrug'],
+    ['gepland', 'Langzaam over zijn hoofd bewegen: hij wordt geaaid.', 'idle_shrug'],
+    ['gepland', 'Van hoog naar laag slepen en loslaten: hij landt met een squash.', 'idle_shrug'],
+    ['gepland', 'Muis lang stil terwijl Claude werkt: hij dommelt bijna in en schrikt wakker bij de volgende tool.', 'idle_shrug'],
+    ['gepland', 'Tien klikken: een tweede, grotere afterburner.', 'idle_shrug'],
+  ]],
+  [5, 'Hij krijgt kleren en spulletjes.', 'Ze passen over elke beweging heen.', [0, 0, 3], 'gepland: 3 punten', null, [
+    ['gepland', 'Spulletjes voor alle bewegingen hierboven.', 'idle_shrug'],
+    ['gepland', 'Seizoenskleding over elke beweging: muts en sjaal, zonnebril, slaapmuts, oranje.', 'idle_shrug'],
+    ['gepland', 'Een outfit kiezen in het menu, of laten kiezen door het moment.', 'idle_shrug'],
+  ]],
+  [6, 'Hij bedenkt zelf wat hij mist.', 'Groei die kijkt waar hij nog niets op heeft.', [4, 1, 5], 'bezig: 4 van 10 af, 1 deels, 5 gepland', null, [
+    ['af', 'Drie rollen per groeirun: coördineren, uitvoeren, keuren.', null],
+    ['af', 'Een tokenbudget per run, met terugdraaien als hij eroverheen gaat.', null],
+    ['af', 'Wat groeien kost staat in het menu.', null],
+    ['af', '"Nieuw · laat zien" in het menu.', null],
+    ['deels', 'Automatische keuring: de controle op scope is er, de beoordeling van begin- en eindpose en beeld nog niet.', null],
+    ['gepland', 'Leren van wat je doet: alleen namen van tools en skills tellen, om te zien waar hij nog niets op heeft.', 'idle_shrug'],
+    ['gepland', 'Varianten van wat vaak speelt.', 'idle_shrug'],
+    ['gepland', 'Vier soorten groei: animatie, regel, prop, wens.', 'idle_shrug'],
+    ['gepland', 'Een wensenlijst voor wat de routine niet mag.', 'idle_shrug'],
+    ['gepland', 'Controleren dat de routine met het bedoelde model draait.', 'idle_shrug'],
+  ]],
+  [7, 'Hij wordt afgewerkt.', 'Instellingen, stille uren, meerdere schermen.', [0, 0, 5], 'gepland: 5 punten', null, [
+    ['gepland', 'Een instellingenvenster: grootte, welke reacties aan of uit, stille uren, garderobe.', 'idle_shrug'],
+    ['gepland', 'Stille uren en Focus: hij blijft rustig staan.', 'idle_shrug'],
+    ['gepland', 'Meerdere schermen: hij volgt het actieve scherm, of blijft waar jij hem zette. Nu blijft hij waar jij hem zet en gaat hij naar het hoofdscherm als zijn scherm verdwijnt.', 'idle_shrug'],
+    ['gepland', 'Een lichter pakket: clips pas laden als ze nodig zijn.', 'idle_shrug'],
+    ['gepland', 'Het weekoverzicht als kaartje in het statusvenster.', 'idle_shrug'],
+  ]],
+];
+const YEAR = [
+  ['af', '5 december: Sinterklaas.', 'moment_sint'],
+  ['gepland', '24 tot en met 26 december: kerst, muts, sjaal en sneeuwvlokjes.', 'idle_shrug'],
+  ['gepland', '31 december en 1 januari: oud en nieuw, een sterretje, zijn vlam wordt vuurwerk.', 'idle_shrug'],
+  ['gepland', '28 maart 2027: Pasen, hij zoekt een eitje.', 'idle_shrug'],
+  ['gepland', '27 april: Koningsdag, zijn vlam wordt oranje.', 'idle_shrug'],
+  ['gepland', 'juli en augustus: hij waaiert zich koelte toe als hij hard werkt.', 'idle_shrug'],
+  ['gepland', '31 oktober: Halloween, een pompoentje.', 'idle_shrug'],
+  ['gepland', '8 november: Groggs verjaardag, een taartje met een kaars die hij zelf aansteekt.', 'idle_shrug'],
+];
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const exItem = ([st, t, c]) => c
+  ? `<li><button type="button" data-clip="${c}"><span class="st ${st}">${st}</span><span>${esc(t)}<span class="clip mono">${c}</span></span></button></li>`
+  : `<li><div><span class="st ${st}">${st}</span><span>${esc(t)}</span></div></li>`;
+$('phases').innerHTML = PH.map(([n, kop, regel, [af, half, leeg], stat, extra, items]) => `
+  <div class="panel phase">
+    <p class="mono lbl">Fase ${n}</p>
+    <h3>${kop}</h3>
+    <p>${regel}</p>
+    ${extra ? `<p class="small mono">${extra}</p>` : ''}
+    <div class="blocks" role="img" aria-label="${af} af, ${half} deels, ${leeg} gepland">${'<i class="bl af"></i>'.repeat(af)}${'<i class="bl deels"></i>'.repeat(half)}${'<i class="bl gepland"></i>'.repeat(leeg)}</div>
+    <p class="mono">${stat}</p>
+    <details><summary>Voorbeelden</summary><ul class="ex">${items.map(exItem).join('')}</ul></details>
+  </div>`).join('');
+$('year').innerHTML = YEAR.map(exItem).join('');
+const rmVerdict = $('rmVerdict');
+let rmQ = Promise.resolve();
+$('straks').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-clip]'); if (!b) return;
+  const clip = b.dataset.clip;
+  rmVerdict.textContent = `Grogg speelt ${clip}.`;
+  rmQ = rmQ.then(async () => { if (active !== 'straks') return; await G.play(clip, { interrupt: idleNow() }); });
+});
+S.straks = { follow: false };
+
+/* =====================================================================
+   11. tagline, zichtbaarheid, starten
+   ===================================================================== */
+const tagP = document.querySelector('#tag p');
+tagP.innerHTML = tagP.textContent.trim().split(' ').map((w) => `<span>${w}</span>`).join(' ');
+if (reduce) tagP.querySelectorAll('span').forEach((s) => s.classList.add('on'));
+else {
+  const tagIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); tagIO.unobserve(e.target); } }), { rootMargin: '0px 0px -22% 0px' });
+  tagP.querySelectorAll('span').forEach((s) => tagIO.observe(s));
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!g) return;
+  try { if (document.hidden) { g.pause(); kids.forEach((k) => k.p && k.p.pause && k.p.pause()); } else { g.resume(); kids.forEach((k) => k.p && k.p.resume && k.p.resume()); } } catch (e) { /* */ }
+});
+mq.addEventListener('change', () => { reduce = mq.matches; if (g) try { g.setReducedMotion(reduce); } catch (e) { /* */ } kids.forEach((k) => k.p && k.p.setReducedMotion && k.p.setReducedMotion(reduce)); });
+
+// eerst op het podium van de hero, dan meelopen
+perches.top.append(btn, bubble); here = 'top';
+document.querySelectorAll('[data-sec]').forEach((el) => secIO.observe(el));
+// onderaan haalt de laatste sectie de middellijn niet: zie je de footer, dan staat hij daar
+new IntersectionObserver((es) => { if (es[0].isIntersecting) setActive('nog-niet'); }, { threshold: .5 }).observe(document.querySelector('footer'));
+
+const start = () => {
+  if (!window.Grogg || !Grogg.load) { console.warn('grogg.js ontbreekt'); return; }
+  Grogg.load('sprites/').then(() => {
+    g = Grogg.create(canvas, { follow: true, ambient: true, hi: here === 'top' });
+    try { g.setReducedMotion(reduce); } catch (e) { /* */ }
+    still.remove();
+    const a = active; active = null; setActive(a || 'top');
+  }).catch((e) => console.warn('Grogg laadt niet', e));
+};
+start();
+
+// testhaak voor de keuring
+window.__tb = {
+  get g() { return g; }, dm, H, fire, knalCount,
+  simDag(n = 200, min = 750, kind = 'weekend', sint = false) {
+    const out = { sint: 0, pool: 0, bag: 0 };
+    for (let i = 0; i < n; i++) out[dagChoose(min, kind, sint, () => 'gewoon').from]++;
+    return out;
+  },
+};
+})();
+</script>
+</body>
+</html>
