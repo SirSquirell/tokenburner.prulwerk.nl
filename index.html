@@ -718,7 +718,7 @@ footer{max-width:1120px;margin:0 auto;padding:var(--s6) 16px var(--s7);border-to
     </div>
     <div class="after">
       <details class="panel rlist">
-        <summary>Alle beschreven punten als tekst</summary>
+        <summary>De hele roadmap als tekst</summary>
         <div id="rmList"></div>
       </details>
       <div class="panel rnever">
@@ -1562,74 +1562,140 @@ S.groeit = { follow: false };
 /* =====================================================================
    10. #straks: de roadmap
    ===================================================================== */
+// Elk punt van de roadmap is één tegel: [status, tekst, beweging of null, nummer in de roadmap]. Tellingen volgen hieruit.
 const PH = [
-  [1, 'Hij ziet wat Claude doet.', 'Welke tool, welke skill, welke app. Hoe meer hij herkent, hoe minder hij alleen nadenkt.', [25, 1, 33], 'bezig: 25 van 59 af, 1 deels, 33 gepland', null, [
-    ['af', 'Een eigen beweging voor het besturen van een browser.', 'act_binoculars'],
-    ['af', 'Een eigen beweging voor een takenlijst bijwerken.', 'act_checklist'],
-    ['af', 'Een eigen beweging voor een bestand of artifact opleveren.', 'act_gift'],
-    ['af', 'Een eigen beweging voor tools zoeken.', 'act_toolbox'],
-    ['af', 'grep, find en rg krijgen een eigen beweging.', 'read_magnify'],
-    ['af', 'swift en xcodebuild laten hem hameren.', 'run_hammer'],
-    ['af', 'In een call wordt hij stil, bij presenteren gluurt hij, bij de notch staat een eilandje. Zie hierboven.', null],
-    ['af', 'Bij meerdere chats gaat aandacht voor alles, daarna wint de meest specifieke wens. Een skill met een eigen beweging blijft 10 minuten actief per chat.', null],
-    ['af', 'Ongeduld bij lange beurten.', 'idle_tapfoot'],
-    ['deels', 'Nieuwe ongeduldbewegingen via de groeiroutine: drie van de vier zijn er.', null],
-    ['gepland', 'Bash per soort: een schaartje, een keteltje, een takje, een papieren vliegtuigje.', 'idle_shrug'],
-    ['gepland', 'Skills zonder eigen beweging krijgen een algemene, een toverboek dat opengaat.', 'idle_shrug'],
-    ['gepland', 'Subagents krijgen props: loepjes, leitjes en een klassenfoto bij een volle klas.', 'idle_shrug'],
-    ['gepland', 'Een vergader-app of mail voorop: koptelefoon of envelopje.', 'idle_shrug'],
-    ['gepland', 'Scherm vergrendeld, batterij laag, heel vaak van app wisselen.', 'idle_shrug'],
+  [0, 'Hij krijgt een fundament.', 'Gedrag als data in plaats van code, en ruimte voor spulletjes.', null, [
+    ['gepland', 'Een eigen certificaat voor de app, zodat zijn toestemming voor Toegankelijkheid na elke nieuwe versie blijft staan.', null, '0.1'],
+    ['af', 'Een regel-motor: wat hij doet bij een tool of een app staat in regels in plaats van in code, elk met een wachttijd en een daglimiet.', null, '0.2'],
+    ['af', 'Hij hoort welke skill er draait, welk soort subagent er start en het eerste woord van een commando, nooit de rest.', null, '0.3'],
+    ['af', 'Regels herkennen een tool aan het vaste deel van zijn naam, zodat ze blijven werken als een koppeling een willekeurige naam krijgt.', null, '0.4'],
+    ['gepland', 'Een afgeschermd vak voor nieuwe spulletjes, zodat er voorwerpen bij kunnen zonder bestaande code te raken.', null, '0.5'],
+    ['gepland', 'Per beeldje de plek van zijn hoofd en handen, zodat hoedjes en voorwerpen over elke beweging passen.', null, '0.6'],
   ]],
-  [2, 'Hij kent de dag, de week en het jaar.', 'Elk moment zit in zijn rustbewegingen en onderbreekt nooit werk.', [1, 5, 11], 'bezig: 1 van 17 af, 5 deels, 11 gepland', null, [
-    ['af', '5 december: Sinterklaas.', 'moment_sint'],
-    ['deels', 'De eerste keer op een dag rekt hij zich uit. De mok komt nog.', 'idle_stretch'],
-    ['deels', 'Lunch: rustige bewegingen. Het boterhammetje komt nog.', 'idle_sit'],
-    ['deels', 'Vrijdag na 16:00: dansen. Zwaaien bij de laatste Stop komt nog.', 'idle_dance'],
-    ['deels', 'Na 23:30: gapen en dommelen. De slaapmuts komt nog.', 'idle_nodoff'],
-    ['deels', 'Weekend: rondkijken. De zonnebril komt nog.', 'idle_lookbehind'],
-    ['gepland', 'Na 21:00 een bureaulampje, maandagochtend een grote mok, donkere modus: het licht gaat uit.', 'idle_shrug'],
+  [1, 'Hij ziet wat Claude doet.', 'Welke tool, welke skill, welke app. Hoe meer hij herkent, hoe minder hij alleen nadenkt.', null, [
+    ['af', 'Een eigen beweging voor het besturen van een browser.', 'act_binoculars', '1.1'],
+    ['gepland', 'Een screenshot in de browser: een fototoestel met een kleine flits.', null, '1.2'],
+    ['gepland', 'Een browservenster groter of kleiner maken: hij trekt een lijstje groter en kleiner.', null, '1.3'],
+    ['af', 'Een kennisbank lezen: hij rolt een lange perkamentrol uit en leest omlaag.', null, '1.4'],
+    ['af', 'Een ticketsysteem: hij pakt een kaartje, draait het om en zet er een stempel op.', null, '1.5'],
+    ['af', 'Een eigen beweging voor een takenlijst bijwerken.', 'act_checklist', '1.6'],
+    ['af', 'Een eigen beweging voor een bestand of artifact opleveren.', 'act_gift', '1.7'],
+    ['gepland', 'Een workflow: hij dirigeert met een stokje.', null, '1.8'],
+    ['af', 'Een eigen beweging voor tools zoeken.', 'act_toolbox', '1.9'],
+    ['gepland', 'Gestructureerde uitvoer: hij stempelt een formulier.', null, '1.10'],
+    ['af', 'grep, find en rg krijgen een eigen beweging.', 'read_magnify', '1.11'],
+    ['gepland', 'Tekst bewerken op de opdrachtregel: hij knipt en plakt met een schaartje.', null, '1.12'],
+    ['gepland', 'Een script draaien: hij roert in een keteltje dat borrelt.', null, '1.13'],
+    ['gepland', 'Versiebeheer: hij plant een takje dat zich vertakt.', null, '1.14'],
+    ['gepland', 'Iets over het netwerk sturen: hij gooit een papieren vliegtuigje weg en vangt het terug.', null, '1.15'],
+    ['gepland', 'Mappen maken en bestanden kopiëren: hij stapelt een blokje op een stapel.', null, '1.16'],
+    ['gepland', 'Een proces stoppen: hij blaast een kaarsje uit.', null, '1.17'],
+    ['gepland', 'Wachten op de opdrachtregel: hij kijkt op zijn horloge en tikt met zijn voet.', null, '1.18'],
+    ['gepland', 'Bestanden weggooien: hij veegt met een bezempje.', null, '1.19'],
+    ['af', 'Een Mac-app bouwen laat hem hameren.', 'run_hammer', '1.20'],
+    ['gepland', 'Skills zonder eigen beweging krijgen een algemene, een toverboek dat opengaat.', 'idle_shrug', '1C'],
+    ['af', 'Een huisstijlskill: hij houdt een vlaggetje in de huisstijlkleuren omhoog en stipt het bij met een penseel, ook bij andere skills van je werk zonder eigen beweging.', null, '1.21'],
+    ['af', 'Een privacyskill: hij doet een hangslotje dicht en kijkt schichtig om zich heen.', null, '1.22'],
+    ['af', 'Een skill die koppelingen van je werk naloopt: hij zwaait naar een mini-poppetje dat naast hem opduikt en terugzwaait.', null, '1.23'],
+    ['gepland', 'Een skill die teksten opschoont: hij knipt met een grote schaar stukken van een lange rol.', null, '1.24'],
+    ['af', 'Een architectuurskill: hij zet een bouwhelm op en tekent een plattegrond op zijn lei.', null, '1.25'],
+    ['gepland', 'Een skill voor domeinbeheer: hij plant een vlaggetje op een huisje.', null, '1.26'],
+    ['gepland', 'Een skill die testpersonen aanmaakt: hij knutselt een mini-Grogg met een blanco naamkaartje.', null, '1.27'],
+    ['gepland', 'Een skill voor grafieken: hij tekent een staafgrafiekje op zijn lei.', null, '1.28'],
+    ['gepland', 'Een skill die documenten maakt: er rolt een vel papier uit een printertje.', null, '1.29'],
+    ['gepland', 'Een skill die iets inplant of herhaalt: hij zet een wekkertje.', null, '1.30'],
+    ['gepland', 'Een animatie- of designskill: hij bladert door een flipboekje.', null, '1.31'],
+    ['gepland', 'Subagents die verkennen: de leerlingen krijgen vergrootglaasjes.', 'idle_shrug', '1.32'],
+    ['gepland', 'Subagents die plannen: de leerlingen krijgen een leitje.', null, '1.33'],
+    ['gepland', 'Algemene subagents: de leerlingen blijven zoals ze nu zijn.', null, '1.34'],
+    ['gepland', 'Een volle klas van drie leerlingen en een nieuw record: een klassenfoto.', null, '1.35'],
+    ['af', 'In een call wordt hij stil: minder en kleinere bewegingen, geen afterburner en geen reacties op tools. De vinger op zijn lippen komt nog.', null, '1.36'],
+    ['af', 'Bij presenteren of volledig scherm gluurt hij over de onderrand, met alleen zijn vlammetje en ogen erboven, en hij komt terug als je klaar bent.', null, '1.37'],
+    ['gepland', 'Een vergader-app of mail voorop: koptelefoon of envelopje.', 'idle_shrug', '1.38'],
+    ['gepland', 'Een browser voorop: de verrekijker.', null, '1.39'],
+    ['gepland', 'Een spreadsheet of rapportage-app voorop: een staafgrafiekje op zijn lei.', null, '1.40'],
+    ['gepland', 'Een ontwikkelomgeving of een opdrachtregel-app voorop: hij hamert.', null, '1.41'],
+    ['gepland', 'Een muziekapp voorop: hij knikt mee.', null, '1.42'],
+    ['gepland', 'De Claude-app voorop: hij kijkt je aan en zwaait.', null, '1.43'],
+    ['gepland', 'Drie kwartier in dezelfde app: hij wordt rustiger, met minder bewegingen en zachter ademen.', null, '1.44'],
+    ['gepland', 'Heel vaak van app wisselen: hij wordt een beetje duizelig.', 'idle_shrug', '1.45'],
+    ['gepland', 'Scherm vergrendeld of in slaap: hij gaat meteen slapen en rekt zich uit als je ontgrendelt.', null, '1.46'],
+    ['gepland', 'Batterij laag of energiebesparing: zijn vlammetje gaat op een laag pitje en hij beweegt minder.', null, '1.47'],
+    ['af', 'Als hij verstopt of verborgen is, staat er een zwart eilandje rond de notch, met links zijn vlam en rechts wat Claude doet. Een klik brengt je naar de sessie die op je wacht.', null, '1.48'],
+    ['af', 'Bij meerdere chats gaat aandacht voor alles, daarna wint de meest specifieke wens: een skill voor een tool, een tool voor een commando, een commando voor een app.', null, '1.49'],
+    ['af', 'Een skill met een eigen beweging blijft 10 minuten actief per chat.', null, '1.50'],
+    ['af', 'Ook bij lokale taken die Claude op je Mac uitvoert ziet hij de skill, het eerste woord van een commando en het soort subagent.', null, '1.51'],
+    ['af', 'In gewone chats in de Claude-app leest hij, met jouw toestemming, alleen de regel dat er een skill geladen is, en bewaart hij alleen de naam van die skill.', null, '1.52'],
+    ['af', 'Volledig scherm laat hem pas na 3 seconden gluren, en de Claude-app zelf telt niet als presenteren.', null, '1.53'],
+    ['af', 'Ongeduld bij lange beurten: hij telt hoe lang Claude werkt, wachten op jou telt niet mee.', 'idle_tapfoot', '1.54'],
+    ['af', 'Na 3 minuten werk tikt hij met zijn voet, soms met een kort zinnetje.', 'idle_tapfoot', '1.55'],
+    ['af', 'Na 8 minuten werk blaast hij in zijn vlam om bij te stoken.', 'idle_fanflame', '1.56'],
+    ['af', 'Korte zinnetjes in een wolkje naast hem, hooguit één per 2 minuten, en "Eindelijk." als een lange beurt klaar is.', null, '1.57'],
+    ['deels', 'Nieuwe ongeduldbewegingen via de groeiroutine: drie van de vier zijn er.', null, '1.58'],
+    ['af', 'Na 15 minuten werk, of na drie klikken terwijl hij werkt, gooit hij een vuurbal op het Claude-venster die na een paar seconden weer weg is. Vanzelf hooguit twee keer per dag.', null, '1.59'],
   ]],
-  [3, 'Hij merkt drukke dagen.', 'Alleen tellingen, nooit inhoud.', [1, 3, 5], 'bezig: 1 van 9 af, 3 deels, 5 gepland', null, [
-    ['af', 'Het menu toont een weekoverzicht: sessies, calls en je top-skill van de week.', null],
-    ['deels', 'Een drukke dag in tool-aanroepen geeft trots, een nieuwe topdag geeft de afterburner. De eigen bewegingen, zweet afvegen, vuurwerk en een bekertje met confetti, komen nog.', 'proud'],
-    ['gepland', 'Een dag met veel tokens: een blauwe straalvlam.', 'idle_shrug'],
-    ['gepland', 'Vijf werkdagen op rij: een medaille.', 'idle_shrug'],
-    ['gepland', 'Drie mislukte tools achter elkaar: de gereedschapskist.', 'idle_shrug'],
-    ['gepland', 'Compaction: een stapel blaadjes wordt één blokje, nu schudt hij alleen.', 'idle_shrug'],
-    ['gepland', 'Twee uur onafgebroken sessie: een slokje water, geen melding.', 'idle_shrug'],
+  [2, 'Hij kent de dag, de week en het jaar.', 'Elk moment zit in zijn rustbewegingen en onderbreekt nooit werk.', null, [
+    ['deels', 'De eerste keer op een dag rekt hij zich uit. De mok komt nog.', 'idle_stretch', '2.1'],
+    ['deels', 'Lunch: rustige bewegingen. Het boterhammetje komt nog.', 'idle_sit', '2.2'],
+    ['gepland', 'Na 21:00 zet hij een bureaulampje aan.', 'idle_shrug', '2.3'],
+    ['deels', 'Na 23:30: gapen en dommelen. De slaapmuts komt nog.', 'idle_nodoff', '2.4'],
+    ['deels', 'Weekend: rondkijken. De zonnebril komt nog.', 'idle_lookbehind', '2.5'],
+    ['deels', 'Vrijdag na 16:00: dansen. Zwaaien bij de laatste Stop komt nog.', 'idle_dance', '2.6'],
+    ['gepland', 'Maandagochtend: een extra grote mok.', null, '2.7'],
+    ['af', '5 december: Sinterklaas.', 'moment_sint', '2.8'],
+    ['gepland', '24 tot en met 26 december: muts, sjaal en sneeuwvlokjes.', null, '2.9'],
+    ['gepland', '31 december en 1 januari: een sterretje, en zijn vlam wordt vuurwerk.', null, '2.10'],
+    ['gepland', '27 april: Koningsdag, zijn vlam wordt oranje.', null, '2.11'],
+    ['gepland', 'Pasen: hij zoekt een eitje.', null, '2.12'],
+    ['gepland', '31 oktober: een pompoentje.', null, '2.13'],
+    ['gepland', 'Juli en augustus: hij waaiert zich koelte toe als hij hard werkt.', null, '2.14'],
+    ['gepland', '8 november: Groggs verjaardag, een taartje waarvan hij de kaars zelf aansteekt met zijn vlam.', null, '2.15'],
+    ['gepland', 'Donkere modus aan of uit: het licht gaat uit en hij pakt een lampje.', null, '2.16'],
+    ['gepland', 'Jouw verjaardag, alleen als je die zelf invult.', null, '2.17'],
   ]],
-  [4, 'Hij reageert op jou.', 'Aaien, slepen, wakker porren.', [1, 0, 6], 'bezig: 1 van 7 af, 6 gepland', 'Los van deze lijst bestaan al: ogen die je muis volgen, een reactie op hoveren en klikken en de afterburner bij vier snelle klikken.', [
-    ['af', 'Een bestand op hem slepen: hij knabbelt het op en laat het ongemoeid.', 'burn_munch'],
-    ['gepland', 'Dubbelklik terwijl hij slaapt: één oog open en een bromgeluid in beeld.', 'idle_shrug'],
-    ['gepland', 'Lang stil boven hem hoveren: hij wordt verlegen en zwaait.', 'idle_shrug'],
-    ['gepland', 'Langzaam over zijn hoofd bewegen: hij wordt geaaid.', 'idle_shrug'],
-    ['gepland', 'Van hoog naar laag slepen en loslaten: hij landt met een squash.', 'idle_shrug'],
-    ['gepland', 'Muis lang stil terwijl Claude werkt: hij dommelt bijna in en schrikt wakker bij de volgende tool.', 'idle_shrug'],
-    ['gepland', 'Tien klikken: een tweede, grotere afterburner.', 'idle_shrug'],
+  [3, 'Hij merkt drukke dagen.', 'Alleen tellingen, nooit inhoud.', null, [
+    ['deels', 'Een drukke dag in tool-aanroepen geeft trots. Zweet van zijn voorhoofd vegen komt nog.', 'proud', '3.1'],
+    ['deels', 'Een heel drukke dag geeft de afterburner. Een klein vuurwerk komt nog.', null, '3.2'],
+    ['deels', 'Een nieuwe topdag geeft de afterburner en wordt het nieuwe record. Een bekertje met confetti komt nog.', null, '3.3'],
+    ['gepland', 'Een dag met veel tokens: een blauwe straalvlam.', 'idle_shrug', '3.4'],
+    ['gepland', 'Vijf werkdagen op rij: een medaille.', 'idle_shrug', '3.5'],
+    ['gepland', 'Drie mislukte tools achter elkaar: de gereedschapskist.', 'idle_shrug', '3.6'],
+    ['gepland', 'Compaction: een stapel blaadjes wordt één blokje, nu schudt hij alleen.', 'idle_shrug', '3.7'],
+    ['gepland', 'Twee uur onafgebroken sessie: een slokje water, geen melding.', 'idle_shrug', '3.8'],
+    ['af', 'Het menu toont een weekoverzicht: sessies, calls en je top-skill van de week.', null, '3.9'],
   ]],
-  [5, 'Hij krijgt kleren en spulletjes.', 'Ze passen over elke beweging heen.', [0, 0, 3], 'gepland: 3 punten', null, [
-    ['gepland', 'Spulletjes voor alle bewegingen hierboven.', 'idle_shrug'],
-    ['gepland', 'Seizoenskleding over elke beweging: muts en sjaal, zonnebril, slaapmuts, oranje.', 'idle_shrug'],
-    ['gepland', 'Een outfit kiezen in het menu, of laten kiezen door het moment.', 'idle_shrug'],
+  [4, 'Hij reageert op jou.', 'Aaien, slepen, wakker porren.', 'Los van deze lijst bestaan al: ogen die je muis volgen, een reactie op hoveren en klikken en de afterburner bij vier snelle klikken.', [
+    ['gepland', 'Dubbelklik terwijl hij slaapt: één oog open en een bromgeluid in beeld.', 'idle_shrug', '4.1'],
+    ['gepland', 'Lang stil boven hem hoveren: hij wordt verlegen en zwaait.', 'idle_shrug', '4.2'],
+    ['gepland', 'Langzaam over zijn hoofd bewegen: hij wordt geaaid.', 'idle_shrug', '4.3'],
+    ['gepland', 'Van hoog naar laag slepen en loslaten: hij landt met een squash.', 'idle_shrug', '4.4'],
+    ['af', 'Een bestand op hem slepen: hij knabbelt het op en laat het ongemoeid.', 'burn_munch', '4.5'],
+    ['gepland', 'Muis lang stil terwijl Claude werkt: hij dommelt bijna in en schrikt wakker bij de volgende tool.', 'idle_shrug', '4.6'],
+    ['gepland', 'Tien klikken: een tweede, grotere afterburner.', 'idle_shrug', '4.7'],
   ]],
-  [6, 'Hij bedenkt zelf wat hij mist.', 'Groei die kijkt waar hij nog niets op heeft.', [4, 1, 5], 'bezig: 4 van 10 af, 1 deels, 5 gepland', null, [
-    ['af', 'Drie rollen per groeirun: coördineren, uitvoeren, keuren.', null],
-    ['af', 'Een tokenbudget per run, met terugdraaien als hij eroverheen gaat.', null],
-    ['af', 'Wat groeien kost staat in het menu.', null],
-    ['af', '"Nieuw · laat zien" in het menu.', null],
-    ['deels', 'Automatische keuring: de controle op scope is er, de beoordeling van begin- en eindpose en beeld nog niet.', null],
-    ['gepland', 'Leren van wat je doet: alleen namen van tools en skills tellen, om te zien waar hij nog niets op heeft.', 'idle_shrug'],
-    ['gepland', 'Varianten van wat vaak speelt.', 'idle_shrug'],
-    ['gepland', 'Vier soorten groei: animatie, regel, prop, wens.', 'idle_shrug'],
-    ['gepland', 'Een wensenlijst voor wat de routine niet mag.', 'idle_shrug'],
-    ['gepland', 'Controleren dat de routine met het bedoelde model draait.', 'idle_shrug'],
+  [5, 'Hij krijgt kleren en spulletjes.', 'Ze passen over elke beweging heen.', null, [
+    ['gepland', 'Spulletjes voor alle bewegingen hierboven.', 'idle_shrug', '5.1'],
+    ['gepland', 'Seizoenskleding over elke beweging: muts en sjaal, zonnebril, slaapmuts, oranje.', 'idle_shrug', '5.2'],
+    ['gepland', 'Een outfit kiezen in het menu, of laten kiezen door het moment.', 'idle_shrug', '5.3'],
   ]],
-  [7, 'Hij wordt afgewerkt.', 'Instellingen, stille uren, meerdere schermen.', [0, 0, 5], 'gepland: 5 punten', null, [
-    ['gepland', 'Een instellingenvenster: grootte, welke reacties aan of uit, stille uren, garderobe.', 'idle_shrug'],
-    ['gepland', 'Stille uren en Focus: hij blijft rustig staan.', 'idle_shrug'],
-    ['gepland', 'Meerdere schermen: hij volgt het actieve scherm, of blijft waar jij hem zette. Nu blijft hij waar jij hem zet en gaat hij naar het hoofdscherm als zijn scherm verdwijnt.', 'idle_shrug'],
-    ['gepland', 'Een lichter pakket: clips pas laden als ze nodig zijn.', 'idle_shrug'],
-    ['gepland', 'Het weekoverzicht als kaartje in het statusvenster.', 'idle_shrug'],
+  [6, 'Hij bedenkt zelf wat hij mist.', 'Groei die kijkt waar hij nog niets op heeft.', null, [
+    ['gepland', 'Vier soorten groei: animatie, regel, prop, wens.', 'idle_shrug', '6.1'],
+    ['gepland', 'Leren van wat je doet: alleen namen van tools en skills tellen, om te zien waar hij nog niets op heeft.', 'idle_shrug', '6.2'],
+    ['gepland', 'Varianten van wat vaak speelt.', 'idle_shrug', '6.3'],
+    ['gepland', 'Een wensenlijst voor wat de routine niet mag.', 'idle_shrug', '6.4'],
+    ['deels', 'Automatische keuring: de controle op scope is er, de beoordeling van begin- en eindpose en beeld nog niet.', null, '6.5'],
+    ['af', 'Wat groeien kost staat in het menu.', null, '6.6'],
+    ['af', '"Nieuw · laat zien" in het menu.', null, '6.7'],
+    ['af', 'Drie rollen per groeirun: coördineren, uitvoeren, keuren.', null, '6.8'],
+    ['af', 'Een tokenbudget per run, met terugdraaien als hij eroverheen gaat.', null, '6.9'],
+    ['gepland', 'Controleren dat de routine met het bedoelde model draait.', 'idle_shrug', '6.10'],
+  ]],
+  [7, 'Hij wordt afgewerkt.', 'Instellingen, stille uren, meerdere schermen.', null, [
+    ['gepland', 'Een instellingenvenster: grootte, welke reacties aan of uit, stille uren, garderobe.', 'idle_shrug', '7.1'],
+    ['gepland', 'Stille uren en Focus: hij blijft rustig staan.', 'idle_shrug', '7.2'],
+    ['gepland', 'Meerdere schermen: hij volgt het actieve scherm, of blijft waar jij hem zette.', 'idle_shrug', '7.3'],
+    ['gepland', 'Een lichter pakket: clips pas laden als ze nodig zijn.', 'idle_shrug', '7.4'],
+    ['gepland', 'Het weekoverzicht als kaartje in het statusvenster.', 'idle_shrug', '7.5'],
   ]],
 ];
 const YEAR = [
@@ -1644,27 +1710,29 @@ const YEAR = [
 ];
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 // Een rij per thema. Elk punt is een tegel: links af en deels (deels het dichtst bij het pad), rechts gepland.
-// De voorbeelden liggen op de tegels van hun soort die het dichtst bij het pad liggen.
-const tilesOf = (items, counts) => {
-  const named = { af: [], deels: [], gepland: [] };
-  items.forEach(([st, t, c]) => named[st].push({ t, c }));
-  const mk = (st, n) => Array.from({ length: n }, (_, i) => ({ st, i, n, t: named[st][i] ? named[st][i].t : null, c: named[st][i] ? named[st][i].c : null }));
-  return { done: mk('deels', counts[1]).concat(mk('af', counts[0])), todo: mk('gepland', counts[2]) };
+// De tellingen volgen uit de punten zelf, zodat ze niet uit de pas kunnen lopen.
+const countOf = (items) => ['af', 'deels', 'gepland'].map((st) => items.filter((y) => y[0] === st).length);
+const tilesOf = (items) => {
+  const mk = (st) => { const own = items.filter((y) => y[0] === st); return own.map(([, t, c], i) => ({ st, i, n: own.length, t, c })); };
+  return { done: mk('deels').concat(mk('af')), todo: mk('gepland') };
 };
-const RM = PH.map(([n, kop, regel, counts, stat, extra, items]) => Object.assign(
-  { key: 'Fase ' + n, kop, regel, extra, stat, counts, total: counts[0] + counts[1] + counts[2] }, tilesOf(items, counts)));
+const statOf = ([a, d, g]) => a + d === 0 ? `gepland: ${g} punten` : `bezig: ${a} van ${a + d + g} af${d ? `, ${d} deels` : ''}, ${g} gepland`;
+const RM = PH.map(([n, kop, regel, extra, items]) => {
+  const counts = countOf(items);
+  return Object.assign({ key: 'Fase ' + n, kop, regel, extra, stat: statOf(counts), counts, total: items.length, items }, tilesOf(items));
+});
 {
-  const cnt = (st) => YEAR.filter((y) => y[0] === st).length;
-  const yc = [cnt('af'), cnt('deels'), cnt('gepland')];
+  const yc = countOf(YEAR);
   RM.push(Object.assign({ key: 'Jaarstrip', kop: 'Momenten in het jaar.', regel: 'Datums zijn kalender, geen belofte.', extra: null,
-    stat: `${yc[0]} van ${YEAR.length} af, ${yc[2]} gepland`, counts: yc, total: YEAR.length, year: true }, tilesOf(YEAR, yc)));
+    stat: `${yc[0]} van ${YEAR.length} af, ${yc[2]} gepland`, counts: yc, total: YEAR.length, items: YEAR, year: true }, tilesOf(YEAR)));
 }
-const SUM = PH.reduce((a, p) => a.map((v, i) => v + p[3][i]), [0, 0, 0]);
-const SUMLINE = `Zeven thema's, ${SUM[0] + SUM[1] + SUM[2]} punten: ${SUM[0]} af, ${SUM[1]} deels, ${SUM[2]} gepland. Daaronder de jaarstrip.`;
-// passende beweging: het voorbeeld heeft er een, anders per soort; een thema krijgt zijn vlam
+const SUM = countOf(PH.flatMap((p) => p[4]));
+const TELW = ['nul', 'een', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien'];
+const SUMLINE = `${(TELW[PH.length] || String(PH.length)).replace(/^./, (k) => k.toUpperCase())} thema's, ${SUM[0] + SUM[1] + SUM[2]} punten: ${SUM[0]} af, ${SUM[1]} deels, ${SUM[2]} gepland. Daaronder de jaarstrip.`;
+// passende beweging: het punt heeft er een, anders per soort; een thema krijgt zijn vlam
 const CLIP_BY = { af: 'proud', deels: 'think_hmm', gepland: 'idle_shrug' };
 const clipOf = (x) => x.c || CLIP_BY[x.st];
-const tileLabel = (R, x) => x.t ? `${R.key}, ${x.st}: ${x.t}` : `${R.key}, ${x.st}, punt ${x.i + 1} van ${x.n} ${x.st}, niet los beschreven`;
+const tileLabel = (R, x) => `${R.key}, ${x.st}: ${x.t}`;
 
 const wall = $('wall'), rmOut = $('rmOut'), rmWhere = $('rmWhere'), rmSt = $('rmSt'), rmText = $('rmText'), rmSub = $('rmSub'), rmLive = $('rmLive');
 const rmGlow = $('rmGlow'), rmSeam = $('rmSeam'), rmPerch = perches.straks;
@@ -1688,7 +1756,7 @@ TL[0].el.tabIndex = 0;                      // een tabstop voor het hele pad, de
 
 /* de lijst als tekst, voor wie liever leest */
 $('rmList').innerHTML = RM.map((R) => {
-  const all = R.year ? YEAR : PH[RM.indexOf(R)][6];
+  const all = R.items;
   return `<h4><span class="mono">${R.key}</span>${esc(R.kop)}</h4><p>${esc(R.regel)}</p>${R.extra ? `<p class="small mono">${esc(R.extra)}</p>` : ''}<p class="small mono">${esc(R.stat)}</p>
     <ul>${all.map(([st, t]) => `<li><span class="st ${st}">${st}</span><span>${esc(t)}</span></li>`).join('')}</ul>`;
 }).join('');
@@ -1787,7 +1855,7 @@ const show = (it, flash) => {
   } else {
     const { R, x } = it.o;
     rmSt.hidden = false; rmSt.className = 'st ' + x.st; rmSt.textContent = x.st;
-    rmText.textContent = x.t || 'Dit punt staat hier niet los beschreven.';
+    rmText.textContent = x.t;
     rmWhere.textContent = R.stat; rmSub.textContent = `${R.key} · ${R.kop}`;
   }
   if (flash && !reduce) { rmOut.classList.remove('flash'); void rmOut.offsetWidth; rmOut.classList.add('flash'); }
