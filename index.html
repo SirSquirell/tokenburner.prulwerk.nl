@@ -1804,7 +1804,28 @@ const layout = () => {
   measure();
   rmGlow.style.width = rmGlow.style.height = (M.R * 2.4) + 'px';
   rmGlow.style.margin = `${-M.R * 1.2}px 0 0 ${-M.R * 1.2}px`;
+  sizeOut();
   place(rowAt, true);
+};
+// De uitlezing staat boven het pad. Wisselt zijn tekst bij aanwijzen van hoogte, dan schuift het pad onder je
+// muis of vinger weg en mist de klik. Daarom krijgt hij vooraf de hoogte van zijn langste tekst bij deze breedte.
+const sizeOut = () => {
+  rmOut.style.minHeight = '';
+  if (getComputedStyle(rmOut).order === '2') return;           // smal staat hij onder het pad: daar schuift niets
+  const was = [rmSt.hidden, rmSt.className, rmSt.textContent, rmText.textContent, rmWhere.textContent, rmSub.textContent];
+  let h = 0;
+  const probe = (st, t, w, sub) => {
+    rmSt.hidden = !st; if (st) { rmSt.className = 'st ' + st; rmSt.textContent = st; }
+    rmText.textContent = t; rmWhere.textContent = w; rmSub.textContent = sub;
+    h = Math.max(h, rmOut.offsetHeight);
+  };
+  probe(null, SUMLINE, '', 'Tik een tegel aan om te lezen wat het is.');
+  RM.forEach((R) => {
+    probe(null, R.regel + (R.extra ? ' ' + R.extra : ''), R.stat, `${R.key} · ${R.kop}`);
+    R.items.forEach(([st, t]) => probe(st, t, R.stat, `${R.key} · ${R.kop}`));
+  });
+  [rmSt.hidden, rmSt.className, rmSt.textContent, rmText.textContent, rmWhere.textContent, rmSub.textContent] = was;
+  rmOut.style.minHeight = Math.ceil(h) + 'px';
 };
 // smal wordt de rij waar hij staat hoger, zodat hij niet over de titel valt: daarom meten we bij elke stap opnieuw
 const measure = () => {
