@@ -183,7 +183,7 @@ details ol{margin:var(--s3) 0 0;padding-left:1.4em;display:grid;gap:6px;color:va
 
 /* acties en gegroeide bewegingen: kleine vlakken in de tweede grond */
 .acts{display:grid;gap:var(--s2)}
-.act{display:grid;gap:2px;width:100%;min-height:48px;padding:12px 16px;border:1.5px solid transparent;border-radius:var(--r-klein);background:var(--grond-2);text-align:left;cursor:pointer;transition:transform 150ms var(--ease),background-color 160ms ease,border-color 160ms ease}
+.act{display:grid;gap:2px;align-content:start;width:100%;min-height:48px;padding:12px 16px;border:1.5px solid transparent;border-radius:var(--r-klein);background:var(--grond-2);text-align:left;cursor:pointer;transition:transform 150ms var(--ease),background-color 160ms ease,border-color 160ms ease}
 .act:active{transform:scale(.97)}
 .act[aria-pressed="true"]{border-color:var(--accent);background:var(--vlak)}
 @media (hover:hover) and (pointer:fine){.act:hover{border-color:var(--lijn-veld)}}
