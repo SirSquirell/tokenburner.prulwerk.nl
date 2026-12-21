@@ -360,6 +360,12 @@ input[type=range]:focus-visible{outline-offset:2px}
 footer{max-width:1120px;margin:0 auto;padding:var(--s6) 20px var(--s7);border-top:1.5px solid var(--lijn);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--tekst)}
 
+/* entree: een sectie komt 14px omhoog in beeld, één keer */
+@media (prefers-reduced-motion:no-preference){
+  .entree .sec>*{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .entree .sec.in>*{opacity:1;transform:none}
+}
+
 @media (min-width:860px){
   .bar,.hero{padding-inline:48px}.wrap,.tag,footer{padding-inline:48px}
   .hero{padding-top:120px}
@@ -1979,6 +1985,13 @@ if (reduce) tagP.querySelectorAll('span').forEach((s) => s.classList.add('on'));
 else {
   const tagIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); tagIO.unobserve(e.target); } }), { rootMargin: '0px 0px -22% 0px' });
   tagP.querySelectorAll('span').forEach((s) => tagIO.observe(s));
+}
+
+// entree: elke sectie komt één keer 14px omhoog in beeld; zonder script of met Beweging verminderen staat alles er meteen
+if (!reduce) {
+  document.documentElement.classList.add('entree');
+  const inIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); inIO.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.sec').forEach((s) => inIO.observe(s));
 }
 
 document.addEventListener('visibilitychange', () => {
