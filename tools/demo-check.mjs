@@ -148,6 +148,7 @@ for (const [naam, vp] of [['1360', { width: 1360, height: 900 }], ['375', { widt
   };
   // Scroll de sectie zo dat de middellijn erin valt: dan is die sectie actief en staat Grogg daar.
   const naar = async (sec, sel) => {
+    await page.mouse.move(1, 1);          // een muis die ergens blijft hangen leest anders bij het scrollen een tegel of thema voor
     await page.evaluate(([s, q]) => {
       const el = q ? document.querySelector(q) : document.getElementById(s);
       el.scrollIntoView({ block: 'center', behavior: 'instant' });
