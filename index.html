@@ -1331,7 +1331,7 @@ const enterPhase = (p) => {
   H.phase = p; H.first = true; H.wishAt = Date.now() + 600;     // app: 2 s; fase 1 duurt hier maar ruim 2 s
   if (p === 3) {
     if (knalCount() >= 2) { hmVerdict.textContent = 'Hij heeft vandaag al twee keer geknald. Hij blijft bij opstoken.'; H.phase = 3; return; }
-    hmVerdict.textContent = 'Claude werkt al 15 minuten. Hij gooit een vuurbal naar het Claude-venster.';
+    hmVerdict.textContent = reduce ? 'Claude werkt al 15 minuten. Met Beweging verminderen blijft alleen het zinnetje over.' : 'Claude werkt al 15 minuten. Hij gooit een vuurbal naar het Claude-venster.';
     knalAdd(); fire();
     return;
   }
@@ -1486,7 +1486,7 @@ S.humeur = {
     if (n === 3) {
       clickT = setTimeout(() => {           // wacht 0,32 s of er een vierde komt
         if (H.working && !H.waiting) {
-          if (!H.knalBusy && fire()) hmVerdict.textContent = 'Drie klikken terwijl hij werkt. Hij gooit er direct een. Die telt niet mee voor de daglimiet.';
+          if (!H.knalBusy && fire()) hmVerdict.textContent = reduce ? 'Drie klikken terwijl hij werkt. Met Beweging verminderen blijft alleen het zinnetje over.' : 'Drie klikken terwijl hij werkt. Hij gooit er direct een. Die telt niet mee voor de daglimiet.';
         } else hmVerdict.textContent = 'Hij werkt niet. In de app opent dit het statusvenster.';
       }, 320);
       return;
