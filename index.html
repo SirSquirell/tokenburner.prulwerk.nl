@@ -84,9 +84,8 @@ p{margin:0}
 .perch.right .bubble{border-radius:14px 14px 4px 14px;transform:translate(calc(-100% - 8px),-100%)}
 
 /* ---------- hero ---------- */
-.hero{display:grid;grid-template-rows:auto auto auto;gap:var(--s6);padding:96px 20px 0;position:relative}
+.hero{display:grid;grid-template-rows:auto auto auto;gap:var(--s6);padding:96px 20px 0;position:relative;max-width:1120px;margin-inline:auto}
 .hero h1{font-size:clamp(40px,10.5vw,84px);max-width:11ch;line-height:1.04}
-.tj{margin-left:-.06em}
 .herorow{display:grid;gap:var(--s5);align-items:end}
 .pitch{display:grid;gap:var(--s4);align-content:end;max-width:34rem}
 .pitch p.lead{color:var(--tekst-2);max-width:34ch;font-size:18px;text-wrap:pretty}
@@ -373,25 +372,25 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
 
 @media (min-width:860px){
   .bar,.hero{padding-inline:48px}.wrap,.tag,footer{padding-inline:48px}
-  .hero{padding-top:120px}
   .hero h1{font-size:clamp(56px,5.6vw,80px)}
-  .herorow{grid-template-columns:minmax(0,1fr) auto;column-gap:48px}
   .pitch p.lead{font-size:19px}
-  #perchTop{--pw:360px}
+  #perchTop{--pw:300px}
+  /* kop, tekst en knop links onder elkaar, Grogg ernaast, zodat alles in één blik past */
+  .hero{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr auto;column-gap:48px;row-gap:var(--s5);padding-top:96px}
+  .herorow{display:contents}
+  .hero h1{grid-area:1/1}
+  .pitch{grid-area:2/1;align-content:start}
+  .heroperch{grid-area:1/2/3/3;align-content:start}
+  .hero .desk{grid-area:3/1/4/3}
   .desk{margin-inline:-48px;padding-inline:48px}
   .sec{padding:var(--s9) 0;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--s8)}
   .sec>.col.l{grid-column:1}.sec>.col.r{grid-column:2}
   .perch,.klas{--pw:210px}
   .stickycol{position:sticky;top:24px}
 }
-/* breed: kop, tekst en knop links onder elkaar, Grogg ernaast, zodat alles in één blik past */
 @media (min-width:1000px){
-  .hero{grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto 1fr auto;column-gap:48px;row-gap:var(--s5);padding-top:96px}
-  .herorow{display:contents}
-  .hero h1{grid-area:1/1}
-  .pitch{grid-area:2/1;align-content:start}
-  .heroperch{grid-area:1/2/3/3;align-content:start}
-  .hero .desk{grid-area:3/1/4/3}
+  .hero{grid-template-columns:minmax(0,1fr) 360px}
+  #perchTop{--pw:360px}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
@@ -415,7 +414,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
 
 <main id="main">
 <section class="hero" id="top" data-sec="top">
-  <h1 class="big">Je bureau&shy;maat<span class="tj">j</span>e doet mee.</h1>
+  <h1 class="big">Je bureau&shy;maatje doet mee.</h1>
   <div class="herorow">
     <div class="pitch">
       <p class="lead">Tokenburner 4000 zet Grogg in de hoek van je scherm. Werkt Claude, dan werkt hij. Wacht Claude op jou, dan laat hij dat merken.</p>
