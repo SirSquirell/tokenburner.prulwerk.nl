@@ -252,6 +252,15 @@ input[type=range]:focus-visible{outline-offset:2px}
 /* groeien */
 .chipbtns{display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
 
+/* nieuw: per dag een lijstje; wat Grogg kan voordoen is een knop, de rest gewone tekst */
+.news{display:grid;gap:var(--s5)}
+.news *{box-sizing:border-box}   /* inherit komt niet door details heen */
+.news h3{margin:0 0 var(--s2);font:700 16px/1.3 var(--font);color:var(--tijd)}
+.news ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.news .vast{display:grid;gap:2px;padding:12px 16px;border:1.5px solid var(--lijn);border-radius:var(--r-klein)}
+.news .waar{display:flex;justify-content:space-between;gap:var(--s3)}
+.news .doe{font-weight:600;color:var(--accent-diep)}
+
 /* roadmap */
 .legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);color:var(--tekst-2);list-style:none;margin:0;padding:0;font-size:15px}
 .legend li{display:flex;gap:var(--s2);align-items:center}
@@ -713,6 +722,29 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
     </div>
   </section>
 
+  <!-- ======================= nieuw: de regels staan in nieuws.js ======================= -->
+  <section class="sec" id="nieuw" data-sec="nieuw">
+    <div class="col l stickycol">
+      <h2 class="big">Wat is er nieuw?</h2>
+      <p class="lede" id="nwStand"></p>
+    </div>
+    <div class="col r">
+      <div class="panel device">
+        <div class="screen pin">
+          <p class="tagline mono"><span>Demo</span></p>
+          <div class="stage">
+            <div class="out" aria-live="polite"><p class="verdict" id="nwVerdict">Kies een nieuwtje, dan doet hij het voor.</p></div>
+            <div class="perch" data-perch="nieuw"></div>
+          </div>
+        </div>
+        <div class="inner">
+          <div class="news" id="nwList"></div>
+          <details id="nwOud" hidden><summary>Eerder</summary><div class="news" style="margin-top:12px"></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ======================= 9. straks ======================= -->
   <section class="sec" id="straks" data-sec="straks">
     <div class="col l">
@@ -828,6 +860,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
 </footer>
 
 <script src="grogg.js"></script>
+<script src="nieuws.js"></script>
 <script>
 (() => {
 'use strict';
@@ -1608,6 +1641,40 @@ growChips.addEventListener('click', (e) => {
   });
 });
 S.groeit = { follow: false };
+
+/* =====================================================================
+   9b. #nieuw: de regels staan in nieuws.js
+   ===================================================================== */
+const NEWS = window.NIEUWS || [], NEWS_OPEN = 8;      // zoveel regels staan open, de rest onder "Eerder"
+const nwVerdict = $('nwVerdict'), nwOud = $('nwOud');
+const newsDay = (d, y) => new Date(d + 'T12:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: y ? 'numeric' : undefined });
+const newsHtml = (from, to) => {
+  let day = '', h = '';
+  NEWS.slice(from, to).forEach(([d, waar, zin, clips], i) => {
+    if (d !== day) { h += `${day ? '</ul></div>' : ''}<div><h3><time datetime="${d}">${newsDay(d)}</time></h3><ul>`; day = d; }
+    const kop = `<span class="waar mono"><span>${waar}</span>${clips ? '<span class="doe">Laat zien</span>' : ''}</span><span>${zin}</span>`;
+    h += `<li>${clips ? `<button class="act" type="button" aria-pressed="false" data-i="${from + i}">${kop}</button>` : `<div class="vast">${kop}</div>`}</li>`;
+  });
+  return h && h + '</ul></div>';
+};
+$('nwList').innerHTML = newsHtml(0, NEWS_OPEN);
+nwOud.lastElementChild.innerHTML = newsHtml(NEWS_OPEN);
+nwOud.hidden = NEWS.length <= NEWS_OPEN;
+if (NEWS.length) $('nwStand').textContent = `Dit zit er al in, op de Mac of in de notch op Windows. Stand: ${newsDay(NEWS[0][0], true)}.`;
+let newsTok = 0;
+const newsPress = (b) => document.querySelectorAll('#nieuw .act').forEach((x) => x.setAttribute('aria-pressed', x === b));
+$('nieuw').addEventListener('click', async (e) => {
+  const b = e.target.closest('.act'); if (!b) return;
+  const tok = ++newsTok;
+  newsPress(b);
+  for (const [clip, zin] of NEWS[+b.dataset.i][3]) {
+    nwVerdict.textContent = zin;
+    await G.play(clip, { interrupt: true });
+    if (tok !== newsTok) return;                       // een ander nieuwtje of een andere sectie
+  }
+  newsPress(null);
+});
+S.nieuw = { follow: false, leave() { newsTok++; newsPress(null); } };
 
 /* =====================================================================
    10. #straks: de roadmap
