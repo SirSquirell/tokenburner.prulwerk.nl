@@ -750,7 +750,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
       <div class="panel rnever">
         <h3>Wat hij nooit gaat doen</h3>
         <ol class="never5">
-          <li>Hij haalt niets van internet, geen weer en geen nieuws. Hij controleert alleen of je online bent.</li>
+          <li>De app haalt niets van internet, geen weer en geen nieuws. Hij controleert alleen of je online bent.</li>
           <li>Hij maakt geen geluid.</li>
           <li>Hij luistert je toetsenbord niet af.</li>
           <li>Hij zeurt niet en onderbreekt je niet: zijn knal ligt doorzichtig boven je werk en je klikt er dwars doorheen.</li>
@@ -774,7 +774,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
         <ul class="mono">
           <li>tijd</li><li>welk event het was</li><li>het sessie-id</li><li>de naam van de tool</li><li>het type melding of fout</li><li>de bron, trigger of reden van het event</li><li>het type subagent</li><li>de naam van een skill</li><li>het eerste woord van een Bash-commando, zonder een cd ervoor</li><li>de map waarin de sessie draait</li>
         </ul>
-        <p class="then">Wat hij verder onthoudt: tellers voor vandaag, zoals het aantal tool-aanroepen en knallen, en de plek waar jij hem hebt neergezet.</p>
+        <p class="then">Wat hij verder onthoudt: tellers voor vandaag, zoals het aantal tool-aanroepen en knallen, de plek waar jij hem hebt neergezet, en bij de jacht de naam van je rivaal en de totalen die je zelf invult.</p>
       </div>
       <div>
         <h3>Wat hij bekijkt en niet bewaart</h3>
@@ -796,7 +796,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
     </div>
     <div style="grid-column:1/-1;display:grid;gap:var(--s2)">
       <p class="small mono">Alleen als je de app met --debug start, komt de app die voorop staat in een logboek.</p>
-      <p class="small mono">De app maakt één verbinding: elke 30 seconden een HEAD-verzoek aan api.anthropic.com om te zien of je online bent. Er gaat geen data in mee.</p>
+      <p class="small mono">De app maakt één verbinding: elke 30 seconden een HEAD-verzoek aan api.anthropic.com om te zien of je online bent. Er gaat geen data in mee. Een apart script haalt elk uur nieuwe versies van de app op bij GitHub.</p>
     </div>
   </section>
 
@@ -1615,7 +1615,7 @@ S.groeit = { follow: false };
 // Elk punt van de roadmap is één tegel: [status, tekst, beweging of null, nummer in de roadmap]. Tellingen volgen hieruit.
 const PH = [
   [0, 'Hij krijgt een fundament.', 'Gedrag als data in plaats van code, en ruimte voor spulletjes.', null, [
-    ['gepland', 'Een eigen certificaat voor de app, zodat zijn toestemming voor Toegankelijkheid na elke nieuwe versie blijft staan.', null, '0.1'],
+    ['af', 'Een eigen certificaat voor de app, zodat zijn toestemming voor Toegankelijkheid na elke nieuwe versie blijft staan.', null, '0.1'],
     ['af', 'Een regel-motor: wat hij doet bij een tool of een app staat in regels in plaats van in code, elk met een wachttijd en een daglimiet.', null, '0.2'],
     ['af', 'Hij hoort welke skill er draait, welk soort subagent er start en het eerste woord van een commando, nooit de rest.', null, '0.3'],
     ['af', 'Regels herkennen een tool aan het vaste deel van zijn naam, zodat ze blijven werken als een koppeling een willekeurige naam krijgt.', null, '0.4'],
@@ -1630,7 +1630,7 @@ const PH = [
     ['af', 'Een ticketsysteem: hij pakt een kaartje, draait het om en zet er een stempel op.', null, '1.5'],
     ['af', 'Een eigen beweging voor een takenlijst bijwerken.', 'act_checklist', '1.6'],
     ['af', 'Een eigen beweging voor een bestand of artifact opleveren.', 'act_gift', '1.7'],
-    ['gepland', 'Een workflow: hij dirigeert met een stokje.', null, '1.8'],
+    ['af', 'Een workflow: hij dirigeert met een stokje.', 'idle_conduct', '1.8'],
     ['af', 'Een eigen beweging voor tools zoeken.', 'act_toolbox', '1.9'],
     ['gepland', 'Gestructureerde uitvoer: hij stempelt een formulier.', null, '1.10'],
     ['af', 'grep, find en rg krijgen een eigen beweging.', 'read_magnify', '1.11'],
@@ -1713,6 +1713,7 @@ const PH = [
     ['gepland', 'Compaction: een stapel blaadjes wordt één blokje, nu schudt hij alleen.', 'idle_shrug', '3.7'],
     ['gepland', 'Twee uur onafgebroken sessie: een slokje water, geen melding.', 'idle_shrug', '3.8'],
     ['af', 'Het menu toont een weekoverzicht: sessies, calls en je top-skill van de week.', null, '3.9'],
+    ['af', 'De jacht: jouw tokentotaal tegen dat van een rivaal. Hij houdt het gat bij en viert het als je inhaalt.', null, '3.10'],
   ]],
   [4, 'Hij reageert op jou.', 'Aaien, slepen, wakker porren.', 'Los van deze lijst bestaan al: ogen die je muis volgen, een reactie op hoveren en klikken en de afterburner bij vier snelle klikken.', [
     ['gepland', 'Dubbelklik terwijl hij slaapt: één oog open en een bromgeluid in beeld.', 'idle_shrug', '4.1'],
