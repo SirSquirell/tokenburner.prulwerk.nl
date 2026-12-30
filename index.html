@@ -241,6 +241,7 @@ input[type=range]:focus-visible{outline-offset:2px}
 .island svg{justify-self:center;display:block}
 .island .fl{fill:var(--isl-flame);animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.55}}
+.island:not(.on) .fl{animation-play-state:paused}
 .island .sym{fill:var(--isl-fg)}
 .island .sym.or{fill:var(--isl-orange)}
 .island:focus-visible{outline-offset:2px}
