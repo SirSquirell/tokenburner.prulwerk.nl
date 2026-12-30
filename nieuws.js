@@ -5,6 +5,28 @@
    Een clip moet in sprites/clips.json staan. Ontbreekt hij, dan zet scripts/windows-sprites.sh (repo tokenburner) hem erin, met
    deze map als doel en de clipnaam erachter. Nooit act_heyboomi, act_hoc_*, act_stamp of act_scroll: die tonen een bedrijf of logo. */
 window.NIEUWS = [
+  ['2026-12-30', 'Mac', 'Werken er vier of meer agents tegelijk, dan vliegt er een zwerm groggbees om hem heen.', [['act_swarm', 'Vijf kleine Grogg-bijen, met zijn vlam als angel.']]],
+  ['2026-12-30', 'Mac', 'Bij hard werk eet hij nu ook warm, en bij nadenken pakt hij er iets bij.', [
+    ['burn_soup', 'Tokensoep, met damp.'], ['burn_popcorn', 'Tokens poffen in zijn emmertje.'],
+    ['think_puzzle', 'Een puzzel, tot het laatste stukje past.'], ['think_stroll', 'IJsberen met zijn handen op zijn rug.']]],
+  ['2026-12-30', 'Mac', 'Heeft hij even niets te doen, dan verzint hij wat.', [
+    ['idle_butterfly', 'Een vlinder op zijn neus.'], ['idle_water', 'Hij geeft een zonnebloem water.'],
+    ['idle_shadow', 'Een schaduwspel bij zijn eigen vlam.'], ['idle_balloon', 'Een ballon, tot die knapt.'], ['sleep_blanket', 'En hij slaapt onder een lappendeken.']]],
+  ['2026-12-30', 'Mac', 'Een bestand bekijken, een map bekijken en overleg tussen agents hebben een eigen beweging.', [
+    ['act_cat', 'Het commando cat: er komt een kat langs.'], ['act_drawer', 'Een map: hij zoekt in zijn archiefkast.'], ['act_walkie', 'Overleg: hij praat in een portofoon.']]],
+  ['2026-12-30', 'Mac', 'Het hele jaar heeft nu zijn eigen dagen.', [
+    ['moment_kerst', 'Kerst: muts en sjaal.'], ['moment_pasen', 'Pasen: een ei in het gras.'], ['moment_koning', 'Koningsdag: een oranje vlam.'],
+    ['moment_waaier', 'Zomer: hij waaiert zich koelte toe.'], ['moment_ijsje', 'En zijn ijsje smelt.'], ['moment_zwemband', 'Of hij pakt zijn zwemband.'],
+    ['moment_pompoen', '31 oktober: een pompoen.'], ['moment_taart', '8 november: zijn verjaardag.']]],
+  ['2026-12-30', 'Mac', 'Hij viert mijlpalen.', [
+    ['mile_medal', 'Vijf werkdagen op rij: een medaille.'], ['mile_trophy', 'Een record: een beker.'],
+    ['mile_sweat', 'Duizend tool-calls op een dag: zweet.'], ['mile_press', 'De eerste compaction van de dag: papier wordt een blokje.']]],
+  ['2026-12-30', 'Mac', 'Duurt een beurt lang, dan moppert hij een paar keer en legt zich er dan bij neer.', [['ong_hourglass', 'Hij kijkt naar de zandloper.'], ['ong_cards', 'Hij bouwt een kaartenhuis.']]],
+  ['2026-12-30', 'Mac en Windows', 'Je kunt hem aaien. Blijf je lang boven hem hangen, dan wordt hij verlegen.'],
+  ['2026-12-30', 'Mac en Windows', 'Wacht Claude op jou, dan blijft zijn hand omhoog tot je antwoordt.', [['wait_tiptoe', 'Hij gaat er zelfs voor op zijn tenen staan.']]],
+  ['2026-12-30', 'Mac', 'Er is een instellingenvenster: grootte, stille uren en welke reacties je wilt zien.'],
+  ['2026-12-30', 'Windows', 'De notch heeft een lijstje "Aan de beurt": wie op je wacht en wat klaar is.'],
+  ['2026-12-30', 'Windows', 'Draait de notch na een update niet goed, dan komt de vorige versie vanzelf terug.'],
   ['2026-12-29', 'Mac en Windows', 'Op 31 december en 1 januari steekt hij vuurwerk af.', [['moment_vuurwerk', 'Een sterretje, en vuurpijlen uit zijn vlam.']]],
   ['2026-12-29', 'Mac', 'Zoekt Claude in je mail of chats, dan krijgt hij post.', [['act_mail', 'Hij maakt een envelop open en leest de brief.']]],
   ['2026-12-29', 'Mac', 'Voor een screenshot, een grafiek, een document en iets inplannen heeft hij nu een eigen voorwerp.', [
