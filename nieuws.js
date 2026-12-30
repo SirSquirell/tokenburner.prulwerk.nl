@@ -5,6 +5,12 @@
    Een clip moet in sprites/clips.json staan. Ontbreekt hij, dan zet scripts/windows-sprites.sh (repo tokenburner) hem erin, met
    deze map als doel en de clipnaam erachter. Nooit act_heyboomi, act_hoc_*, act_stamp of act_scroll: die tonen een bedrijf of logo. */
 window.NIEUWS = [
+  ['2026-12-30', 'Mac', 'Op de kaart zie je wie op je wacht, hoe lang al en welke sessies klaar zijn.'],
+  ['2026-12-30', 'Mac', 'Hij onthoudt zijn plek per schermopstelling en kan je volgen naar het scherm waarop je werkt.'],
+  ['2026-12-30', 'Mac', 'Van december tot en met februari draagt hij een wintermuts die je in het menu kunt uitzetten.'],
+  ['2026-12-30', 'Mac', 'Hij vertelt verhaaltjes in twee bewegingen en laat vaker iets zien dat je lang niet zag.'],
+  ['2026-12-30', 'Mac', 'Hij werkt nu met VoiceOver en houdt rekening met ‘Beweging verminderen’.'],
+  ['2026-12-30', 'Mac en Windows', 'Eén bestand bepaalt nu op beide systemen hoe hij reageert.'],
   ['2026-12-30', 'Mac', 'Werken er vier of meer agents tegelijk, dan vliegt er een zwerm groggbees om hem heen.', [['act_swarm', 'Vijf kleine Grogg-bijen, met zijn vlam als angel.']]],
   ['2026-12-30', 'Mac', 'Bij hard werk eet hij nu ook warm, en bij nadenken pakt hij er iets bij.', [
     ['burn_soup', 'Tokensoep, met damp.'], ['burn_popcorn', 'Tokens poffen in zijn emmertje.'],

@@ -756,7 +756,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
       <h2 class="big">Hij is nog niet af.</h2>
     </div>
     <div class="col r">
-      <p class="lede">Dit kan hij al, dit is in de maak en dit komt nog. Het plan voor januari: wat hij laat zien moet kloppen, en hij moet zich minder herhalen. In februari volgen zuiniger groeien en de garderobe. De volgorde kan veranderen. Stand: 29 december 2026.</p>
+      <p class="lede">Dit kan hij al, dit is in de maak en dit komt nog. Het plan voor januari: wat hij laat zien moet kloppen, en hij moet zich minder herhalen. Codex komt op bezoek, en in februari volgen zuiniger groeien, de garderobe en een eigen leven. De volgorde kan veranderen. Stand: 30 december 2026.</p>
       <ul class="legend">
         <li><i class="bl af"></i>Gevulde tegel: af.</li>
         <li><i class="bl deels"></i>Halve tegel: deels, het gedrag zit erin maar de eigen spulletjes of animatie komen nog.</li>
@@ -1651,7 +1651,7 @@ S.groeit = { follow: false };
 /* =====================================================================
    9b. #nieuw: de regels staan in nieuws.js
    ===================================================================== */
-const NEWS = window.NIEUWS || [], NEWS_OPEN = 12;      // zoveel regels staan open, de rest onder "Eerder"
+const NEWS = window.NIEUWS || [], NEWS_OPEN = 18;      // zoveel regels staan open, de rest onder "Eerder"
 const nwVerdict = $('nwVerdict'), nwOud = $('nwOud');
 const newsDay = (d, y) => new Date(d + 'T12:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: y ? 'numeric' : undefined });
 const newsHtml = (from, to) => {
@@ -1751,8 +1751,9 @@ const PH = [
     ['af', 'Na 3 minuten werk tikt hij met zijn voet, soms met een kort zinnetje.', 'idle_tapfoot', '1.55'],
     ['af', 'Na 8 minuten werk blaast hij in zijn vlam om bij te stoken.', 'idle_fanflame', '1.56'],
     ['af', 'Korte zinnetjes in een wolkje naast hem, hooguit één per 2 minuten, en "Eindelijk." als een lange beurt klaar is.', null, '1.57'],
-    ['deels', 'Nieuwe ongeduldbewegingen via de groeiroutine: drie van de vier zijn er.', null, '1.58'],
+    ['af', 'Als hij moet wachten, gaat hij op zijn tenen staan of bouwt hij uit ongeduld een kaartenhuis.', 'ong_cards', '1.58'],
     ['af', 'Na 15 minuten werk, of na drie klikken terwijl hij werkt, gooit hij een vuurbal op het Claude-venster die na een paar seconden weer weg is. Vanzelf hooguit twee keer per dag.', null, '1.59'],
+    ['af', 'Bij vier of meer agents zoemen er groggbees om hem heen, ook in de Windows-notch.', 'act_swarm', '1.60'],
   ]],
   [2, 'Hij kent de dag, de week en het jaar.', 'Elk moment zit in zijn rustbewegingen en onderbreekt nooit werk.', null, [
     ['deels', 'De eerste keer op een dag rekt hij zich uit. De mok komt nog.', 'idle_stretch', '2.1'],
@@ -1792,8 +1793,8 @@ const PH = [
   ]],
   [5, 'Hij krijgt kleren en spulletjes.', 'Ze passen over elke beweging heen.', null, [
     ['gepland', 'Spulletjes voor alle bewegingen hierboven.', 'idle_shrug', '5.1'],
-    ['maak', 'Seizoenskleding over elke beweging: muts en sjaal, zonnebril, slaapmuts, oranje.', null, '5.2'],
-    ['maak', 'Een outfit kiezen in het menu, of laten kiezen door het moment.', null, '5.3'],
+    ['deels', 'Van december tot en met februari draagt hij een wintermuts. De rest van zijn seizoenskleren komt nog.', null, '5.2'],
+    ['deels', 'In het menu kun je zijn wintermuts uitzetten. Zelf een hele outfit kiezen komt nog.', null, '5.3'],
   ]],
   [6, 'Hij bedenkt zelf wat hij mist.', 'Groei die kijkt waar hij nog niets op heeft.', null, [
     ['gepland', 'Vier soorten groei: animatie, regel, prop, wens.', 'idle_shrug', '6.1'],
@@ -1806,10 +1807,11 @@ const PH = [
     ['gepland', 'Controleren dat de routine met het bedoelde model draait.', 'idle_shrug', '6.10'],
   ]],
   [7, 'Hij wordt afgewerkt.', 'Instellingen, stille uren, meerdere schermen.', null, [
-    ['af', 'Een instellingenvenster: grootte, welke reacties aan of uit, stille uren.', null, '7.1'],
+    ['af', 'In de instellingen kies je zijn grootte, welke groepen reacties je wilt zien en wanneer het stil is.', null, '7.1'],
     ['deels', 'Stille uren: hij blijft rustig staan. Focus volgt nog.', null, '7.2'],
-    ['maak', 'Meerdere schermen: hij volgt het actieve scherm, of blijft waar jij hem zette.', null, '7.3'],
-    ['maak', 'Een lichtere app: hij laadt een beweging pas als hij hem nodig heeft en gebruikt zo minder geheugen.', null, '7.4'],
+    ['af', 'Hij onthoudt zijn plek per schermopstelling en kan het actieve scherm volgen.', null, '7.3'],
+    ['af', 'Hij gebruikt minder geheugen en doet minder als hij rust.', null, '7.4'],
+    ['af', 'Op de Mac werkt hij met VoiceOver en houdt hij rekening met ‘Beweging verminderen’.', null, '7.5'],
   ]],
   [8, 'Hij wordt beter in wat hij al doet.', 'Wat hij laat zien moet kloppen, en wat je vaak ziet moet meer afwisselen.', null, [
     ['af', 'Wacht Claude op jou, dan blijft zijn hand omhoog tot je antwoordt.', null, '8.1'],
@@ -1819,20 +1821,61 @@ const PH = [
     ['af', 'Bij lang werk wisselt hij tokens eten af met nadenken, in plaats van steeds dezelfde hapjes.', null, '8.5'],
     ['af', 'Duurt een beurt lang, dan moppert hij een paar keer en legt zich er dan bij neer. "Eindelijk." wordt zeldzaam.', null, '8.6'],
     ['maak', 'Aan zijn trots zie je of het een klein, gewoon of groot karwei was.', null, '8.7'],
-    ['maak', 'Een beweging die je lang niet zag, komt eerder terug.', null, '8.8'],
-    ['maak', 'Korte verhaaltjes van twee bewegingen: hij jongleert, en dan struikelt hij.', null, '8.9'],
-    ['maak', 'Wacht Claude langer dan 2 minuten op jou, dan staat in het eilandje en het statusvenster hoe lang al.', null, '8.10'],
-    ['maak', 'Een lijstje in het statusvenster: wie op je wacht, en wat klaar is. Een klik opent de sessie. Het weekoverzicht komt erbij.', null, '8.11'],
+    ['af', 'Hij onthoudt 90 dagen wat hij heeft laten zien en laat eerder een beweging zien die je lang niet zag.', null, '8.8'],
+    ['af', 'Met twee bewegingen achter elkaar vertelt hij een kort verhaaltje.', null, '8.9'],
+    ['af', 'Op de kaart zie je wie op je wacht en hoe lang al.', null, '8.10'],
+    ['af', 'De kaart laat ook zien welke sessies klaar zijn.', null, '8.11'],
     ['gepland', 'Een dutje als je 20 minuten weg bent. Hij kijkt dan alleen hoe lang je niets aanraakte, nooit wat je typt. Of dit er komt, staat nog niet vast.', null, '8.12'],
     ['gepland', 'Groeien op een tijd dat je Mac wakker is, zodat het minder vaak uitvalt.', null, '8.13'],
-    ['maak', 'Elke nieuwe versie wordt eerst automatisch gecontroleerd, zodat een update hem niet stukmaakt.', null, '8.14'],
+    ['af', 'Op de Mac controleert hij een update voor hij die installeert. Vaste tests lopen zijn reacties na.', null, '8.14'],
     ['af', 'Draait hij op Windows niet goed na een update, dan komt de vorige versie terug.', null, '8.15'],
     ['af', 'Een update komt dezelfde dag aan, ook als je Mac tussendoor slaapt.', null, '8.16'],
     ['af', 'Groeien kost minder tokens, zodat er meer van je limiet overblijft.', null, '8.17'],
-    ['maak', 'Hij neemt minder ruimte in op je schijf.', null, '8.18'],
-    ['maak', 'Een nieuwe reactie werkt op Mac en Windows tegelijk.', null, '8.19'],
+    ['deels', 'Hij bewaart minder in zijn logboek en reservekopie. Of het logboek 40 dagen teruggaat, is nog niet beslist.', null, '8.18'],
+    ['af', 'Op Mac en Windows leest hij zijn reacties uit hetzelfde regelbestand.', null, '8.19'],
     ['af', 'Op Windows reageert hij op wat de notch laat zien: muziek, een timer, een download, een schermafdruk, een melding of de stekker.', null, '8.20'],
-    ['maak', 'Op Windows krijgt hij daar eigen voorwerpen bij, zoals een koptelefoon en een stekker, en een paraplu en een handbel voor het weer en je agenda.', null, '8.21'],
+    ['deels', 'In de Windows-notch heeft hij een koptelefoon, een stekker en een batterij. De paraplu en de handbel komen nog.', null, '8.21'],
+    ['af', 'De Windows-notch kent nu alle feestdagen en de nieuwe bewegingen voor wachten en ongeduld.', 'ong_hourglass', '8.22'],
+    ['af', 'De Windows-notch heeft er een kat, een archiefkast, een portofoon, een vensterlijstje en een flipboekje bij.', 'act_cat', '8.23'],
+    ['maak', 'Voor de Windows-notch werken we aan de mijlpalen, de leerlingen en de zomerbewegingen.', null, '8.24'],
+    ['gepland', 'De notch installeren kan straks, na een proef op Windows.', null, '8.25'],
+  ]],
+  [9, 'Hij krijgt Codex op bezoek.', 'Een gast naast Grogg, die niet meetelt in je verbruik.', null, [
+    ['maak', 'Vraagt Claude hulp aan Codex, dan geeft Grogg hem een briefje.', null, '9.1'],
+    ['maak', 'Codex krijgt een eigen plek naast Grogg en bouwt mee aan een werkbankje.', null, '9.2'],
+    ['maak', 'Bij een review loopt Codex met een vergrootglas om het werk heen.', null, '9.3'],
+    ['maak', 'Is Codex door zijn limiet, dan legt Grogg een dekentje over hem heen.', null, '9.4'],
+    ['maak', 'Slaapt Grogg, dan werkt Codex stil door met een lampje.', null, '9.5'],
+    ['maak', 'Zijn ze allebei lang bezig, dan geven ze rug aan rug iets door.', null, '9.6'],
+    ['maak', 'Is Codex een paar dagen niet geweest, dan zwaait hij eerst om de hoek.', null, '9.7'],
+    ['maak', 'Samen schilderen, repareren en een boks. Eerst alleen te bekijken in het menu.', null, '9.8'],
+    ['gepland', 'In het menu kies je of Codex op bezoek mag komen.', null, '9.9'],
+    ['gepland', 'Op de kaart zie je of Codex bezig is en hoe lang al. Wat hij doet, bewaart Grogg niet.', null, '9.10'],
+    ['gepland', 'Codex komt ook op bezoek in de Windows-notch.', null, '9.11'],
+    ['gepland', 'Codex doet mee met de seizoenen, te beginnen met een eigen wintermuts.', null, '9.12'],
+    ['gepland', '’s Ochtends brengt Codex een mok mee, ’s avonds een lantaarn.', null, '9.13'],
+  ]],
+  [10, 'Hij krijgt een eigen leven.', 'Nieuwe ideeën, nog geen beloftes.', null, [
+    ['gepland', 'In een eigen kamertje bewaart hij een souvenir van elke mijlpaal.', null, '10.1'],
+    ['gepland', 'Zijn plantje groeit op dagen dat je werkt. Doodgaan kan het niet.', null, '10.2'],
+    ['gepland', 'Hij krijgt een bed, dat hij ’s ochtends niet opmaakt.', null, '10.3'],
+    ['gepland', 'Door zijn raam zie je de tijd van de dag en het seizoen.', null, '10.4'],
+    ['gepland', 'Elke verjaardag verandert er iets kleins aan hem dat blijft.', null, '10.5'],
+    ['gepland', 'Hij leert je vaste tijden en zit alvast klaar als je begint.', null, '10.6'],
+    ['gepland', 'Aai je hem tijdens een beweging, dan zie je die vaker.', null, '10.7'],
+    ['gepland', 'Ben je lang weg geweest, dan staat hij klaar met een koffertje.', null, '10.8'],
+    ['gepland', 'Bij lang werk bouwt hij een torentje, steen voor steen.', null, '10.9'],
+    ['gepland', 'Neemt een andere sessie het over, dan geeft hij het stokje door.', null, '10.10'],
+    ['gepland', 'Zijn er veel agents kort na elkaar klaar, dan valt er een rij dominostenen om.', null, '10.11'],
+    ['gepland', 'Lukt iets na een paar pogingen toch, dan veegt hij zijn voorhoofd af.', null, '10.12'],
+    ['gepland', 'Hij krijgt een vonkje als huisdier, dat soms een token steelt.', null, '10.13'],
+    ['gepland', 'De Grogg op je Mac en die op Windows sturen elkaar ansichtkaarten.', null, '10.14'],
+    ['gepland', 'Na een drukke dag zwaait hij de leerlingen uit bij een schoolbusje.', null, '10.15'],
+    ['gepland', 'Gooi een balletje, en hij brengt het terug.', null, '10.16'],
+    ['gepland', 'Soms verstopt hij zich, en verraadt zijn vlam hem.', null, '10.17'],
+    ['gepland', 'In het fotohokje poseert hij voor een plaatje dat je bewaart.', null, '10.18'],
+    ['gepland', 'Eind december laat hij zijn jaar zien.', null, '10.19'],
+    ['gepland', 'In zijn plakboek zijn bewegingen die je nog niet zag een silhouet.', null, '10.20'],
   ]],
 ];
 // Bewust van de lijst gehaald; staat alleen onderaan de tekstversie.
