@@ -30,16 +30,32 @@
   function sheet(file) {
     const url = base + file;
     let s = sheets.get(url);
-    if (s) return s;
+    if (s) { sheets.delete(url); sheets.set(url, s); return s; }   // laatst gebruikt achteraan, voor trim()
     s = { img: null, w: 0, h: 0, ready: false, failed: false };
     const viaImg = () => { const i = new Image(); i.decoding = 'async'; i.src = url; return i.decode().then(() => i); };
     const load = window.createImageBitmap
       ? fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(b => createImageBitmap(b)).catch(viaImg)
       : viaImg();
-    s.p = load.then(i => { s.img = i; s.w = i.width; s.h = i.height; s.ready = true; return s; },
+    s.p = load.then(i => { s.img = i; s.w = i.width; s.h = i.height; s.ready = true; trim(s); return s; },
       () => { s.failed = true; console.warn('Grogg: sheet niet geladen: ' + url); return s; });
     sheets.set(url, s);
     return s;
+  }
+
+  // Gedecodeerd is een sheet 5 tot 107 MB. Boven de 320 MB gaan de langst ongebruikte weg; de browsercache heeft ze nog.
+  // Kleine sheets (vlam, houdingen) en wat nu in beeld staat blijven.
+  const MAX_PX = 80e6, SMALL_PX = 1e6;
+  function trim(fresh) {
+    let px = 0;
+    for (const s of sheets.values()) px += s.w * s.h;
+    const used = new Set();
+    for (const g of players) for (const x of [g.frame, g.cur, g.last, g.fade && g.fade.from]) if (x) { used.add(base + x.c.file); if (x.c.hi) used.add(base + x.c.hi.file); }
+    for (const [url, s] of sheets) {
+      if (px <= MAX_PX) return;
+      if (!s.ready || s === fresh || s.w * s.h < SMALL_PX || used.has(url)) continue;
+      sheets.delete(url); px -= s.w * s.h;
+      if (s.img.close) s.img.close();
+    }
   }
 
   function scriptBase() {
@@ -81,16 +97,20 @@
     }
   }
 
-  // Eén requestAnimationFrame-lus voor alle instanties
-  const live = new Set();
-  let raf = 0;
+  // Eén requestAnimationFrame-lus voor alle instanties. Staat er geen in beeld, dan loopt alleen de logica door, 15 keer per seconde.
+  const live = new Set(), players = new Set();
+  let raf = 0, timer = 0;
   function frameLoop(ms) {
-    raf = 0;
+    raf = timer = 0;
     const now = ms / 1000;
     for (const g of live) g._tick(now);
-    if (live.size) raf = requestAnimationFrame(frameLoop);
+    wake();
   }
-  function wake() { if (!raf && live.size) raf = requestAnimationFrame(frameLoop); }
+  function wake() {
+    if (raf || !live.size) return;
+    if ([...live].some(g => g.visible)) { clearTimeout(timer); timer = 0; raf = requestAnimationFrame(frameLoop); }
+    else if (!timer) timer = setTimeout(() => frameLoop(performance.now()), STEP * 1000);
+  }
 
   class Player {
     constructor(canvas, opts) {
@@ -115,6 +135,13 @@
       this._onResize = () => this._resize();
       this.ro = window.ResizeObserver ? new ResizeObserver(this._onResize) : null;
       if (this.ro) this.ro.observe(canvas);
+      this.visible = true;
+      this.io = window.IntersectionObserver ? new IntersectionObserver(es => {
+        this.visible = es[es.length - 1].isIntersecting;
+        if (this.visible) { this.dirty = true; wake(); }
+      }, { rootMargin: '100px' }) : null;
+      if (this.io) this.io.observe(canvas);
+      players.add(this);
       window.addEventListener('resize', this._onResize);
       this._resize();
       (loading || Grogg.load(DEFAULT_BASE)).then(() => this._init(), e => console.error(e));
@@ -195,7 +222,7 @@
     pointer(x, y) {
       if (!this.opts.follow) return;
       if (!this.lastPtr || Math.hypot(x - this.lastPtr[0], y - this.lastPtr[1]) > 2) { this.lastPtr = [x, y]; this.lastMove = this.t; }
-      if (P && !this.rm) { this._sheetFor(P.clips.look); if (P.clips.lookb) this._sheetFor(P.clips.lookb); }
+      if (P && !this.rm) { if (this._sheetFor(P.clips.look).ready && P.clips.lookb) this._sheetFor(P.clips.lookb); }
     }
     hover() { return this._react('hover'); }
     poke() { return this._react('poke'); }
@@ -205,8 +232,9 @@
     destroy() {
       if (this.dead) return;
       this.dead = true;
-      live.delete(this);
+      live.delete(this); players.delete(this);
       if (this.ro) this.ro.disconnect();
+      if (this.io) this.io.disconnect();
       window.removeEventListener('resize', this._onResize);
       if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this._onMq);
       for (const it of [this.queue, this.rmItem, this.cur && this.cur.page, this.pending && this.pending.page]) if (it) it.resolve(false);
@@ -231,7 +259,7 @@
       if (this.dead || this.ready) return;
       this.ready = true;
       this._setFrame(P.clips.hold_stand, 0, 'hold_stand');
-      for (const n of ['hold_stand', 'idle_breathe', 'blink']) if (P.clips[n]) this._sheetFor(P.clips[n]);
+      for (const n of this.rm ? ['hold_stand'] : ['hold_stand', 'idle_breathe', 'blink']) if (P.clips[n]) this._sheetFor(P.clips[n]);
       this._emit('loaded');
       if (this.rm) this._showStatic(); else this._next();
       if (!this.paused) { live.add(this); wake(); }
@@ -239,7 +267,7 @@
 
     _resize() {
       const dpr = window.devicePixelRatio || 1, w = Math.round(this.cv.clientWidth * dpr), h = Math.round(this.cv.clientHeight * dpr);
-      if (w > 0 && h > 0 && (this.cv.width !== w || this.cv.height !== h)) { this.cv.width = w; this.cv.height = h; this.dirty = true; }
+      if (w > 0 && h > 0 && (this.cv.width !== w || this.cv.height !== h)) { this.cv.width = w; this.cv.height = h; this.dirty = true; if (this.ready) this._draw(nowS()); }
     }
 
     _wantHi() { return this.opts.hi && this.cv.width > 400; }
@@ -272,7 +300,7 @@
         if (this.dead) return;
       }
       this._crumbTick(dt);
-      this._draw(now);
+      if (this.visible) this._draw(now);
     }
 
     // Vaste 15 fps-stap: frames en de logica die in de app op timers loopt
@@ -629,6 +657,7 @@
       }
       let sh = this._sheetFor(c);
       if (!sh.ready) sh = sheet(c.file);
+      if (!sh.ready && c.hi && sheets.has(base + c.hi.file)) sh = sheet(c.hi.file);   // net uit de hero: gewone sheet komt nog
       if (sh.ready) {
         const sw = sh.w / c.cols, shh = sh.h / c.rows;
         ctx.globalAlpha = alpha;
@@ -664,8 +693,8 @@
         return r.json();
       }).then(m => {
         P = m; STEP = 1 / (m.fps || 15); buildPools();
-        const rest = ['hold_stand', 'idle_breathe', 'blink'].filter(n => P.clips[n]).map(n => sheet(P.clips[n].file).p);
-        return Promise.all(rest.concat(sheet(P.flame.file).p)).then(() => P);
+        // alleen de staande pose en de vlam; de rest haalt elke speler zelf op, in de maat die hij nodig heeft
+        return Promise.all([sheet(P.clips.hold_stand.file).p, sheet(P.flame.file).p]).then(() => P);
       });
       loading.catch(e => console.error(e));
       return loading;
