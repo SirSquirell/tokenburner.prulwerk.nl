@@ -37,7 +37,11 @@
       ? fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(b => createImageBitmap(b)).catch(viaImg)
       : viaImg();
     s.p = load.then(i => { s.img = i; s.w = i.width; s.h = i.height; s.ready = true; trim(s); return s; },
-      () => { s.failed = true; console.warn('Grogg: sheet niet geladen: ' + url); return s; });
+      () => {
+        s.failed = true; console.warn('Grogg: sheet niet geladen: ' + url);
+        setTimeout(() => { if (sheets.get(url) === s) sheets.delete(url); }, 5000);   // daarna opnieuw proberen; niet meteen, anders een reeks verzoeken
+        return s;
+      });
     sheets.set(url, s);
     return s;
   }

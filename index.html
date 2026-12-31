@@ -126,6 +126,8 @@ p{margin:0}
 .verdict{color:var(--tekst);text-wrap:pretty}
 .stat b{font-weight:600;color:var(--tekst)}
 .panel.device>.screen.pin{position:sticky;top:6px;z-index:4}
+/* lage vensters (liggende telefoon): niet vastplakken, anders dekt het scherm de knoppen af */
+@media (max-height:480px){.panel.device>.screen.pin{position:relative;top:auto}}
 .inner{padding:var(--s5) var(--s4) var(--s4);display:grid;gap:var(--s5)}
 .cap{margin:0}
 .inapp{color:var(--tekst-2);font-size:15px;border-top:1.5px solid var(--lijn);padding-top:var(--s4)}
@@ -574,7 +576,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
           <div class="stage">
             <div class="out">
               <p class="now"><small id="nowDay">dinsdag</small><span id="nowTime">09:00</span></p>
-              <p class="mono"><span class="pick" id="dagPick" aria-live="polite">Laatste keuze: nog geen</span></p>
+              <p class="mono"><span class="pick" id="dagPick">Laatste keuze: nog geen</span></p>
             </div>
             <div class="perch" data-perch="dag"></div>
           </div>
@@ -676,10 +678,10 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
           </div>
           <p class="tagline mono"><span>Demo</span><span id="mNotchLbl"></span></p>
           <div class="stage">
-            <div class="out" aria-live="polite">
-              <p class="verdict" id="mVerdict">Niemand kijkt mee. Hij doet gewoon.</p>
+            <div class="out">
+              <p class="verdict" id="mVerdict" aria-live="polite">Niemand kijkt mee. Hij doet gewoon.</p>
               <p class="stat mono" id="mSym"></p>
-              <p class="stat mono" id="mHint"></p>
+              <p class="stat mono" id="mHint" aria-live="polite"></p>
             </div>
             <div class="perch mperch" id="mPerch" data-perch="manieren"></div>
           </div>
@@ -1030,6 +1032,19 @@ const setActive = (id) => {
   if (S[id].enter) S[id].enter();
 };
 
+/* toetsenbord: een bediening die de focus krijgt, mag niet achter het vastgeplakte demoscherm liggen */
+document.addEventListener('focusin', (e) => {
+  const el = e.target, inner = el.closest('.panel.device>.inner');
+  const pin = inner && inner.parentElement.querySelector(':scope>.screen.pin');
+  if (!pin || !el.matches(':focus-visible')) return;
+  const vrij = () => {
+    if (document.activeElement !== el) return;
+    const gap = (el.closest('label') || el).getBoundingClientRect().top - pin.getBoundingClientRect().bottom;
+    if (gap < 0) scrollBy({ top: gap - 12, behavior: 'instant' });
+  };
+  requestAnimationFrame(vrij); setTimeout(vrij, 300);   // nog eens: de tekst in het scherm kan net langer worden
+});
+
 /* actieve sectie: die over de middellijn van het scherm ligt */
 const secIO = new IntersectionObserver((es) => {
   for (const e of es) if (e.isIntersecting) setActive(e.target.dataset.sec);
@@ -1198,12 +1213,19 @@ const klas = $('klas');
 let subN = 0;
 const kids = [];               // {el, p, work, token, raising}
 const KIDWORK = ['kid_note', 'kid_read', 'kid_think', 'kid_listen'];
-const kidPlay = async (k, clip) => { if (!k.p) return; try { await k.p.play(clip, { interrupt: true }); } catch (e) { /* */ } };
+const kidMake = (k) => {      // kan pas als Grogg geladen is
+  if (k.p || !window.Grogg || !g) return;
+  try {
+    k.p = Grogg.create(k.el.firstChild, { follow: false, ambient: false, hi: false });
+    if (k.p.setReducedMotion) k.p.setReducedMotion(reduce);
+  } catch (e) { k.p = null; }
+};
+const kidPlay = async (k, clip) => { kidMake(k); if (!k.p) return false; try { return await k.p.play(clip, { interrupt: true }); } catch (e) { return false; } };
 const kidLoop = async (k) => {
   const my = ++k.token;
   while (k.token === my && k.el.isConnected) {
     if (reduce || document.hidden || active !== 'doet-mee') { await sleepMs(600); continue; }
-    await kidPlay(k, k.work);
+    if (!(await kidPlay(k, k.work))) await sleepMs(600);   // niet geladen: wachten, anders draait de lus zonder pauze
   }
 };
 const addKid = () => {
@@ -1212,12 +1234,7 @@ const addKid = () => {
   const c = document.createElement('canvas'); el.appendChild(c); klas.appendChild(el);
   const k = { el, p: null, work: pickOne(KIDWORK), token: 0, raising: false };
   kids.push(k);
-  if (window.Grogg && g) {
-    try {
-      k.p = Grogg.create(c, { follow: false, ambient: false, hi: false });
-      if (k.p.setReducedMotion) k.p.setReducedMotion(reduce);
-    } catch (e) { k.p = null; }
-  }
+  kidMake(k);
   requestAnimationFrame(() => el.classList.remove('pop'));
   if (reduce) { kidPlay(k, 'kid_listen'); return; }
   kidPlay(k, 'kid_salute').then(() => kidLoop(k));
@@ -1407,7 +1424,6 @@ const dagTick = () => {
     r.clip = c;
   } else G.play(r.clip);
   dagPick.textContent = `Laatste keuze: ${r.clip} ${r.from === 'bag' ? 'gewone keuze' : 'uit de pool van dit moment'}`;
-  dagVerdict.textContent = dagText(r.from !== 'sint');
 };
 S.dag = {
   follow: false,
