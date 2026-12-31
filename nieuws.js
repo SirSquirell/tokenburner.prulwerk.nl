@@ -3,8 +3,22 @@
      ['2026-12-29', 'Mac', 'Eén zin.', [['clipnaam', 'Wat je ziet.']]],
    Waar: 'Mac', 'Windows' of 'Mac en Windows'. Clips zijn optioneel; meer clips spelen na elkaar.
    Een clip moet in sprites/clips.json staan. Ontbreekt hij, dan zet scripts/windows-sprites.sh (repo tokenburner) hem erin, met
-   deze map als doel en de clipnaam erachter. Nooit act_heyboomi, act_hoc_*, act_stamp of act_scroll: die tonen een bedrijf of logo. */
+   deze map als doel en de clipnaam erachter. Nooit een clip met een bedrijf of logo: zie EXCLUDE in design/landing/build-sprites.py. */
 window.NIEUWS = [
+  ['2026-12-31', 'Mac', 'Gooi een balletje, en hij rent erachteraan en brengt het terug. Je vindt het in zijn menu.', [
+    ['bal_kijk', 'Hij kan niet wachten.'], ['bal_pak_l', 'Hij raapt de bal op.'], ['bal_geef_l', 'En legt hem weer voor je neer.']]],
+  ['2026-12-31', 'Mac', 'Heel soms speelt hij verstoppertje. Alleen zijn vlam steekt nog uit. Klik erop en je hebt hem.', [
+    ['spel_sst', 'Sst, niet verklappen.'], ['spel_tada', 'Gevonden!']]],
+  ['2026-12-31', 'Mac', 'Hij heeft een huisdier: Vonkje. Het loopt met hem mee en je kunt het in het menu uitzetten.', [
+    ['vonk_voer', 'Vonkje krijgt een token.'], ['vonk_steel', 'En pakt er zelf een als Grogg het vergeet.']]],
+  ['2026-12-31', 'Mac', 'Grogg en Codex doen nu ook dingen samen.', [
+    ['guest_pass', 'Allebei lang bezig: ze geven een envelop door.'], ['guest_wave', 'Lang niet geweest: Codex zwaait om de hoek.']]],
+  ['2026-12-31', 'Mac', 'Hij spreekt nu ook Engels. De taal volgt je Mac, of je kiest hem in de instellingen.'],
+  ['2026-12-31', 'Mac', 'Op de kaart heeft hij een eigen kamertje, met een plantje en een souvenir voor elke mijlpaal.'],
+  ['2026-12-31', 'Mac', 'In zijn plakboek staan al zijn bewegingen. Wat je nog niet zag, is een silhouet.'],
+  ['2026-12-31', 'Windows', 'In de notch kun je zijn ongeduld en de vuurbal uitzetten.'],
+  ['2026-12-30', 'Mac', 'Schakelt Claude Codex in, dan komt die bij Grogg op bezoek.', [
+    ['act_codex', 'Grogg geeft hem een briefje met het werk.'], ['guest_return', 'Klaar: Codex brengt een pakje terug.']]],
   ['2026-12-30', 'Mac', 'Op de kaart zie je wie op je wacht, hoe lang al en welke sessies klaar zijn.'],
   ['2026-12-30', 'Mac', 'Hij onthoudt zijn plek per schermopstelling en kan je volgen naar het scherm waarop je werkt.'],
   ['2026-12-30', 'Mac', 'Van december tot en met februari draagt hij een wintermuts die je in het menu kunt uitzetten.'],
@@ -20,7 +34,7 @@ window.NIEUWS = [
     ['idle_shadow', 'Een schaduwspel bij zijn eigen vlam.'], ['idle_balloon', 'Een ballon, tot die knapt.'], ['sleep_blanket', 'En hij slaapt onder een lappendeken.']]],
   ['2026-12-30', 'Mac', 'Een bestand bekijken, een map bekijken en overleg tussen agents hebben een eigen beweging.', [
     ['act_cat', 'Het commando cat: er komt een kat langs.'], ['act_drawer', 'Een map: hij zoekt in zijn archiefkast.'], ['act_walkie', 'Overleg: hij praat in een portofoon.']]],
-  ['2026-12-30', 'Mac', 'Het hele jaar heeft nu zijn eigen dagen.', [
+  ['2026-12-30', 'Mac', 'Hij kent nu feestdagen door het hele jaar.', [
     ['moment_kerst', 'Kerst: muts en sjaal.'], ['moment_pasen', 'Pasen: een ei in het gras.'], ['moment_koning', 'Koningsdag: een oranje vlam.'],
     ['moment_waaier', 'Zomer: hij waaiert zich koelte toe.'], ['moment_ijsje', 'En zijn ijsje smelt.'], ['moment_zwemband', 'Of hij pakt zijn zwemband.'],
     ['moment_pompoen', '31 oktober: een pompoen.'], ['moment_taart', '8 november: zijn verjaardag.']]],
@@ -30,7 +44,7 @@ window.NIEUWS = [
   ['2026-12-30', 'Mac', 'Duurt een beurt lang, dan moppert hij een paar keer en legt zich er dan bij neer.', [['ong_hourglass', 'Hij kijkt naar de zandloper.'], ['ong_cards', 'Hij bouwt een kaartenhuis.']]],
   ['2026-12-30', 'Mac en Windows', 'Je kunt hem aaien. Blijf je lang boven hem hangen, dan wordt hij verlegen.'],
   ['2026-12-30', 'Mac en Windows', 'Wacht Claude op jou, dan blijft zijn hand omhoog tot je antwoordt.', [['wait_tiptoe', 'Hij gaat er zelfs voor op zijn tenen staan.']]],
-  ['2026-12-30', 'Mac', 'Er is een instellingenvenster: grootte, stille uren en welke reacties je wilt zien.'],
+  ['2026-12-30', 'Mac', 'Er is een instellingenvenster: stille uren, ongeduld en welke reacties je wilt zien.'],
   ['2026-12-30', 'Windows', 'De notch heeft een lijstje "Aan de beurt": wie op je wacht en wat klaar is.'],
   ['2026-12-30', 'Windows', 'Draait de notch na een update niet goed, dan komt de vorige versie vanzelf terug.'],
   ['2026-12-29', 'Mac en Windows', 'Op 31 december en 1 januari steekt hij vuurwerk af.', [['moment_vuurwerk', 'Een sterretje, en vuurpijlen uit zijn vlam.']]],

@@ -461,7 +461,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
     <div class="col l stickycol">
       <h2 class="big">Bij drie chats kiest hij één ding.</h2>
       <p class="lede">Je hebt vaak meer dan één chat open. Grogg laat steeds één ding zien, en de app kiest met vaste regels welk. Zet de chats hieronder aan het werk en kijk wie wint.</p>
-      <p class="lede">Hij volgt Claude Code in de terminal en de Code-tab, Cowork-taken en gewone chats in de Claude-app. Bij gewone chats ziet hij vooral dat Claude antwoordt en hoeveel tokens er binnenkomen.</p>
+      <p class="lede">Hij volgt Claude Code in de terminal en de Code-tab, Cowork-taken en gewone chats in de Claude-app. Bij gewone chats ziet hij alleen dat Claude antwoordt, en alleen als je Toegankelijkheid aanzet. De tokens schat hij dan.</p>
     </div>
     <div class="col r">
       <div class="panel device">
@@ -489,7 +489,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
             <label class="sw"><span>Tokens stromen binnen</span><input type="checkbox" role="switch" autocomplete="off" id="swTokens"></label>
             <label class="sw"><span>Geen internet</span><input type="checkbox" role="switch" autocomplete="off" id="swOffline"></label>
             <label class="sw"><span>Rate limit</span><input type="checkbox" role="switch" autocomplete="off" id="swRate"></label>
-            <label class="sw"><span>Al 5 minuten niets gebeurd</span><small id="swIdleWhy"></small><input type="checkbox" role="switch" autocomplete="off" id="swIdle" aria-describedby="swIdleWhy"></label>
+            <label class="sw"><span>Claude-app dicht en al 5 minuten niets gebeurd</span><small id="swIdleWhy"></small><input type="checkbox" role="switch" autocomplete="off" id="swIdle" aria-describedby="swIdleWhy"></label>
           </div>
           <div class="btnrow">
             <button class="btn ghost small" type="button" data-once="proud">Claude is klaar</button>
@@ -502,7 +502,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
             <output id="subN" aria-live="polite">0</output>
             <button class="btn ghost small" type="button" id="subUp">Start er een</button>
           </div>
-          <p class="inapp"><b>In de app:</b> Hij merkt dit zelf, uit hooks, logs en de Claude-app. Alleen chats met activiteit in de laatste 10 minuten tellen mee. Wacht een chat op je, dan opent een klik op Grogg die chat.</p>
+          <p class="inapp"><b>In de app:</b> Hij merkt dit zelf, uit hooks, logs en de Claude-app. Een chat telt mee tot 10 minuten na zijn laatste activiteit. Wacht hij op jou, dan blijft hij meetellen. Wacht er één chat op je, dan opent een klik op Grogg die chat. Zijn het er meer, dan zie je op de kaart welke.</p>
         </div>
       </div>
       <details>
@@ -512,15 +512,16 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
           <li>Gepauzeerd via het menu.</li>
           <li>Een chat wacht op toestemming.</li>
           <li>Een chat stelt een vraag.</li>
+          <li>Scherm vergrendeld of uit: hij slaapt.</li>
           <li>Geen internet en 30 seconden niets gebeurd.</li>
           <li>Rate limit.</li>
           <li>Een eenmalige reactie: trots, verward, compaction, afterburner.</li>
           <li>Werk: Bash gaat voor typen, typen voor lezen, lezen voor tokens verbranden, dat voor nadenken.</li>
-          <li>Wakker, tot 5 minuten zonder activiteit.</li>
+          <li>Wakker, zolang de Claude-app openstaat of tot 5 minuten na de laatste activiteit.</li>
           <li>Slapen.</li>
         </ol>
       </details>
-      <p class="lede">Zit je weeklimiet op 90 procent of hoger, dan is hij ook moe als Claude niets doet.</p>
+      <p class="lede">Zit je weeklimiet op 90 procent of hoger, dan is hij ook moe als Claude niets doet. Een meting ouder dan 5 uur telt niet.</p>
       <p class="lede">Start Claude een subagent, dan wijst Grogg een plek aan en komt daar een mini-Grogg te staan. Er staan er hooguit drie. Grogg geeft les: hij beantwoordt een opgestoken hand en juicht als een leerling klaar is.</p>
     </div>
   </section>
@@ -531,12 +532,12 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
       <h2 class="big">Bij sommige tools doet hij iets eigens.</h2>
       <p class="lede">De app kent regels. Een regel koppelt een tool of commando aan een beweging. Kies hieronder wat Claude doet.</p>
       <ul class="notes">
-        <li>Voor deze zeven ligt de wachttijd tussen 1 en 5 minuten en de daglimiet tussen 10 en 40 keer per dag.</li>
+        <li>Voor deze zeven ligt de wachttijd tussen 2 en 5 minuten en de daglimiet tussen 10 en 30 keer per dag.</li>
         <li>Wachttijd en daglimiet tellen pas als de beweging echt te zien was. Een wens die niet op het scherm kwam, kost niets.</li>
-        <li>In een call, tijdens presenteren en met Beweging verminderen speelt geen enkele regel.</li>
+        <li>In een call, tijdens presenteren, in stille uren en met Beweging verminderen speelt geen enkele regel. Ook niet als je hem op "Alleen als je me nodig hebt" zet.</li>
         <li>Een regelbeweging speelt uit. Gewone werkwissels breken hem niet af, alleen dringende staten zoals wachten op jou.</li>
         <li>Eigen regels zet je zelf in een JSON-bestand in <span class="mono">~/.tokenburner</span>.</li>
-        <li>Deze bewegingen komen nooit willekeurig voorbij, alleen via regels.</li>
+        <li>De bewegingen met act_ in hun naam komen alleen via regels. De andere drie doet hij soms ook uit zichzelf.</li>
       </ul>
     </div>
     <div class="col r">
@@ -589,13 +590,14 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
             <div class="marks mono" aria-hidden="true"><span style="--at:.2085">05:00</span><span style="--at:.5003">12:00</span><span style="--at:.667">16:00</span><span style="--at:.9798">23:30</span></div>
           </div>
           <fieldset><legend class="sr">Dag</legend><div class="chips" id="days">
-            <label><input type="radio" autocomplete="off" name="day" value="week" checked><span>doordeweeks</span></label>
+            <label><input type="radio" autocomplete="off" name="day" value="mon"><span>maandag</span></label>
+            <label><input type="radio" autocomplete="off" name="day" value="week" checked><span>di, wo, do</span></label>
             <label><input type="radio" autocomplete="off" name="day" value="fri"><span>vrijdag</span></label>
             <label><input type="radio" autocomplete="off" name="day" value="weekend"><span>weekend</span></label>
           </div></fieldset>
           <label class="sw"><span>Het is 5 december</span><input type="checkbox" role="switch" autocomplete="off" id="swSint"></label>
           <p class="verdict" id="dagVerdict" aria-live="polite"></p>
-          <p class="inapp"><b>In de app:</b> De eerste keer dat hij op een dag in rust staat, rekt hij zich uit, op elk uur. Dit speelt alleen als Claude niets doet. Werk gaat voor.</p>
+          <p class="inapp"><b>In de app:</b> De eerste keer dat hij op een dag in rust staat, rekt hij zich uit, op elk uur. Dit speelt alleen als Claude niets doet. Werk gaat voor. Naast 5 december kent hij meer vaste dagen. Die staan bij de roadmap onder Jaarstrip.</p>
         </div>
       </div>
     </div>
@@ -607,8 +609,8 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
       <h2 class="big">Duurt een beurt lang, dan wordt hij ongeduldig.</h2>
       <p class="lede">Hij telt per beurt hoe lang Claude werkt. Wachten op jou telt niet mee. De langste beurt bepaalt wat hij doet.</p>
       <ul class="steps mono" id="steps">
-        <li data-at="3">3 minuten werk: hij tikt met zijn voet. idle_tapfoot</li>
-        <li data-at="8">8 minuten werk: hij blaast in zijn vlam. idle_fanflame</li>
+        <li data-at="3">3 minuten werk: hij tikt met zijn voet of kijkt hoe laat het is. idle_tapfoot, ong_watch, ong_hourglass, ong_gum</li>
+        <li data-at="8">8 minuten werk: hij blaast in zijn vlam of zoekt een tijdverdrijf. idle_fanflame, idle_seat, idle_nodoff, ong_newspaper, ong_cards</li>
         <li data-at="15">15 minuten werk: de knal, hooguit 2 keer per dag</li>
       </ul>
     </div>
@@ -643,9 +645,10 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
       </div>
       <ul class="notes">
         <li>De knal ligt in een eigen doorzichtig venster. Je klikt er dwars doorheen, het staat niet in schermdelen en na ongeveer 3 seconden is het weg. Het Claude-venster zelf beweegt niet.</li>
-        <li>De knal komt niet tijdens een call of presenteren, niet met Beweging verminderen, en niet als je hem in het menu hebt uitgezet. Wacht hij op een moment waarop Grogg staat en werkt, dan vervalt hij na een minuut.</li>
+        <li>De knal komt niet vanzelf tijdens een call of presenteren, en nooit met Beweging verminderen of als je hem in het menu hebt uitgezet. Klik je drie keer op hem terwijl hij werkt, dan komt hij wel, ook in een call. Kan de knal niet meteen, dan vervalt hij na een minuut.</li>
         <li>Na de knal stookt hij gewoon verder.</li>
-        <li>Zinnetjes komen niet bij elke beweging: hooguit één per 2 minuten. Het eerste zinnetje van een fase komt altijd.</li>
+        <li>Zinnetjes komen niet bij elke beweging: hooguit één per 2 minuten. Het eerste zinnetje van een fase komt altijd. "Eindelijk." zegt hij pas na een beurt van 8 minuten of langer, hooguit eens per half uur.</li>
+        <li>Zijn ongeduld neemt af: na elke keer wacht hij anderhalf keer zo lang, tot hooguit 5 minuten. Een nieuwe beurt begint vooraan.</li>
         <li>Ongeduld staat standaard aan. In het menu zet je het uit, of alleen de zinnetjes, of alleen de knal. Met Beweging verminderen blijft alleen het zinnetje over.</li>
       </ul>
     </div>
@@ -657,7 +660,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
       <h2 class="big">Zit je in een call, dan houdt hij zich in.</h2>
       <p class="lede">Hij kijkt elke 2 seconden of een camera of microfoon draait en of de app voorop een heel scherm vult. Meer hoeft hij niet te weten. Van die app ziet hij alleen welke het is, nooit wat erin staat.</p>
       <p class="lede">Op een Mac met notch staat dan een eilandje rond de notch. Links zit zijn vlam, rechts een symbool voor wat Claude doet. Een klik opent de sessie die op je wacht. Het eilandje staat er ook als je Grogg in het menu verbergt.</p>
-      <p class="small mono">Grogg en het eilandje staan niet in schermdelen, voor zover macOS dat toelaat. De Claude-app zelf telt niet als presenteren.</p>
+      <p class="small mono">Het eilandje staat niet in schermdelen, voor zover macOS dat toelaat. Grogg ook niet zolang hij gluurt. Staat hij gewoon in beeld, dan ziet wie meekijkt hem wel. De Claude-app zelf telt niet als presenteren.</p>
     </div>
     <div class="col r">
       <div class="panel device">
@@ -688,7 +691,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
             <label class="sw"><span>Een app vult mijn hele scherm.</span><small>Presenteren of een video op volledig scherm. Een gemaximaliseerd venster telt niet. Pas na 3 seconden telt het.</small><input type="checkbox" role="switch" autocomplete="off" id="swFull"></label>
           </div>
           <p class="cap mono">Hier kiest hij in een call elke 8 seconden iets. In de app doet hij dat elke 40 tot 80 seconden.</p>
-          <p class="inapp"><b>In de app:</b> Hij detecteert dit zelf. Er is geen schakelaar voor. Alleen het Debug-menu kan het nabootsen.</p>
+          <p class="inapp"><b>In de app:</b> Hij detecteert dit zelf. Er is geen schakelaar voor. Wil je zelf rust, dan stel je stille uren in: hij blijft dan net zo stil.</p>
         </div>
       </div>
     </div>
@@ -698,13 +701,13 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
   <section class="sec" id="groeit" data-sec="groeit">
     <div class="col l">
       <h2 class="big">Hij kan nieuwe bewegingen erbij krijgen.</h2>
-      <p class="lede">Groeien is optioneel. Een schakelaar in het menu, "Laat Grogg groeien", en een geplande Claude-taak die die schakelaar leest. De schakelaar zelf schrijft alleen een bestand. De taak doet het werk.</p>
+      <p class="lede">Groeien is optioneel. In het menu staat de schakelaar "Laat Grogg groeien". Een geplande Claude-taak leest of hij aan staat. De schakelaar zelf schrijft alleen een bestand. De taak doet het werk.</p>
       <div class="prose">
         <p>De taak probeert hooguit één nieuwe beweging per 20 uur. Niet elke poging levert iets op: een beweging kan door de keuring vallen of een run kan zonder budget stoppen.</p>
         <p>Eén sessie coördineert: hij kiest een idee en beslist. Een tweede schrijft en rendert de beweging. Een derde keurt, mag alleen lezen en zegt pass of fail.</p>
         <p>De keuring kijkt of er precies één beweging bij is gekomen, of hij doet wat het idee zei, of hij begint en eindigt in dezelfde stand, of niets buiten beeld valt en of hij leesbaar is op 120 punten.</p>
         <p>De routine voegt alleen bewegingen toe. Ze raakt de code van de app niet, niet je hooks en niet je Claude-instellingen, en ze start de app niet opnieuw.</p>
-        <p>Elke run heeft een tokenbudget. Gaat een run eroverheen, dan draait een hook hem terug. Die hook kijkt bij elke tool-aanroep, dus het is een grens met terugdraaien, geen rem: een run kan er voorbij schieten.</p>
+        <p>Elke run heeft een tokenbudget. Gaat een run eroverheen, dan draait een hook hem terug. Die hook kijkt bij elke tool-aanroep. Het is geen rem: een run kan over het budget gaan en wordt dan teruggedraaid.</p>
         <p>Wat groeien kost, staat in het menu als "Groei deze maand". Onder "Nieuw · laat zien" speel je de laatste vijf aanwinsten meteen af.</p>
         <p>Hij kijkt elke minuut of er een nieuw pakket is. Hij laadt dat door zichzelf kort opnieuw te starten, en alleen als hij slaapt, wakker staat, offline is of gepauzeerd.</p>
       </div>
@@ -756,11 +759,10 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
       <h2 class="big">Hij is nog niet af.</h2>
     </div>
     <div class="col r">
-      <p class="lede">Dit kan hij al, dit is in de maak en dit komt nog. Het plan voor januari: wat hij laat zien moet kloppen, en hij moet zich minder herhalen. Codex komt op bezoek, en in februari volgen zuiniger groeien, de garderobe en een eigen leven. De volgorde kan veranderen. Stand: 30 december 2026.</p>
+      <p class="lede">Dit kan hij al en dit komt nog. Codex komt al op bezoek, Vonkje loopt mee en zijn kamertje staat op de kaart. In januari volgen een vaste controle vóór elke wijziging en Codex in de Windows-notch. In februari volgen zuiniger groeien en de garderobe. De volgorde kan veranderen. Stand: 31 december 2026.</p>
       <ul class="legend">
         <li><i class="bl af"></i>Gevulde tegel: af.</li>
         <li><i class="bl deels"></i>Halve tegel: deels, het gedrag zit erin maar de eigen spulletjes of animatie komen nog.</li>
-        <li><i class="bl maak"></i>Tegel met een stip: in de maak, er wordt aan gebouwd maar hij doet het nog niet.</li>
         <li><i class="bl gepland"></i>Lege tegel: gepland.</li>
       </ul>
       <p class="small mono">Elke tegel is één punt van de lijst. Links ligt wat af of deels af is, rechts wat nog komt. Grogg staat ertussen.</p>
@@ -776,7 +778,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
       <div class="wall" id="wall" role="group" aria-label="De roadmap als pad van tegels" aria-describedby="rmHelp">
         <div class="glowbox" aria-hidden="true"><div class="glow" id="rmGlow"></div></div>
         <div class="seam" id="rmSeam" aria-hidden="true"></div>
-        <div class="rrow rhead mono" aria-hidden="true"><span class="hd">af en deels</span><span class="ht">in de maak en gepland</span></div>
+        <div class="rrow rhead mono" aria-hidden="true"><span class="hd">af en deels</span><span class="ht">gepland</span></div>
         <div class="perch" data-perch="straks"></div>
       </div>
     </div>
@@ -788,7 +790,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
       <div class="panel rnever">
         <h3>Wat hij nooit gaat doen</h3>
         <ol class="never5">
-          <li>De Mac-app haalt niets van internet, geen weer en geen nieuws. Hij controleert alleen of je online bent.</li>
+          <li>De Mac-app haalt geen weer en geen nieuws op. Hij controleert alleen of je online bent.</li>
           <li>Hij maakt geen geluid.</li>
           <li>Hij luistert je toetsenbord niet af.</li>
           <li>Hij zeurt niet en onderbreekt je niet: zijn knal ligt doorzichtig boven je werk en je klikt er dwars doorheen.</li>
@@ -807,34 +809,89 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
     <div class="col r rest"><div class="perch right" data-perch="privacy"></div></div>
     <div class="cols" style="grid-column:1/-1">
       <div>
-        <h3>Wat hij opschrijft</h3>
-        <p class="sub mono">~/.tokenburner/events.jsonl, via de hooks van Claude Code.</p>
+        <h3>Wat de hooks opschrijven</h3>
+        <p class="sub mono">~/.tokenburner/events.jsonl, via de hooks van Claude Code. Dit bestand wordt niet vanzelf opgeruimd.</p>
         <ul class="mono">
-          <li>tijd</li><li>welk event het was</li><li>het sessie-id</li><li>de naam van de tool</li><li>het type melding of fout</li><li>de bron, trigger of reden van het event</li><li>het type subagent</li><li>de naam van een skill</li><li>het eerste woord van een Bash-commando, zonder een cd ervoor</li><li>de map waarin de sessie draait</li>
+          <li>tijd</li>
+          <li>welk event het was</li>
+          <li>het sessie-id</li>
+          <li>de naam van de tool</li>
+          <li>het type melding of fout</li>
+          <li>de bron, trigger of reden van het event</li>
+          <li>het type subagent</li>
+          <li>de naam van een skill</li>
+          <li>het eerste woord van een Bash-commando, zonder een cd ervoor</li>
+          <li>de map waarin de sessie draait</li>
+          <li>bij Codex: bouwen of nakijken, op de achtergrond of niet, limiet bereikt en tot wanneer. Dan zonder de map.</li>
         </ul>
-        <p class="then">Wat hij verder onthoudt: tellers voor vandaag, zoals het aantal tool-aanroepen en knallen, de plek waar jij hem hebt neergezet, en bij de jacht de naam van je rivaal en de totalen die je zelf invult.</p>
       </div>
       <div>
-        <h3>Wat hij bekijkt en niet bewaart</h3>
+        <h3>Wat de app opschrijft</h3>
+        <p class="sub mono">~/.tokenburner/state.log, altijd en met de tijd erbij. Is het bij een start groter dan 2 MB, dan begint het opnieuw.</p>
         <ul class="mono">
-          <li>welke app voorop staat, elke 2 seconden, alleen het bundle-ID</li>
-          <li>of een camera of microfoon draait</li>
-          <li>of de app voorop een heel scherm vult</li>
-          <li>waar het Claude-venster staat en hoe groot het is, voor de knal. Nooit de titel of inhoud.</li>
-          <li>tellingen uit de transcripts en logs van Claude: tokens, API-fouten, compaction, rate limits</li>
-          <li>alleen met Toegankelijkheid en jouw akkoord: de stopknop in het Claude-venster, en de regel "Loaded a skill" met alleen de skillnaam, of de naam van een connector. Al het andere in dat venster gooit hij direct weg.</li>
+          <li>wat Grogg doet en waarom, met de naam van de tool of het aantal tokens</li>
+          <li>welke regel hij speelt. Sommige regels horen bij een app, dus daaraan zie je dat die app voorop kwam.</li>
+          <li>begin en einde van een call, volledig scherm, stille uren en energie sparen</li>
+          <li>dat je lang in dezelfde app zit, zonder welke</li>
+          <li>dat je scherm op slot ging en of je online bent</li>
+          <li>namen van skills en connectors, het eerste woord van een commando en het type subagent</li>
+          <li>de eerste 8 tekens van het sessie-id. Open je een sessie via Grogg, dan soms het hele id en de naam van je terminal-app.</li>
+          <li>wanneer Claude in een gewone chat antwoordt, als je Toegankelijkheid aanzet</li>
+          <li>de naam van je beeldscherm bij het opstarten</li>
+          <li>wat je in zijn menu en instellingen verandert</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Wat hij bekijkt</h3>
+        <p class="sub mono">Hiervan bewaart hij alleen wat erbij staat.</p>
+        <ul class="mono">
+          <li>welke app voorop staat, elke 2 seconden, alleen het bundle-ID. Heeft die app een regel, dan komt de naam van die regel in state.log.</li>
+          <li>of een camera of microfoon draait, en of de app voorop een heel scherm vult. Begin en einde komen in state.log.</li>
+          <li>waar je muis is. Dat bewaart hij niet.</li>
+          <li>of je batterij bijna leeg is of je Mac energie spaart. Begin en einde komen in state.log.</li>
+          <li>waar het Claude-venster staat en hoe groot het is, voor de knal. Dat bewaart hij niet, en de titel en inhoud leest hij daarbij niet.</li>
+          <li>bij een Codex-commando: de argumenten en de uitvoer. Hij bewaart alleen wat voor werk het is en of de limiet bereikt is.</li>
+          <li>de transcripts en logs van Claude. Hij bewaart alleen tellingen en meldingen: tokens, API-fouten, compaction, rate limits.</li>
+          <li>alleen met Toegankelijkheid en jouw akkoord: de stopknop in het Claude-venster, de regel "Loaded a skill" en de naam van een connector. Alleen die namen komen in state.log. Al het andere in dat venster gooit hij direct weg.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Wat hij onthoudt</h3>
+        <p class="sub mono">In zijn voorkeuren op je Mac en in ~/.tokenburner.</p>
+        <ul class="mono">
+          <li>tellers: calls, tokens, knallen, verhaaltjes en verstoppertje, met de dag erbij</li>
+          <li>je dagrecord en je laatste werkdag</li>
+          <li>welke bewegingen hij liet zien: per dag, 90 dagen lang, en per jaar voor zijn plakboek</li>
+          <li>bij welke bewegingen je hem aaide</li>
+          <li>de souvenirs en het plantje in zijn kamertje</li>
+          <li>hoeveel honger Vonkje heeft</li>
+          <li>wanneer Codex er voor het laatst was, hoe die binnenkwam, en wanneer Grogg een stokje doorgaf</li>
+          <li>zijn plek per schermopstelling en je instellingen</li>
+          <li>bij de jacht: de naam van je rivaal, de totalen die je invult en de tokens die hij erbij telt</li>
+        </ul>
+        <p class="then">Je vaste begintijd en lunch rekent hij elke dag opnieuw uit de tijden in events.jsonl. In het menu laat je hem die tijden en zijn lievelingen vergeten.</p>
+      </div>
+      <div>
+        <h3>Wat er alleen komt als jij iets aanzet</h3>
+        <ul class="mono">
+          <li>Foto: een plaatje van Grogg op je bureaublad</li>
+          <li>Groggs jaar bewaren: een plaatje waar jij het neerzet</li>
+          <li>Start bij inloggen: een bestand in LaunchAgents</li>
+          <li>bij het installeren: de hooks in je Claude-instellingen, met een kopie van die instellingen in ~/.tokenburner/backup</li>
+          <li>automatisch bijwerken: de broncode, de vorige versie en een logboek in ~/.tokenburner</li>
+          <li>groeien: nieuwe bewegingen en een logboek per run, met het sessie-id, het model, de tools en de tokens. De nieuwe beweging en een reservekopie van de projectmap gaan naar GitHub.</li>
+          <li>de debugstand, met --debug of de voorkeur debug: elk event en elke app die voorop komt in state.log, en plaatjes van Grogg zelf in ~/.tokenburner/debug</li>
         </ul>
       </div>
       <div class="never">
         <h3>Wat hij nooit bewaart</h3>
         <ul class="mono">
-          <li>je prompts</li><li>argumenten van tools</li><li>bestandsinhoud</li><li>venstertitels</li><li>URL's</li><li>welke app voorop stond</li>
+          <li>je prompts</li><li>andere argumenten van tools</li><li>bestandsinhoud</li><li>venstertitels</li><li>URL's</li>
         </ul>
       </div>
     </div>
     <div style="grid-column:1/-1;display:grid;gap:var(--s2)">
-      <p class="small mono">Alleen als je de app met --debug start, komt de app die voorop staat in een logboek.</p>
-      <p class="small mono">De app maakt één verbinding: elke 30 seconden een HEAD-verzoek aan api.anthropic.com om te zien of je online bent. Er gaat geen data in mee. Een apart script haalt elk uur nieuwe versies van de app op bij GitHub.</p>
+      <p class="small mono">De app zelf maakt één verbinding: elke 30 seconden een HEAD-verzoek aan api.anthropic.com om te zien of je online bent. Er gaat geen data in mee. Zet je automatisch bijwerken aan, dan kijkt een apart script elk uur op GitHub of er een nieuwe versie is. Deze pagina laadt niets van andere sites, ook geen lettertypes.</p>
     </div>
   </section>
 
@@ -842,7 +899,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
   <section class="sec" id="windows">
     <div class="col l">
       <h2 class="big">Op Windows zit hij in een notch.</h2>
-      <p class="lede">Notch PoC zet Grogg bovenaan het scherm van Windows 11. Een proof of concept, niet te downloaden. Zijn gedrag komt nog over uit de Mac-app.</p>
+      <p class="lede">Notch PoC zet Grogg bovenaan het scherm van Windows 11. Een proof of concept, niet te downloaden. De meeste bewegingen en reacties uit de Mac-app zitten er al in. Codex op bezoek nog niet.</p>
     </div>
     <figure class="col r win">
       <div class="vlak"><img src="notch-windows.webp" width="728" height="240" loading="lazy" decoding="async" alt="De notch opengeklapt: een zwarte pil met links Grogg, een oranje voxelfiguurtje met een vlammetje op zijn kop, en rechts de klok en de datum."></div>
@@ -918,17 +975,20 @@ const unsay = () => { clearTimeout(bubbleT); bubble.classList.remove('on'); };
 /* rust: de app in rust, met de pool van het echte moment */
 const DAYS = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
 const POOLS = {
-  late: ['idle_nodoff', 'idle_rubeyes', 'idle_stretch'],
+  late: ['idle_nodoff', 'idle_rubeyes', 'idle_stretch', 'moment_nightcap'],
   fri: ['idle_dance', 'idle_spin', 'idle_clap'],
-  lunch: ['idle_sit', 'idle_hum'],
-  weekend: ['idle_lookbehind', 'idle_peek', 'idle_scratch'],
+  lunch: ['idle_sit', 'idle_hum', 'moment_lunch'],
+  mon: ['moment_mug'],
+  weekend: ['idle_lookbehind', 'idle_peek', 'idle_scratch', 'moment_shades'],
+  eve: ['moment_lamp'],
 };
+const SHARE = { mon: .2, eve: .12 };                 // de rest: 35 procent
 const isLate = (min) => min >= 1410 || min < 300;
-const poolKey = (min, kind) => isLate(min) ? 'late' : (kind === 'fri' && min >= 960) ? 'fri' : (min >= 720 && min < 780) ? 'lunch' : kind === 'weekend' ? 'weekend' : null;
-const realKind = (d) => d.getDay() === 5 ? 'fri' : (d.getDay() % 6 === 0 ? 'weekend' : 'week');
+const poolKey = (min, kind) => isLate(min) ? 'late' : (kind === 'fri' && min >= 960) ? 'fri' : (min >= 720 && min < 780) ? 'lunch' : (kind === 'mon' && min < 600) ? 'mon' : kind === 'weekend' ? 'weekend' : min >= 1260 ? 'eve' : null;
+const realKind = (d) => d.getDay() === 1 ? 'mon' : d.getDay() === 5 ? 'fri' : (d.getDay() % 6 === 0 ? 'weekend' : 'week');
 const ambient = () => {
   const d = new Date(), k = poolKey(d.getHours() * 60 + d.getMinutes(), realKind(d));
-  G.quiet(false); G.interval(); G.pool(k ? POOLS[k] : null, .35); G.flame(0); G.state('stand');
+  G.quiet(false); G.interval(); G.pool(k ? POOLS[k] : null, SHARE[k] || .35); G.flame(0); G.state('stand');
 };
 
 /* =====================================================================
@@ -1077,7 +1137,7 @@ const dm = {
   render(silent) {
     const v = dm.vals(), r = dm.calc();
     const anyWork = v.some((k) => k !== 'rust'), otherSw = swTokens.checked || swOffline.checked || swRate.checked;
-    // "Al 5 minuten niets" werkt alleen als alles rust
+    // "Al 5 minuten niets gebeurd" werkt alleen als alles rust
     if (swIdle.checked && anyWork) { swIdle.checked = false; idleNote = 'Er is werk, dus hij slaapt niet.'; }
     swIdle.disabled = anyWork || otherSw;
     $('swIdleWhy').textContent = anyWork ? 'Kan nu niet: een chat doet iets.' : otherSw ? 'Kan nu niet: een andere schakelaar staat aan.' : '';
@@ -1090,7 +1150,7 @@ const dm = {
       case 'ask': t = `Chat ${r.chat + 1} stelt een vraag. Dat gaat voor werk.`; break;
       case 'offline': t = 'Geen internet. Hij slaapt met een koude sintel als vlam.'; break;
       case 'tired': t = 'Rate limit. Hij is uitgeput en ademt zwaar. Dat gaat voor werk.'; break;
-      case 'sleep': t = 'Vijf minuten zonder activiteit. Hij slaapt.'; break;
+      case 'sleep': t = 'De Claude-app is dicht en er gebeurt al vijf minuten niets. Hij slaapt.'; break;
       case 'stand': t = idleNote || 'Geen chat doet iets. Hij is wakker en wacht.'; break;
       case 'nibble': t = 'Claude denkt na en er komen tokens binnen. Hij verbrandt ze.'; break;
       default: t = `Grogg volgt chat ${r.chat + 1}: ${KLABEL[r.st]}.${r.works.length > 1 ? ' Dat is het drukste werk.' : ''}`;
@@ -1122,6 +1182,7 @@ document.querySelectorAll('[data-once]').forEach((b) => b.addEventListener('clic
     return;
   }
   if (once) return;
+  if (clip === 'proud' && subN) { dmVerdict.textContent = 'De beurt is klaar, maar er werkt nog een subagent. Juichen doet hij pas na de laatste.'; return; }
   const T = { proud: 'Een beurt is klaar. Hij is even trots.', confused: 'Twee mislukte tools binnen een minuut. Hij is even verward.', shake: 'Claude vat de context samen. Hij schudt zich uit.' };
   const D = { proud: 2600, confused: 1800, shake: 1100 };
   once = clip;
@@ -1229,7 +1290,7 @@ S['doet-mee'] = {
   leave() { kids.forEach((k) => { k.token++; }); },
   click() {
     const st = dm.calc().st;
-    if (st === 'wait' || st === 'ask') { dmHint.textContent = 'In de app opent dit die chat.'; return; }
+    if (st === 'wait' || st === 'ask') { dmHint.textContent = 'In de app opent dit die chat. Wachten er meer, dan toont de kaart welke.'; return; }
     if (g) try { g.poke(); } catch (x) { /* */ }
   },
 };
@@ -1239,10 +1300,10 @@ S['doet-mee'] = {
    ===================================================================== */
 const ACTS = [
   ['Claude werkt een takenlijst bij.', 'act_checklist', 'Hij zet vinkjes op zijn lei.', 'wachttijd 2 min, max 30 per dag'],
-  ['Claude bestuurt een browser.', 'act_binoculars', 'Hij speurt met een verrekijker.', 'wachttijd 1 min, max 40 per dag'],
+  ['Claude bestuurt een browser.', 'act_binoculars', 'Hij speurt met een verrekijker.', 'wachttijd 4 min, max 20 per dag'],
   ['Claude levert een bestand of artifact op.', 'act_gift', 'Hij overhandigt een pakketje met een strik.', 'wachttijd 5 min, max 10 per dag'],
   ['Claude zoekt een tool.', 'act_toolbox', 'Hij rommelt in een gereedschapskist.', 'wachttijd 2 min, max 20 per dag'],
-  ['Claude zoekt met grep, find of rg.', 'read_magnify', 'Hij tuurt als door een loep.', 'wachttijd 90 s, max 40 per dag'],
+  ['Claude zoekt met grep, find of rg.', 'read_magnify', 'Hij tuurt als door een loep.', 'wachttijd 4 min, max 20 per dag'],
   ['Claude bouwt met swift of xcodebuild.', 'run_hammer', 'Hij hamert.', 'wachttijd 2 min, max 30 per dag'],
   ['Claude start een workflow.', 'idle_conduct', 'Hij dirigeert met een stokje.', 'wachttijd 2 min, max 20 per dag'],
 ];
@@ -1282,21 +1343,23 @@ const time = $('time'), nowTime = $('nowTime'), nowDay = $('nowDay'), dagVerdict
 const dayKind = () => document.querySelector('#days input:checked').value;
 const hhmm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 const POOLTEXT = {
-  late: 'Van 23:30 tot 05:00 kiest hij vaker dommelen, ogen wrijven en uitrekken. Pool: idle_nodoff, idle_rubeyes, idle_stretch. Slapen doet hij niet op de klok, maar na vijf minuten zonder Claude-activiteit.',
+  late: 'Van 23:30 tot 05:00 kiest hij vaker dommelen, ogen wrijven, uitrekken of zijn slaapmuts. Pool: idle_nodoff, idle_rubeyes, idle_stretch, moment_nightcap. Slapen doet hij niet op de klok, maar als je scherm op slot gaat of als de Claude-app dicht is en er vijf minuten niets gebeurt.',
   fri: 'Vrijdag na 16:00 kiest hij vaker dansen, draaien en klappen. Pool: idle_dance, idle_spin, idle_clap.',
-  lunch: 'Van 12:00 tot 12:59 kiest hij vaker zitten en neuriën. Pool: idle_sit, idle_hum. In het weekend wint de lunch van het weekend.',
-  weekend: 'In het weekend kijkt hij vaker om zich heen en krabt hij zich achter het hoofd. Pool: idle_lookbehind, idle_peek, idle_scratch.',
+  lunch: 'Van 12:00 tot 12:59 kiest hij vaker zitten, neuriën of een boterham. Pool: idle_sit, idle_hum, moment_lunch. In het weekend wint de lunch van het weekend.',
+  mon: 'Maandag voor 10:00 pakt hij soms een grote mok. Pool: moment_mug.',
+  weekend: 'In het weekend kijkt hij vaker om zich heen, krabt hij zich achter het hoofd of zet hij een zonnebril op. Pool: idle_lookbehind, idle_peek, idle_scratch, moment_shades.',
+  eve: 'Na 21:00 zet hij af en toe een bureaulampje aan. Pool: moment_lamp.',
 };
 const SINT = 'Op 5 december is hij bij 25 procent van de keuzes Sinterklaas: een gouden staf, een knik en een handje pepernoten. Pool: moment_sint. Niet na 23:30 en niet in een call. Mist die kans, dan geldt wat hieronder staat.';
-const KANS = 'Elke keuze komt met 35 procent kans uit de pool van dit moment. De rest komt uit zijn gewone bewegingen.';
-const ANDERS = 'Op een gewone werkdag kiest hij uit al zijn rustbewegingen. Pool: alle idle_ bewegingen.';
+const kans = (k) => `Elke keuze komt met ${Math.round((SHARE[k] || .35) * 100)} procent kans uit de pool van dit moment. De rest komt uit zijn gewone bewegingen.`;
+const ANDERS = 'Op dit moment kiest hij uit al zijn rustbewegingen. Pool: alle idle_ bewegingen.';
 let weekdayName = 'dinsdag';
-/* één keuze, precies zoals de app: Sinterklaas, dan de pool met 35 procent, anders de schudbak */
+/* één keuze, precies zoals de app: Sinterklaas, dan de pool, anders de schudbak */
 const dagChoose = (min, kind, sint, regular) => {
   const late = isLate(min);
   if (sint && !late && Math.random() < .25) return { clip: 'moment_sint', from: 'sint' };
   const k = poolKey(min, kind);
-  if (k && Math.random() < .35) return { clip: pickOne(POOLS[k]), from: 'pool', key: k };
+  if (k && Math.random() < (SHARE[k] || .35)) return { clip: pickOne(POOLS[k]), from: 'pool', key: k };
   return { clip: regular ? regular() : 'idle', from: 'bag', key: k };
 };
 const dagText = (lastSintMiss) => {
@@ -1304,14 +1367,14 @@ const dagText = (lastSintMiss) => {
   const parts = [];
   const sintOn = swSint.checked && !isLate(min);
   if (sintOn) parts.push(SINT);
-  if (!sintOn || lastSintMiss) parts.push(k ? POOLTEXT[k] + ' ' + KANS : ANDERS);
+  if (!sintOn || lastSintMiss) parts.push(k ? POOLTEXT[k] + ' ' + kans(k) : ANDERS);
   return parts.join(' ');
 };
 let dagT = 0;
 const paintDay = () => {
   const min = +time.value, kind = dayKind();
   nowTime.textContent = hhmm(min);
-  nowDay.textContent = (kind === 'week' ? weekdayName : kind === 'fri' ? 'vrijdag' : 'zaterdag') + (swSint.checked ? ' · 5 december' : '');
+  nowDay.textContent = (kind === 'week' ? weekdayName : kind === 'mon' ? 'maandag' : kind === 'fri' ? 'vrijdag' : 'zaterdag') + (swSint.checked ? ' · 5 december' : '');
   time.setAttribute('aria-valuetext', hhmm(min));
   time.style.setProperty('--v', (min / 1439).toFixed(4));
   // aria-live: pas als de schuif even stilstaat, niet bij elke stap
@@ -1320,7 +1383,7 @@ const paintDay = () => {
 (() => {
   const d = new Date(), m = d.getHours() * 60 + d.getMinutes();
   time.value = m;
-  if (d.getDay() >= 1 && d.getDay() <= 4) weekdayName = DAYS[d.getDay()];
+  if (d.getDay() >= 2 && d.getDay() <= 4) weekdayName = DAYS[d.getDay()];
   document.querySelector(`#days input[value="${realKind(d)}"]`).checked = true;
   swSint.checked = d.getMonth() === 11 && d.getDate() === 5;
   paintDay();
@@ -1358,7 +1421,7 @@ S.dag = {
    ===================================================================== */
 const clockEl = $('clock'), hmVerdict = $('hmVerdict'), hmWork = $('hmWork'), hmWait = $('hmWait'), steps = [...document.querySelectorAll('#steps li')];
 const knalEl = $('knal'), cwin = $('cwin'), knalScreen = $('knalScreen');
-const LINES = { 1: ['Komt er nog wat van?', 'Tik… tik… tik…', 'Ik word hier oud.'], 2: ['Even bijstoken.', 'Hup, Claude.'], 3: ['Die was voor jou, Claude.', 'Zo. Nu sneller.'] };
+const LINES = { 1: ['Komt er nog wat van?', 'Tik… tik… tik…', 'Ik word hier oud.'], 2: ['Even bijstoken.', 'Hup, Claude.', 'Meer vuur!'], 3: ['Die was voor jou, Claude.', 'Zo. Nu sneller.'] };
 const H = { working: false, waiting: false, mins: 0, phase: 0, wishAt: 0, lastLine: 0, lastText: '', first: false, knalBusy: 0, raf: 0, last: 0 };
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 let sessionKnal = { day: today(), n: 0 };
@@ -1381,7 +1444,7 @@ const wish = () => {
   const q = Math.min(H.phase, 2);
   const first = H.first; H.first = false;
   if (!reduce) {
-    const clips = firstHas(q === 1 ? ['ong_watch', 'idle_tapfoot'] : ['idle_fanflame', 'ong_stoke']);
+    const clips = firstHas(q === 1 ? ['ong_watch', 'idle_tapfoot', 'ong_hourglass', 'ong_gum'] : ['idle_fanflame', 'idle_seat', 'idle_nodoff', 'ong_newspaper', 'ong_cards']);
     if (clips.length) G.play(pickOne(clips), { interrupt: /^idle_/.test((g && g.clip) || '') });
   }
   line(q, first);
@@ -1395,15 +1458,15 @@ const hmDrive = () => {
 const hmVerdictFor = () => {
   if (H.waiting) return 'Claude wacht op toestemming. De klok staat stil en hij laat dat merken.';
   if (!H.working) return null;
-  if (H.phase >= 3) return `Claude werkt al ${Math.floor(H.mins)} minuten. Hij blijft bij opstoken.`;
-  if (H.phase === 2) return 'Claude werkt al 8 minuten. Hij blaast in zijn vlam.';
-  if (H.phase === 1) return 'Claude werkt al 3 minuten. Hij wordt ongeduldig en tikt met zijn voet.';
+  if (H.phase >= 3) return `Claude werkt al ${Math.floor(H.mins)} minuten. Hij blijft ongeduldig.`;
+  if (H.phase === 2) return 'Claude werkt al 8 minuten. Hij stookt bij of zoekt een tijdverdrijf.';
+  if (H.phase === 1) return 'Claude werkt al 3 minuten. Hij wordt ongeduldig.';
   return 'Claude werkt. Grogg werkt mee.';
 };
 const enterPhase = (p) => {
   H.phase = p; H.first = true; H.wishAt = Date.now() + 600;     // app: 2 s; fase 1 duurt hier maar ruim 2 s
   if (p === 3) {
-    if (knalCount() >= 2) { hmVerdict.textContent = 'Hij heeft vandaag al twee keer geknald. Hij blijft bij opstoken.'; H.phase = 3; return; }
+    if (knalCount() >= 2) { hmVerdict.textContent = 'Hij heeft vandaag al twee keer geknald. Het blijft bij mopperen.'; H.phase = 3; return; }
     hmVerdict.textContent = reduce ? 'Claude werkt al 15 minuten. Met Beweging verminderen blijft alleen het zinnetje over.' : 'Claude werkt al 15 minuten. Hij gooit een vuurbal naar het Claude-venster.';
     knalAdd(); fire();
     return;
@@ -1442,7 +1505,8 @@ $('hmDone').addEventListener('click', () => {
   hmWork.setAttribute('aria-pressed', 'false'); hmWait.setAttribute('aria-pressed', 'false');
   G.state('stand');
   G.play('proud', { interrupt: true }).then(() => { if (m >= 3 && has('ong_relief') && !reduce) G.play('ong_relief'); });
-  if (m >= 3) { hmVerdict.textContent = `Claude is klaar na ${m} minuten werk. Grogg is trots en zegt: Eindelijk.`; H.lastLine = Date.now(); say('Eindelijk.'); }
+  if (m >= 8) { hmVerdict.textContent = `Claude is klaar na ${m} minuten werk. Grogg is trots en zegt: Eindelijk.`; H.lastLine = Date.now(); say('Eindelijk.'); }
+  else if (m >= 3) hmVerdict.textContent = `Claude is klaar na ${m} minuten werk. Grogg is trots en opgelucht. "Eindelijk." zegt hij pas vanaf 8 minuten.`;
   else hmVerdict.textContent = 'Claude is klaar. Grogg is trots. Het was geen lange beurt, dus geen Eindelijk.';
   H.mins = 0; H.phase = 0; paintClock();
 });
@@ -1587,7 +1651,7 @@ const showSym = () => {
 const manners = () => {
   const call = swCall.checked, full = swFull.checked;
   if (full) mVerdict.textContent = 'Hij gluurt over de onderrand. Alleen zijn vlam en ogen blijven zichtbaar. Hij is dan ook stil. Als je klaar bent, komt hij terug.';
-  else if (call) mVerdict.textContent = 'Hij wordt stil. Hij kiest minder vaak iets nieuws en geen grote bewegingen. Er komt geen afterburner, geen regelbeweging, geen ongeduld en geen Sinterklaas.';
+  else if (call) mVerdict.textContent = 'Hij wordt stil. Hij kiest minder vaak iets nieuws en slaat grote bewegingen over. Ook op vrijdag na 16:00 danst en draait hij dan niet. Er komt geen afterburner, geen regelbeweging, geen ongeduld en geen Sinterklaas.';
   else mVerdict.textContent = 'Niemand kijkt mee. Hij doet gewoon.';
   mPerch.classList.toggle('peek', full);
   island.classList.toggle('on', full); island.tabIndex = full ? 0 : -1;
@@ -1693,7 +1757,7 @@ const PH = [
     ['af', 'Hij hoort welke skill er draait, welk soort subagent er start en het eerste woord van een commando, nooit de rest.', null, '0.3'],
     ['af', 'Regels herkennen een tool aan het vaste deel van zijn naam, zodat ze blijven werken als een koppeling een willekeurige naam krijgt.', null, '0.4'],
     ['gepland', 'Een afgeschermd vak voor nieuwe spulletjes, zodat er voorwerpen bij kunnen zonder bestaande code te raken.', null, '0.5'],
-    ['maak', 'Per beeldje de plek van zijn hoofd en handen, zodat hoedjes en voorwerpen over elke beweging passen.', null, '0.6'],
+    ['deels', 'Per beeldje de plek van zijn hoofd, zodat zijn muts op elke beweging past. De handen komen nog.', null, '0.6'],
   ]],
   [1, 'Hij ziet wat Claude doet.', 'Welke tool, welke skill, welke app. Hoe meer hij herkent, hoe minder hij alleen nadenkt.', null, [
     ['af', 'Een eigen beweging voor het besturen van een browser.', 'act_binoculars', '1.1'],
@@ -1701,8 +1765,8 @@ const PH = [
     ['af', 'Een browservenster groter of kleiner maken: hij trekt een lijstje groter en kleiner.', null, '1.3'],
     ['af', 'Een kennisbank lezen: hij rolt een lange perkamentrol uit en leest omlaag.', null, '1.4'],
     ['af', 'Een ticketsysteem: hij pakt een kaartje, draait het om en zet er een stempel op.', null, '1.5'],
-    ['af', 'Een eigen beweging voor een takenlijst bijwerken.', 'act_checklist', '1.6'],
-    ['af', 'Een eigen beweging voor een bestand of artifact opleveren.', 'act_gift', '1.7'],
+    ['deels', 'Een eigen beweging voor een takenlijst bijwerken. De lei schoonvegen aan het eind komt nog.', 'act_checklist', '1.6'],
+    ['deels', 'Een eigen beweging voor een bestand of artifact opleveren. Nog niet voor elke nieuwe artifact-tool.', 'act_gift', '1.7'],
     ['af', 'Een workflow: hij dirigeert met een stokje.', 'idle_conduct', '1.8'],
     ['af', 'Een eigen beweging voor tools zoeken.', 'act_toolbox', '1.9'],
     ['af', 'Gestructureerde uitvoer: hij stempelt een formulier.', null, '1.10'],
@@ -1730,7 +1794,7 @@ const PH = [
     ['af', 'Een animatie- of designskill: hij bladert door een flipboekje.', null, '1.31'],
     ['af', 'Subagents die verkennen: de leerlingen krijgen vergrootglaasjes.', null, '1.32'],
     ['af', 'Subagents die plannen: de leerlingen krijgen een leitje.', null, '1.33'],
-    ['af', 'In een call wordt hij stil: minder en kleinere bewegingen, geen afterburner en geen reacties op tools. De vinger op zijn lippen komt nog.', null, '1.36'],
+    ['deels', 'In een call wordt hij stil: minder en kleinere bewegingen, geen afterburner en geen reacties op tools. De vinger op zijn lippen komt nog.', null, '1.36'],
     ['af', 'Bij presenteren of volledig scherm gluurt hij over de onderrand, met alleen zijn vlammetje en ogen erboven, en hij komt terug als je klaar bent.', null, '1.37'],
     ['af', 'Een vergader-app of mail voorop: hij maakt een envelopje open en leest de brief. Ook als Claude in je mail of chats zoekt.', null, '1.38'],
     ['af', 'Een browser voorop: de verrekijker.', 'act_binoculars', '1.39'],
@@ -1776,7 +1840,7 @@ const PH = [
   [3, 'Hij merkt drukke dagen.', 'Alleen tellingen, nooit inhoud.', null, [
     ['af', 'Duizend tool-aanroepen op een dag: hij veegt het zweet van zijn voorhoofd.', 'mile_sweat', '3.1'],
     ['deels', 'Een heel drukke dag geeft de afterburner. Een klein vuurwerk komt nog.', null, '3.2'],
-    ['af', 'Een nieuwe topdag: een bekertje met confetti, en het record schuift mee.', 'mile_trophy', '3.3'],
+    ['af', 'Een nieuwe topdag: een bekertje met confetti. Het record komt uit je eigen eerdere dagen en telt vanaf duizend calls.', 'mile_trophy', '3.3'],
     ['gepland', 'Een dag met veel tokens: een blauwe straalvlam.', 'idle_shrug', '3.4'],
     ['af', 'Vijf werkdagen op rij: een medaille.', 'mile_medal', '3.5'],
     ['af', 'Drie mislukte tools achter elkaar: de gereedschapskist.', 'act_toolbox', '3.6'],
@@ -1792,7 +1856,7 @@ const PH = [
     ['af', 'Een bestand op hem slepen: hij knabbelt het op en laat het ongemoeid.', 'burn_munch', '4.5'],
   ]],
   [5, 'Hij krijgt kleren en spulletjes.', 'Ze passen over elke beweging heen.', null, [
-    ['gepland', 'Spulletjes voor alle bewegingen hierboven.', 'idle_shrug', '5.1'],
+    ['deels', 'Spulletjes voor de bewegingen hierboven: de meeste zijn er, zoals de verrekijker, het fototoestel en de wekker.', 'act_alarm', '5.1'],
     ['deels', 'Van december tot en met februari draagt hij een wintermuts. De rest van zijn seizoenskleren komt nog.', null, '5.2'],
     ['deels', 'In het menu kun je zijn wintermuts uitzetten. Zelf een hele outfit kiezen komt nog.', null, '5.3'],
   ]],
@@ -1804,7 +1868,7 @@ const PH = [
     ['af', '"Nieuw · laat zien" in het menu.', null, '6.7'],
     ['af', 'Drie rollen per groeirun: coördineren, uitvoeren, keuren.', null, '6.8'],
     ['af', 'Een tokenbudget per run, met terugdraaien als hij eroverheen gaat.', null, '6.9'],
-    ['gepland', 'Controleren dat de routine met het bedoelde model draait.', 'idle_shrug', '6.10'],
+    ['af', 'Een groeirun met een ander model dan bedoeld wordt geweigerd.', null, '6.10'],
   ]],
   [7, 'Hij wordt afgewerkt.', 'Instellingen, stille uren, meerdere schermen.', null, [
     ['deels', 'In de instellingen kies je welke groepen reacties je wilt zien en wanneer het stil is. Zijn grootte kiezen komt nog.', null, '7.1'],
@@ -1816,66 +1880,73 @@ const PH = [
   [8, 'Hij wordt beter in wat hij al doet.', 'Wat hij laat zien moet kloppen, en wat je vaak ziet moet meer afwisselen.', null, [
     ['af', 'Wacht Claude op jou, dan blijft zijn hand omhoog tot je antwoordt.', null, '8.1'],
     ['af', 'De klas blijft staan zolang er subagents werken, ook als de beurt zelf al klaar is.', null, '8.2'],
-    ['maak', 'Hij juicht pas als ook de laatste subagent klaar is.', null, '8.3'],
-    ['maak', 'Een oud verbruikscijfer verdwijnt uit het statusvenster in plaats van te blijven staan.', null, '8.4'],
+    ['af', 'Hij juicht pas als ook de laatste subagent klaar is.', null, '8.3'],
+    ['af', 'Een oud verbruikscijfer verdwijnt uit het statusvenster in plaats van te blijven staan.', null, '8.4'],
     ['af', 'Bij lang werk wisselt hij tokens eten af met nadenken, in plaats van steeds dezelfde hapjes.', null, '8.5'],
     ['af', 'Duurt een beurt lang, dan moppert hij een paar keer en legt zich er dan bij neer. "Eindelijk." wordt zeldzaam.', null, '8.6'],
-    ['maak', 'Aan zijn trots zie je of het een klein, gewoon of groot karwei was.', null, '8.7'],
+    ['deels', 'Aan zijn trots zie je of het een klein, gewoon of groot karwei was. In de Windows-notch komt dat nog.', 'proud_flag', '8.7'],
     ['af', 'Hij onthoudt 90 dagen wat hij heeft laten zien en laat eerder een beweging zien die je lang niet zag.', null, '8.8'],
     ['af', 'Met twee bewegingen achter elkaar vertelt hij een kort verhaaltje.', null, '8.9'],
-    ['af', 'Op de kaart zie je wie op je wacht en hoe lang al.', null, '8.10'],
+    ['af', 'Op de kaart en in het eilandje zie je hoe lang een sessie al op je wacht.', null, '8.10'],
     ['af', 'De kaart laat ook zien welke sessies klaar zijn.', null, '8.11'],
     ['gepland', 'Een dutje als je 20 minuten weg bent. Hij kijkt dan alleen hoe lang je niets aanraakte, nooit wat je typt. Of dit er komt, staat nog niet vast.', null, '8.12'],
     ['gepland', 'Groeien op een tijd dat je Mac wakker is, zodat het minder vaak uitvalt.', null, '8.13'],
     ['deels', 'Op de Mac controleert hij een update voor hij die installeert. Een vaste controle vóór elke wijziging komt in januari.', null, '8.14'],
     ['af', 'Draait hij op Windows niet goed na een update, dan komt de vorige versie terug.', null, '8.15'],
     ['af', 'Een update komt dezelfde dag aan, ook als je Mac tussendoor slaapt.', null, '8.16'],
-    ['af', 'Groeien kost minder tokens, zodat er meer van je limiet overblijft.', null, '8.17'],
-    ['deels', 'Hij bewaart minder in zijn logboek en reservekopie. Of het logboek 40 dagen teruggaat, is nog niet beslist.', null, '8.18'],
+    ['deels', 'Een groeirun krijgt minder mee, zodat hij minder tokens kost. Hoeveel het scheelt, meten we nog.', null, '8.17'],
+    ['deels', 'De app maakt van zijn plaatjes een kopie die bijna geen schijfruimte kost. Kleinere bestanden komen misschien nog.', null, '8.18'],
     ['af', 'Op Mac en Windows leest hij zijn reacties uit hetzelfde regelbestand.', null, '8.19'],
     ['af', 'Op Windows reageert hij op wat de notch laat zien: muziek, een timer, een download, een schermafdruk, een melding of de stekker.', null, '8.20'],
-    ['deels', 'In de Windows-notch heeft hij een koptelefoon, een stekker en een batterij. De paraplu en de handbel komen nog.', null, '8.21'],
-    ['af', 'De Windows-notch kent nu alle feestdagen en de nieuwe bewegingen voor wachten en ongeduld.', 'ong_hourglass', '8.22'],
-    ['af', 'De Windows-notch heeft er een kat, een archiefkast, een portofoon, een vensterlijstje en een flipboekje bij.', 'act_cat', '8.23'],
-    ['maak', 'Voor de Windows-notch werken we aan de mijlpalen, de leerlingen en de zomerbewegingen.', null, '8.24'],
-    ['gepland', 'De notch installeren kan straks, na een proef op Windows.', null, '8.25'],
+    ['af', 'In de Windows-notch heeft hij een koptelefoon, een stekker en een batterij.', null, '8.21'],
+    ['gepland', 'Bij elke subagent weten wie er klaar is, zodat de klas precies klopt.', null, '8.22'],
+    ['gepland', 'Aan het eind van een beurt precies weten hoeveel subagents nog op de achtergrond werken.', null, '8.23'],
+    ['gepland', 'Druk je op Esc, dan merkt hij dat meteen.', null, '8.24'],
+    ['af', 'De Windows-notch laat zien wie op je wacht en hoe lang al. Reageer je lang niet, dan luidt Grogg een bel.', null, '8.25'],
+    ['af', 'Kom je terug bij je Windows-pc, dan zegt de notch hoeveel er klaar kwam.', null, '8.26'],
+    ['af', 'Regent het, dan pakt hij in de Windows-notch een paraplu.', null, '8.27'],
+    ['gepland', 'Een bel voor een afspraak in de Windows-notch. Of dit er komt, staat nog niet vast.', null, '8.28'],
+    ['gepland', 'De bewaker die de Windows-notch opnieuw start, krijgt een nieuwere techniek.', null, '8.29'],
+    ['gepland', 'Oude bestanden uit het pakket voor Windows opruimen.', null, '8.30'],
+    ['af', 'De Windows-notch kent alle feestdagen, mijlpalen, leerlingen en zomerbewegingen, en de bewegingen voor wachten en ongeduld.', 'ong_hourglass', 'W.6'],
+    ['gepland', 'De notch installeren kan straks, na een proef op Windows.', null, 'W'],
   ]],
   [9, 'Hij krijgt Codex op bezoek.', 'Een gast naast Grogg, die niet meetelt in je verbruik.', null, [
-    ['maak', 'Vraagt Claude hulp aan Codex, dan geeft Grogg hem een briefje.', null, '9.1'],
-    ['maak', 'Codex krijgt een eigen plek naast Grogg en bouwt mee aan een werkbankje.', null, '9.2'],
-    ['maak', 'Bij een review loopt Codex met een vergrootglas om het werk heen.', null, '9.3'],
-    ['maak', 'Is Codex door zijn limiet, dan legt Grogg een dekentje over hem heen.', null, '9.4'],
-    ['maak', 'Slaapt Grogg, dan werkt Codex stil door met een lampje.', null, '9.5'],
-    ['maak', 'Zijn ze allebei lang bezig, dan geven ze rug aan rug iets door.', null, '9.6'],
-    ['maak', 'Is Codex een paar dagen niet geweest, dan zwaait hij eerst om de hoek.', null, '9.7'],
-    ['maak', 'Samen schilderen, repareren en een boks. Eerst alleen te bekijken in het menu.', null, '9.8'],
-    ['gepland', 'In het menu kies je of Codex op bezoek mag komen.', null, '9.9'],
-    ['gepland', 'Op de kaart zie je of Codex bezig is en hoe lang al. Wat hij doet, bewaart Grogg niet.', null, '9.10'],
+    ['af', 'Vraagt Claude hulp aan Codex, dan geeft Grogg hem een briefje.', 'act_codex', '9.1'],
+    ['af', 'Codex krijgt een eigen plek naast Grogg en bouwt mee aan een werkbankje.', null, '9.2'],
+    ['af', 'Bij een review loopt Codex met een vergrootglas om het werk heen.', null, '9.3'],
+    ['af', 'Is Codex door zijn limiet, dan legt Grogg een dekentje over hem heen.', null, '9.4'],
+    ['af', 'Slaapt Grogg, dan werkt Codex stil door met een lampje.', null, '9.5'],
+    ['af', 'Zijn ze allebei lang bezig, dan geven ze rug aan rug iets door.', 'guest_pass', '9.6'],
+    ['af', 'Is Codex een paar dagen niet geweest, dan zwaait hij eerst om de hoek.', 'guest_wave', '9.7'],
+    ['deels', 'Samen schilderen, repareren en een boks. Je bekijkt ze in het menu. Vanzelf spelen komt nog.', null, '9.8'],
+    ['af', 'In het menu kies je of Codex op bezoek mag komen.', null, '9.9'],
+    ['af', 'Op de kaart zie je of Codex bezig is en hoe lang al. Wat hij doet, bewaart Grogg niet.', null, '9.10'],
     ['gepland', 'Codex komt ook op bezoek in de Windows-notch.', null, '9.11'],
-    ['gepland', 'Codex doet mee met de seizoenen, te beginnen met een eigen wintermuts.', null, '9.12'],
-    ['gepland', '’s Ochtends brengt Codex een mok mee, ’s avonds een lantaarn.', null, '9.13'],
+    ['af', 'Codex heeft een eigen wintermuts, die hij tegelijk met Grogg draagt.', null, '9.12'],
+    ['af', '’s Ochtends brengt Codex een mok mee, ’s avonds een lantaarn.', null, '9.13'],
   ]],
-  [10, 'Hij krijgt een eigen leven.', 'Nieuwe ideeën, nog geen beloftes.', null, [
-    ['gepland', 'In een eigen kamertje bewaart hij een souvenir van elke mijlpaal.', null, '10.1'],
-    ['gepland', 'Zijn plantje groeit op dagen dat je werkt. Doodgaan kan het niet.', null, '10.2'],
-    ['gepland', 'Hij krijgt een bed, dat hij ’s ochtends niet opmaakt.', null, '10.3'],
-    ['gepland', 'Door zijn raam zie je de tijd van de dag en het seizoen.', null, '10.4'],
-    ['gepland', 'Elke verjaardag verandert er iets kleins aan hem dat blijft.', null, '10.5'],
-    ['gepland', 'Hij leert je vaste tijden en zit alvast klaar als je begint.', null, '10.6'],
-    ['gepland', 'Aai je hem tijdens een beweging, dan zie je die vaker.', null, '10.7'],
-    ['gepland', 'Ben je lang weg geweest, dan staat hij klaar met een koffertje.', null, '10.8'],
-    ['gepland', 'Bij lang werk bouwt hij een torentje, steen voor steen.', null, '10.9'],
-    ['gepland', 'Neemt een andere sessie het over, dan geeft hij het stokje door.', null, '10.10'],
-    ['gepland', 'Zijn er veel agents kort na elkaar klaar, dan valt er een rij dominostenen om.', null, '10.11'],
-    ['gepland', 'Lukt iets na een paar pogingen toch, dan veegt hij zijn voorhoofd af.', null, '10.12'],
-    ['gepland', 'Hij krijgt een vonkje als huisdier, dat soms een token steelt.', null, '10.13'],
+  [10, 'Hij krijgt een eigen leven.', 'Bijna alles zit er al in. Onder zijn dekbed kruipen en de ansichtkaarten komen nog.', null, [
+    ['af', 'In een eigen kamertje op de kaart bewaart hij souvenirs van zijn mijlpalen.', null, '10.1'],
+    ['af', 'Zijn plantje groeit op dagen dat je werkt. Doodgaan kan het niet.', null, '10.2'],
+    ['deels', 'Hij heeft een bed, dat ’s ochtends nog scheef ligt. Eronder kruipen komt nog.', null, '10.3'],
+    ['af', 'Door zijn raam zie je de tijd van de dag en het seizoen.', null, '10.4'],
+    ['af', 'Vanaf zijn eerste verjaardag, in november 2027, is hij een beetje groter. Een jaar later nog een beetje.', null, '10.5'],
+    ['af', 'Hij leert je vaste begintijd en lunch, en zit alvast klaar.', null, '10.6'],
+    ['af', 'Aai je hem tijdens een rustbeweging, dan zie je die vaker.', null, '10.7'],
+    ['af', 'Ben je lang weg geweest, dan staat hij klaar met een koffertje.', null, '10.8'],
+    ['af', 'Bij lang werk bouwt hij een torentje, steen voor steen.', null, '10.9'],
+    ['af', 'Neemt een andere sessie het over, dan geeft hij het stokje door.', null, '10.10'],
+    ['af', 'Zijn er veel agents kort na elkaar klaar, dan valt er een rij dominostenen om.', null, '10.11'],
+    ['af', 'Lukt iets na een paar pogingen toch, dan veegt hij zijn voorhoofd af.', null, '10.12'],
+    ['af', 'Hij heeft een huisdier, Vonkje. Vergeet hij het te voeren, dan steelt het een token.', 'vonk_voer', '10.13'],
     ['gepland', 'De Grogg op je Mac en die op Windows sturen elkaar ansichtkaarten.', null, '10.14'],
-    ['gepland', 'Na een drukke dag zwaait hij de leerlingen uit bij een schoolbusje.', null, '10.15'],
-    ['gepland', 'Gooi een balletje, en hij brengt het terug.', null, '10.16'],
-    ['gepland', 'Soms verstopt hij zich, en verraadt zijn vlam hem.', null, '10.17'],
-    ['gepland', 'In het fotohokje poseert hij voor een plaatje dat je bewaart.', null, '10.18'],
-    ['gepland', 'Eind december laat hij zijn jaar zien.', null, '10.19'],
-    ['gepland', 'In zijn plakboek zijn bewegingen die je nog niet zag een silhouet.', null, '10.20'],
+    ['af', 'Na een drukke dag zwaait hij de leerlingen uit bij een schoolbusje.', null, '10.15'],
+    ['af', 'Gooi een balletje, en hij brengt het terug.', null, '10.16'],
+    ['af', 'Soms verstopt hij zich, en verraadt zijn vlam hem.', 'spel_tada', '10.17'],
+    ['af', 'Kies Foto in het menu en hij poseert. Het plaatje komt op je bureaublad.', null, '10.18'],
+    ['af', 'Eind december laat hij zijn jaar zien.', null, '10.19'],
+    ['af', 'In zijn plakboek zijn bewegingen die je nog niet zag een silhouet.', null, '10.20'],
   ]],
 ];
 // Bewust van de lijst gehaald; staat alleen onderaan de tekstversie.
@@ -1919,7 +1990,7 @@ const RM = PH.map(([n, kop, regel, extra, items]) => {
 }
 const SUM = countOf(PH.flatMap((p) => p[4]));
 const TELW = ['nul', 'een', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien'];
-const SUMLINE = `${(TELW[PH.length] || String(PH.length)).replace(/^./, (k) => k.toUpperCase())} thema's, ${SUM.reduce((x, y) => x + y)} punten: ${SUM[0]} af, ${SUM[1]} deels, ${SUM[2]} in de maak, ${SUM[3]} gepland. Daaronder de jaarstrip.`;
+const SUMLINE = `${(TELW[PH.length] || String(PH.length)).replace(/^./, (k) => k.toUpperCase())} thema's, ${SUM.reduce((x, y) => x + y)} punten: ${SUM[0]} af, ${SUM[1]} deels, ${SUM[2] ? SUM[2] + ' in de maak, ' : ''}${SUM[3]} gepland. Daaronder de jaarstrip.`;
 // passende beweging: het punt heeft er een, anders per soort; een thema krijgt zijn vlam
 const CLIP_BY = { af: 'proud', deels: 'think_hmm', maak: 'run_hammer', gepland: 'idle_shrug' };
 const clipOf = (x) => x.c || CLIP_BY[x.st];
