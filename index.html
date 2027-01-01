@@ -820,7 +820,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;
           <li>de naam van de tool</li>
           <li>het type melding of fout</li>
           <li>de bron, trigger of reden van het event</li>
-          <li>het type subagent</li>
+          <li>het type en het id van een subagent, en welke op de achtergrond doorwerken</li>
           <li>de naam van een skill</li>
           <li>het eerste woord van een Bash-commando, zonder een cd ervoor</li>
           <li>de map waarin de sessie draait</li>
@@ -1782,7 +1782,7 @@ const PH = [
     ['af', 'Een kennisbank lezen: hij rolt een lange perkamentrol uit en leest omlaag.', null, '1.4'],
     ['af', 'Een ticketsysteem: hij pakt een kaartje, draait het om en zet er een stempel op.', null, '1.5'],
     ['deels', 'Een eigen beweging voor een takenlijst bijwerken. De lei schoonvegen aan het eind komt nog.', 'act_checklist', '1.6'],
-    ['deels', 'Een eigen beweging voor een bestand of artifact opleveren. Nog niet voor elke nieuwe artifact-tool.', 'act_gift', '1.7'],
+    ['af', 'Een eigen beweging voor een bestand of artifact opleveren.', 'act_gift', '1.7'],
     ['af', 'Een workflow: hij dirigeert met een stokje.', 'idle_conduct', '1.8'],
     ['af', 'Een eigen beweging voor tools zoeken.', 'act_toolbox', '1.9'],
     ['af', 'Gestructureerde uitvoer: hij stempelt een formulier.', null, '1.10'],
@@ -1915,7 +1915,7 @@ const PH = [
     ['af', 'Op Mac en Windows leest hij zijn reacties uit hetzelfde regelbestand.', null, '8.19'],
     ['af', 'Op Windows reageert hij op wat de notch laat zien: muziek, een timer, een download, een schermafdruk, een melding of de stekker.', null, '8.20'],
     ['af', 'In de Windows-notch heeft hij een koptelefoon, een stekker en een batterij.', null, '8.21'],
-    ['gepland', 'Bij elke subagent weten wie er klaar is, zodat de klas precies klopt.', null, '8.22'],
+    ['af', 'Bij elke subagent weten wie er klaar is, zodat de klas precies klopt.', null, '8.22'],
     ['gepland', 'Aan het eind van een beurt precies weten hoeveel subagents nog op de achtergrond werken.', null, '8.23'],
     ['gepland', 'Druk je op Esc, dan merkt hij dat meteen.', null, '8.24'],
     ['af', 'De Windows-notch laat zien wie op je wacht en hoe lang al. Reageer je lang niet, dan luidt Grogg een bel.', null, '8.25'],
